@@ -9,12 +9,12 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg transform=%22rotate(38 14 37)%22%3E%3Cpath d=%22M9 3h10l4 13-9 21L5 16z%22 fill=%22%23312e81%22/%3E%3Cpath d=%22M14 18v17%22 stroke=%22%23fff%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%2214%22 cy=%2216%22 r=%222.6%22 fill=%22%23fff%22/%3E%3C/g%3E%3Cpath d=%22M3 41c5-4 9-4 13-1s8 3 12 0 8-3 17 0M32 32c3-3 5-3 7-1s4 2 6 0%22 fill=%22none%22 stroke=%22%23059669%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <!-- Search engines and link previews read this part without running scripts, so the name is written out here.
      Everything else takes it from SITE_NAME and SITE_DOMAIN in the "config" script. -->
-<title>TrueDraftAI</title>
-<meta name="description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and converts Word and PDF files, all in your browser.">
+<title>AIdraftUE</title>
+<meta name="description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and turns Word, PDF and Excel files into styled slides and tables, all in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TrueDraftAI">
-<meta property="og:title" content="TrueDraftAI: academic writing and originality coach">
-<meta property="og:description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and converts Word and PDF files, all in your browser.">
+<meta property="og:site_name" content="AIdraftUE">
+<meta property="og:title" content="AIdraftUE: academic writing and originality coach">
+<meta property="og:description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and turns Word, PDF and Excel files into styled slides and tables, all in your browser.">
 <!-- Precompiled Tailwind CSS (MIT License, https://tailwindcss.com), inlined so the file works offline. -->
 <style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -823,8 +823,7 @@
 body { background: radial-gradient(60rem 26rem at 12% -8rem, #e0e7ff, transparent), radial-gradient(48rem 22rem at 95% -8rem, #d1fae5, transparent), #f8fafc; }
 
 /* ---------- Top bar and tabs ---------- */
-.app-bar { position: relative; overflow: hidden; padding: 1.25rem 1rem 1rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow-soft); }
-.app-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #312e81, #4f46e5, #10b981); }
+.app-bar { position: relative; z-index: 20; padding: 1.25rem 1rem 1rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: linear-gradient(90deg, #312e81, #4f46e5, #10b981) top / 100% 4px no-repeat, #fff; box-shadow: var(--shadow-soft); }
 .brand { width: fit-content; background: linear-gradient(90deg, #312e81, #4f46e5 60%, #047857); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: 1.875rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 1rem; padding: 0.25rem; border-radius: 1.5rem; background: #eef2ff; }
 .tab { flex: 1; padding: 0.6rem 0.5rem; border-radius: 999px; color: #3730a3; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--ease), box-shadow var(--ease); }
@@ -876,7 +875,7 @@ main section.bg-white, .metrics > div, #coach, .sheet { box-shadow: var(--shadow
 .is-dragging .dropzone { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 4px rgb(16 185 129 / 0.2); }
 .is-dragging .dropzone-icon { color: #047857; transform: translateY(-2px); }
 .is-busy .dropzone { opacity: 0.6; cursor: progress; }
-.is-busy #status::before, .is-busy #convertStatus::before { content: ""; display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: 0.5rem; border: 2px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 50%; vertical-align: -0.125rem; animation: spin 800ms linear infinite; }
+.is-busy #status::before, .is-busy #smartStatus::before { content: ""; display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: 0.5rem; border: 2px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 50%; vertical-align: -0.125rem; animation: spin 800ms linear infinite; }
 #highlighted [data-index] { transition: background-color var(--ease); }
 /* ---------- Document checks ---------- */
 .notice { padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #eef2ff; color: #312e81; }
@@ -898,15 +897,53 @@ main section.bg-white, .metrics > div, #coach, .sheet { box-shadow: var(--shadow
 .image-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2rem; }
 .image-options label { margin-right: 0.75rem; cursor: pointer; }
 .image-options input { accent-color: #4f46e5; }
-.image-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.image-sources { display: grid; gap: 0.75rem; }
+@media (min-width: 640px) { .image-sources { grid-template-columns: 1fr auto; } }
+.camera-button { min-height: 3.5rem; font-size: 1rem; }
+.image-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.image-filters { display: grid; gap: 0.375rem; }
+.image-filters button { min-height: 2.5rem; padding: 0.25rem 0.75rem; border: 1px solid #c7d2fe; border-radius: 0.5rem; color: #3730a3; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color var(--ease); }
+.image-filters button:hover { background: #eef2ff; }
+.image-filters button[aria-pressed="true"] { border-color: #312e81; background: #312e81; color: #fff; }
+.image-filters button:focus-visible, .image-filters input:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
+.image-filters label { display: grid; grid-template-columns: 1fr auto; gap: 0 0.5rem; font-size: 0.8125rem; }
+.image-filters label[hidden] { display: none; }
+.image-filters input { grid-column: 1 / -1; width: 100%; min-height: 1.75rem; accent-color: #4f46e5; }
+.image-list li[aria-busy="true"] img { opacity: 0.45; }
 .image-list li { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #fff; box-shadow: var(--shadow-soft); }
-.image-list img { width: 100%; height: 9rem; border-radius: 0.5rem; background: #f1f5f9; object-fit: contain; }
+.image-list img { width: 100%; height: 14rem; border-radius: 0.5rem; background: #f1f5f9; object-fit: contain; }
 .image-list p { overflow: hidden; font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
 .image-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; }
 .image-actions button { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; color: #3730a3; cursor: pointer; transition: background-color var(--ease); }
 .image-actions button:hover:not(:disabled) { background: #eef2ff; }
 .image-actions button:focus-visible { outline: 2px solid #312e81; }
 .image-actions button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ---------- Smart conversions ---------- */
+@media (max-width: 639px) { #tab-image-pdf { grid-column: 1 / -1; } .menu-anchor .tab { width: 100%; } }
+.menu-anchor { position: relative; }
+.smart-menu { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 30; display: grid; gap: 0.125rem; width: 13rem; padding: 0.375rem; border: 1px solid #c7d2fe; border-radius: 0.875rem; background: #fff; box-shadow: 0 12px 32px -8px rgb(15 23 42 / 0.3); }
+.smart-menu[hidden] { display: none; }
+@media (min-width: 640px) { .smart-menu { right: auto; left: 0; } }
+.smart-menu button { min-height: 2.75rem; padding: 0.375rem 0.875rem; border-radius: 0.625rem; color: #1e1b4b; font-size: 0.9375rem; font-weight: 600; text-align: left; cursor: pointer; transition: background-color var(--ease); }
+.smart-menu button:hover { background: #eef2ff; }
+.smart-menu button[aria-checked="true"] { background: #eef2ff; color: #3730a3; }
+.smart-menu button[aria-checked="true"]::after { content: "✓"; float: right; }
+.smart-menu button:focus-visible { outline: 2px solid #312e81; outline-offset: -2px; }
+.theme-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.theme-picker label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.375rem 0.875rem; border: 1px solid #cbd5e1; border-radius: 0.625rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color var(--ease); }
+.theme-picker label:hover { background: #f8fafc; }
+.theme-picker label:has(:checked) { border-color: #312e81; box-shadow: inset 0 0 0 1px #312e81; }
+.theme-picker label:focus-within { outline: 2px solid #312e81; outline-offset: 2px; }
+.theme-swatch { display: flex; overflow: hidden; border: 1px solid #cbd5e1; border-radius: 0.25rem; }
+.theme-swatch i { width: 0.75rem; height: 1.25rem; }
+.smart-preview { max-height: 38rem; overflow: auto; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; background: #e2e8f0; overscroll-behavior: contain; }
+.smart-preview:focus-visible { outline: 2px solid #312e81; }
+.smart-preview.is-deck { display: grid; align-content: start; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+.smart-preview .slide { border-radius: 0.25rem; box-shadow: 0 1px 4px rgb(15 23 42 / 0.2); }
+.smart-paper { max-width: 60rem; margin: 0 auto; padding: 1rem; background: #fff; box-shadow: 0 1px 4px rgb(15 23 42 / 0.2); overflow-wrap: anywhere; }
+.smart-paper table { min-width: 100%; }
+@media (min-width: 640px) { .smart-paper { padding: 2.5rem; } }
 
 /* ---------- Typography and small screens ---------- */
 body { line-height: 1.6; text-wrap: pretty; }
@@ -969,10 +1006,10 @@ main .text-xs { line-height: 1.55; }
   .image-page { position: relative; box-sizing: border-box; width: 210mm; height: 296mm; page-break-after: always; break-after: page; break-inside: avoid; }
   .image-page.landscape { width: 297mm; height: 209mm; }
   .image-page.margin { padding: 20mm; }
-  .image-page.signed { padding-bottom: 20mm; }
   .image-page:last-child { page-break-after: auto; break-after: auto; }
   .image-page img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .image-page p { position: absolute; inset: auto 0 7mm; color: #555555; font: 9pt 'Times New Roman', serif; text-align: center; }
+  #printDocument .slide { width: 1280px; height: 720px; page-break-after: always; break-after: page; break-inside: avoid; }
+  #printDocument .slide:last-child { page-break-after: auto; break-after: auto; }
   button, select, textarea, .btn-secondary { display: none !important; }
   /* Once there is something to export, only the export document is printed, never the app screen. */
   body.has-export > main { display: none; }
@@ -982,7 +1019,7 @@ main .text-xs { line-height: 1.55; }
 </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-<noscript><p class="p-4">TrueDraftAI needs JavaScript. / TrueDraftAI için JavaScript gereklidir.</p></noscript>
+<noscript><p class="p-4">AIdraftUE needs JavaScript. / AIdraftUE için JavaScript gereklidir.</p></noscript>
 
 <!-- Icons used by the buttons, drawn inline so nothing is loaded. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -991,6 +1028,7 @@ main .text-xs { line-height: 1.55; }
   <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></symbol>
   <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
   <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
   <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></symbol>
   <symbol id="icon-remove" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -1003,7 +1041,7 @@ main .text-xs { line-height: 1.55; }
       <!-- Logo: fountain pen nib and writing lines. The favicon in <head> uses the same shapes. -->
       <svg id="logo" class="shrink-0" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(38 14 37)"><path d="M9 3h10l4 13-9 21L5 16z" fill="#312e81"/><path d="M14 18v17" stroke="#fff" stroke-width="1.8"/><circle cx="14" cy="16" r="2.6" fill="#fff"/></g><path d="M3 41c5-4 9-4 13-1s8 3 12 0 8-3 17 0M32 32c3-3 5-3 7-1s4 2 6 0" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/></svg>
       <div>
-        <h1 class="brand" data-site="name">TrueDraftAI</h1>
+        <h1 class="brand" data-site="name">AIdraftUE</h1>
         <p class="text-sm text-slate-600" data-i18n="tagline"></p>
       </div>
     </div>
@@ -1015,8 +1053,10 @@ main .text-xs { line-height: 1.55; }
 
   <div role="tablist" class="tabs" data-i18n-label="tabsLabel">
     <button type="button" role="tab" id="tab-analyzer" data-tab="analyzer" aria-controls="analyzer" class="tab" data-i18n="tabAnalyzer"></button>
-    <button type="button" role="tab" id="tab-word-pdf" data-tab="word-pdf" aria-controls="converter" class="tab" data-i18n="tabWordPdf"></button>
-    <button type="button" role="tab" id="tab-pdf-word" data-tab="pdf-word" aria-controls="converter" class="tab" data-i18n="tabPdfWord"></button>
+    <div role="presentation" class="menu-anchor">
+      <button type="button" role="tab" id="tab-smart" data-tab="smart" aria-controls="smart" aria-haspopup="menu" aria-expanded="false" class="tab"><span data-i18n="tabSmart"></span> <span aria-hidden="true">▾</span></button>
+      <div id="smartMenu" role="menu" class="smart-menu" data-i18n-label="smartMenu" hidden></div>
+    </div>
     <button type="button" role="tab" id="tab-image-pdf" data-tab="image-pdf" aria-controls="imager" class="tab" data-i18n="tabImagePdf"></button>
   </div>
   </div>
@@ -1150,42 +1190,21 @@ main .text-xs { line-height: 1.55; }
   </section>
   </div>
 
-  <!-- Both converters share this panel; the active tab decides the file type and the action. -->
-  <div id="converter" role="tabpanel" class="panel" hidden>
-    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-      <h2 id="convertTitle" class="text-xl font-bold"></h2>
-      <p id="convertIntro" class="mt-1 text-sm text-slate-600"></p>
-      <p id="convertLimits" class="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"></p>
-      <label class="dropzone mt-3">
-        <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><strong id="convertUpload"></strong><span class="block text-sm text-slate-600" data-i18n="dropHint"></span></span>
-        <input id="convertFile" type="file" class="sr-only">
-      </label>
-      <div class="mt-3">
-        <button type="button" id="convertDownload" class="btn-primary cursor-pointer rounded-lg bg-indigo-700 px-6 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-400"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span id="convertAction"></span></button>
-      </div>
-      <p id="convertStatus" role="status" class="mt-2 text-sm font-medium text-indigo-800" hidden></p>
-      <p id="convertMessage" role="alert" class="mt-2 text-sm font-medium text-red-800" hidden></p>
-      <p id="convertHint" class="mt-2 text-xs text-slate-600"></p>
-    </section>
-    <section id="convertResult" aria-labelledby="convertPreviewTitle" hidden>
-      <h3 id="convertPreviewTitle" class="font-semibold" data-i18n="previewTitle"></h3>
-      <p id="convertName" translate="no" class="mt-1 text-sm break-words"></p>
-      <p id="convertNotes" class="mt-1 text-sm text-slate-600"></p>
-      <div id="convertPreview" translate="no" tabindex="0" role="region" aria-labelledby="convertPreviewTitle" class="sheet mt-2"></div>
-    </section>
-  </div>
-
   <!-- Image to PDF: the pictures stay in memory as data: URLs, which the policy already allows. -->
   <div id="imager" role="tabpanel" aria-labelledby="tab-image-pdf" class="panel" hidden>
     <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
       <h2 class="text-xl font-bold" data-i18n="imageTitle"></h2>
       <p class="mt-1 text-sm text-slate-600" data-i18n="imageIntro"></p>
-      <label class="dropzone mt-3">
+      <div class="image-sources mt-3">
+      <label class="dropzone">
         <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><strong data-i18n="imageUpload"></strong><span class="block text-sm text-slate-600" data-i18n="imageLimits"></span></span>
         <input id="imageFiles" type="file" accept=".jpg,.jpeg,.png,.webp" multiple class="sr-only">
       </label>
+      <button type="button" id="cameraButton" class="btn-primary camera-button cursor-pointer rounded-lg px-6 py-2.5 font-semibold text-white"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span data-i18n="cameraButton"></span></button>
+      <!-- Phones open the back camera, computers open the file picker. -->
+      <input id="cameraFile" type="file" accept="image/*" capture="environment" class="hidden" tabindex="-1" aria-hidden="true">
+      </div>
       <p id="imageMessage" role="alert" class="mt-2 text-sm font-medium text-red-800" hidden></p>
       <div class="image-options mt-3 text-sm">
         <fieldset><legend class="font-semibold" data-i18n="imageOrientation"></legend>
@@ -1196,7 +1215,6 @@ main .text-xs { line-height: 1.55; }
           <label><input type="radio" name="imagePlacement" value="fit"> <span data-i18n="imageFit"></span></label>
           <label><input type="radio" name="imagePlacement" value="margin" checked> <span data-i18n="imageMargin"></span></label>
         </fieldset>
-        <label><input type="checkbox" id="imageFooter" checked> <span data-i18n="imageFooter"></span></label>
       </div>
       <div class="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" id="imageSave" class="btn-primary cursor-pointer rounded-lg px-6 py-2.5 font-semibold text-white disabled:cursor-not-allowed"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="imageSave"></span></button>
@@ -1207,6 +1225,37 @@ main .text-xs { line-height: 1.55; }
     <section id="imageResult" aria-labelledby="imagePagesTitle" hidden>
       <h3 id="imagePagesTitle" class="font-semibold"></h3>
       <ol id="imageList" class="image-list mt-2"></ol>
+    </section>
+  </div>
+
+  <!-- Smart conversions: styled slides and tables with a live preview. The menu in the top bar picks the conversion. -->
+  <div id="smart" role="tabpanel" aria-labelledby="tab-smart" class="panel" hidden>
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h2 id="smartTitle" class="text-xl font-bold"></h2>
+      <p id="smartIntro" class="mt-1 text-sm text-slate-600"></p>
+      <label class="dropzone mt-3">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong id="smartUpload"></strong><span class="block text-sm text-slate-600" data-i18n="dropHint"></span></span>
+        <input id="smartFile" type="file" class="sr-only">
+      </label>
+      <p id="smartStatus" role="status" class="mt-2 text-sm font-medium text-indigo-800" hidden></p>
+      <p id="smartMessage" role="alert" class="mt-2 text-sm font-medium text-red-800" hidden></p>
+      <fieldset class="mt-3"><legend class="mb-2 text-sm font-semibold" data-i18n="smartTheme"></legend>
+        <div id="smartThemes" class="theme-picker"></div>
+      </fieldset>
+    </section>
+    <p id="smartEmpty" class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-600" data-i18n="smartEmpty"></p>
+    <section id="smartResult" aria-labelledby="smartPreviewTitle" hidden>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="smartPreviewTitle" class="font-semibold" data-i18n="smartPreview"></h3>
+          <p id="smartName" translate="no" class="text-sm break-words"></p>
+        </div>
+        <div id="smartActions" class="flex flex-wrap gap-2"></div>
+      </div>
+      <p id="smartNotes" class="mt-1 text-sm text-slate-600"></p>
+      <div id="smartPreview" translate="no" tabindex="0" role="region" aria-labelledby="smartPreviewTitle" class="smart-preview mt-2"></div>
+      <p id="smartHint" class="mt-2 text-xs text-slate-600"></p>
     </section>
   </div>
 
@@ -1223,19 +1272,12 @@ main .text-xs { line-height: 1.55; }
 <!-- Filled just before printing; visible on paper only. -->
 <article id="printDocument" translate="no"></article>
 
-<!-- Site identity. The page, the file names and the signature of every export use these values. -->
+<!-- Site identity. The page and the file names of the exports use these values. -->
 <script id="config">
 "use strict";
-const SITE_NAME = "TrueDraftAI";
+const SITE_NAME = "AIdraftUE";
 const SITE_DOMAIN = "truedraftai.com";
-const SITE_FOOTER_TEXT = {
-  tr: `${SITE_NAME} ile analiz edildi ve düzenlendi — ${SITE_DOMAIN}`,
-  en: `Analyzed and formatted with ${SITE_NAME} — ${SITE_DOMAIN}`,
-};
-const SITE_IMAGE_FOOTER_TEXT = {
-  tr: `${SITE_NAME} ile oluşturuldu — ${SITE_DOMAIN}`,
-  en: `Created with ${SITE_NAME} — ${SITE_DOMAIN}`,
-};
+const EXPORT_SUFFIX = "_aiue"; // ends the name of every exported file; the pages themselves carry no site name
 </script>
 
 <!-- Analysis engine: pure functions, no DOM access. -->
@@ -1880,6 +1922,10 @@ const Extractor = (() => {
               }
               if (item.str.trim()) {
                 line.h = Math.max(line.h, height);
+                // Pieces of a line that stand clearly apart, for finding table columns.
+                const part = line.parts?.at(-1);
+                if (part && x - part.end < height * 1.1 && x > part.x) Object.assign(part, { text: part.text + (x - part.end > height * 0.15 ? " " : "") + item.str, end: x + item.width });
+                else (line.parts ||= []).push({ text: item.str, x, end: x + item.width });
                 // A wide gap inside a line, other than after a list number, means table cells.
                 if (line.filled > 2 && x - line.last > line.h * 2.5) line.row = true;
                 line.last = x + item.width;
@@ -2014,7 +2060,8 @@ const Extractor = (() => {
   }
 
   // Resolves to {text, truncated} for TXT and {blocks, images, truncated} for PDF and DOCX; rejects with an error that has a `code`.
-  async function extract(file) {
+  // With `tables`, the rows of a PDF that line up in columns become tables.
+  async function extract(file, { tables = false } = {}) {
     const kind = (file.name.match(/\.(txt|pdf|docx)$/i) || [])[1]?.toLowerCase();
     if (!kind) throw fail("type");
     if (file.size > MAX_BYTES) throw fail("size");
@@ -2034,7 +2081,8 @@ const Extractor = (() => {
     }
 
     if (kind !== "txt") {
-      const model = kind === "docx" ? DocModel.fromHtml(String(result.html)) : DocModel.fromPdfLines(result.lines);
+      const model = kind === "docx" ? DocModel.fromHtml(String(result.html)) : DocModel.fromPdfLines(tables ? PdfTables.mark(result.lines) : result.lines);
+      if (tables) model.blocks = PdfTables.join(model.blocks);
       if (!model.blocks.length) throw fail(kind === "pdf" ? "scanned" : "noText");
       return { ...model, truncated: model.truncated || !!result.cut };
     }
@@ -2219,7 +2267,7 @@ const DocModel = (() => {
       const runs = trimRuns(line.runs.map((run) => ({ text: clean(String(run.text)), ...(run.b ? { b: true } : {}), ...(run.i ? { i: true } : {}) })));
       const text = runs.map((run) => run.text).join("");
       const marked = (key) => runs.every((run) => run[key] || !/[\p{L}\p{N}]/u.test(run.text));
-      return { runs, text, x: number(line.x), end: number(line.end), y: number(line.y), h: Math.round(number(line.h) * 2) / 2,
+      return { runs, text, table: line.table, x: number(line.x), end: number(line.end), y: number(line.y), h: Math.round(number(line.h) * 2) / 2,
         page: number(line.page), row: line.row === true, left: number(line.left), right: number(line.right), bold: marked("b"), italic: marked("i") };
     }).filter((line) => line.text);
     lines = withoutPageFurniture(lines);
@@ -2234,6 +2282,7 @@ const DocModel = (() => {
     const centered = (line) => Math.abs((line.x + line.end) / 2 - (line.left + line.right) / 2) < 12 && line.end - line.x < full * 0.9;
 
     const isHeading = (line) => {
+      if (line.table) return false;
       if (isReferencesTitle(line.text)) return true;
       if (line.row) return false;
       if (Engine.words(line.text).length > 20 || !/^(?:\d[\d.)]*\s+)?["“'‘(]?\p{Lu}/u.test(line.text) || /[.;,:]$/.test(line.text) || CAPTION.test(line.text)) return false;
@@ -2260,6 +2309,11 @@ const DocModel = (() => {
     let hanging = false;
     lines.forEach((line, i) => {
       const previous = lines[i - 1];
+      if (line.table) { // set by PdfTables on every line of the table
+        if (blocks.at(-1) !== line.table) blocks.push(line.table);
+        open = null;
+        return;
+      }
       if (line.heading) {
         if (line.continues && open?.type === "h") return append(open, line);
         blocks.push(open = { type: "h", level: levelOf(line), runs: line.runs });
@@ -2297,9 +2351,10 @@ const DocModel = (() => {
     }
 
     const finished = blocks.map((block) => {
+      if (block.type === "table") return block;
       const runs = trimRuns(block.type === "h" ? block.runs.map((run) => ({ ...run, b: false, i: false })) : block.runs);
       return { ...block, runs };
-    }).filter((block) => block.runs.length);
+    }).filter((block) => block.type === "table" || block.runs.length);
     return { ...limit(finished), images: 0 };
   }
 
@@ -2550,8 +2605,6 @@ const DocModel = (() => {
     "apa-quote": `${SINGLE("10pt", "2pt")} font-style: italic; ${KEEP}`,
     "apa-label": `${SINGLE("0pt", "2pt")} font-weight: bold; ${KEEP}`,
     "apa-report-item": SINGLE("0pt", "3pt"),
-    "apa-site-footer": "font-family: 'Times New Roman', serif; font-size: 9pt; color: #555555; text-align: center; text-indent: 0cm; line-height: 115%; " +
-      "border-top: 1px solid #dddddd; padding-top: 8px; margin-top: 24px; margin-right: 0cm; margin-bottom: 0pt; margin-left: 0cm; page-break-inside: avoid;",
   };
   const APA_CSS = Object.entries(APA_STYLES).map(([name, rules]) => `.${name} { ${rules} }`).join("\n");
 
@@ -2583,7 +2636,6 @@ const DocModel = (() => {
       markForWord(heading, heading.tagName === "H3");
     });
     root.querySelectorAll("th > p").forEach((text) => markForWord(text, false));
-    root.querySelectorAll(".apa-site-footer").forEach((footer) => { footer.align = "center"; });
     // Every element carries its own style: LibreOffice ignores table and list classes, and adds indents up
     // when a class and the element both set them.
     root.querySelectorAll("[class]").forEach((element) => {
@@ -2624,6 +2676,1394 @@ ${root.outerHTML}
   }
 
   return { APA_CSS, fromHtml, fromText, fromPdfLines, isKnownHeading, isReferencesTitle, leafText, layout, revise, build, appendRuns, apaNodes, wordBlob, toPlainText, plainLeaf };
+})();
+</script>
+
+<!-- Excel files: reads and writes .xlsx with browser features only (ZIP, XML), so no library is loaded. -->
+<script id="workbook">
+"use strict";
+const Workbook = (() => {
+  const MAX_UNZIPPED = 60 * 1024 * 1024; // all parts together; stops zip bombs
+  const MAX_ROWS = 5000;                 // per sheet
+  const MAX_COLUMNS = 50;
+  const MAX_CELLS = 60000;               // whole workbook, keeps the page responsive
+  const fail = (code) => Object.assign(new Error(code), { code });
+
+  /* ---------- ZIP ---------- */
+  // Lists the entries from the central directory: name -> {method, packed, offset}.
+  function zipEntries(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let end = bytes.length - 22;
+    while (end >= 0 && end > bytes.length - 65558 && view.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0 || view.getUint32(end, true) !== 0x06054b50) throw fail("corrupt");
+    const entries = new Map();
+    let at = view.getUint32(end + 16, true);
+    for (let i = view.getUint16(end + 10, true); i > 0; i--) {
+      if (view.getUint32(at, true) !== 0x02014b50) throw fail("corrupt");
+      const nameLength = view.getUint16(at + 28, true);
+      const name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nameLength));
+      entries.set(name.replace(/\\/g, "/"), { method: view.getUint16(at + 10, true), packed: view.getUint32(at + 20, true), offset: view.getUint32(at + 42, true) });
+      at += 46 + nameLength + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+    }
+    return entries;
+  }
+
+  // Returns read(name) -> text or null. The size limit counts the real output, not the size the file claims.
+  function zipReader(bytes) {
+    const entries = zipEntries(bytes);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let budget = MAX_UNZIPPED;
+    return async (name) => {
+      const entry = entries.get(name);
+      if (!entry) return null;
+      const start = entry.offset + 30 + view.getUint16(entry.offset + 26, true) + view.getUint16(entry.offset + 28, true);
+      const packed = bytes.subarray(start, start + entry.packed);
+      if (entry.method !== 0 && entry.method !== 8) throw fail("corrupt");
+      const stream = entry.method === 0 ? new Blob([packed]).stream() : new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const reader = stream.getReader();
+      const decoder = new TextDecoder();
+      let text = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) return text + decoder.decode();
+        budget -= value.length;
+        if (budget < 0) { reader.cancel().catch(() => {}); throw fail("tooBig"); }
+        text += decoder.decode(value, { stream: true });
+      }
+    };
+  }
+
+  const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+  const crc32 = (bytes) => { let c = ~0; for (const b of bytes) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
+
+  // Writes an uncompressed ZIP file, which every spreadsheet program opens.
+  function zip(files) {
+    const parts = [];
+    const directory = [];
+    let offset = 0;
+    const record = (signature, fields) => {
+      const out = new DataView(new ArrayBuffer(4 + fields.reduce((sum, [size]) => sum + size, 0)));
+      out.setUint32(0, signature, true);
+      let at = 4;
+      for (const [size, value] of fields) { if (size === 2) out.setUint16(at, value, true); else out.setUint32(at, value, true); at += size; }
+      return new Uint8Array(out.buffer);
+    };
+    for (const [name, text] of files) {
+      const data = new TextEncoder().encode(text);
+      const label = new TextEncoder().encode(name);
+      const common = [[2, 20], [2, 0x0800], [2, 0], [2, 0], [2, 0x21], [4, crc32(data)], [4, data.length], [4, data.length], [2, label.length], [2, 0]];
+      const local = record(0x04034b50, common);
+      directory.push(record(0x02014b50, [[2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), label);
+      parts.push(local, label, data);
+      offset += local.length + label.length + data.length;
+    }
+    const size = directory.reduce((sum, part) => sum + part.length, 0);
+    return [...parts, ...directory, record(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]])];
+  }
+
+  /* ---------- Reading .xlsx ---------- */
+  function parseXml(text) {
+    if (text === null) return null;
+    if (/<!DOCTYPE/i.test(text)) throw fail("corrupt"); // Office files never have one; it could define entities
+    const xml = new DOMParser().parseFromString(text, "application/xml");
+    if (xml.getElementsByTagName("parsererror").length) throw fail("corrupt");
+    return xml;
+  }
+  const all = (parent, tag) => (parent ? [...parent.getElementsByTagNameNS("*", tag)] : []);
+  const first = (parent, tag) => all(parent, tag)[0];
+  const RELATION = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const STRICT_RELATION = "http://purl.oclc.org/ooxml/officeDocument/relationships";
+  // Rich text keeps its plain text; phonetic guides are not part of the value.
+  const richText = (item) => all(item, "t").filter((t) => t.parentNode.localName !== "rPh").map((t) => t.textContent).join("");
+
+  const columnIndex = (ref) => [...ref.match(/^[A-Z]+/)[0]].reduce((n, letter) => n * 26 + letter.charCodeAt(0) - 64, 0) - 1;
+  const columnName = (index) => (index >= 26 ? columnName(Math.floor(index / 26) - 1) : "") + String.fromCharCode(65 + (index % 26));
+
+  const BUILT_IN = { 1: "0", 2: "0.00", 3: "#,##0", 4: "#,##0.00", 9: "0%", 10: "0.00%", 11: "0.00E+00", 14: "d.m.yyyy", 15: "d.m.yyyy", 16: "d.m.yyyy", 17: "m.yyyy",
+    18: "h:mm", 19: "h:mm", 20: "h:mm", 21: "h:mm", 22: "d.m.yyyy h:mm", 37: "#,##0", 38: "#,##0", 39: "#,##0.00", 40: "#,##0.00", 45: "h:mm", 46: "h:mm", 47: "h:mm" };
+
+  function formatValue(value, code, lang, date1904) {
+    // Only the positive section counts; quoted text, colors and conditions are not placeholders.
+    const [section] = (code || "").split(";");
+    const literals = [...section.matchAll(/"([^"]*)"|\[\$([^\]-]*)[^\]]*\]/g)].map((m) => m[1] ?? m[2]).join("").trim();
+    const bare = section.replace(/"[^"]*"|\[[^\]]*\]|\\.|_./g, "");
+    if (/[dmyh]/i.test(bare) && !/^general$/i.test(bare.trim())) {
+      const days = value + (date1904 ? 1462 : value < 60 ? 1 : 0); // Excel counts a 29 February 1900
+      const date = new Date(Math.round((days - 25569) * 86400) * 1000);
+      if (Number.isNaN(date.getTime())) return String(value);
+      const options = { timeZone: "UTC", ...(/[dy]/i.test(bare) ? { day: /d/i.test(bare) ? "2-digit" : undefined, month: "2-digit", year: "numeric" } : {}),
+        ...(/h/i.test(bare) ? { hour: "2-digit", minute: "2-digit" } : {}) };
+      return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", options).format(date);
+    }
+    const digits = (bare.match(/\.([0#?]+)/) || ["", ""])[1].length;
+    if (bare.includes("%")) return (value).toLocaleString(lang, { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits });
+    if (!/[0#?]/.test(bare)) return value.toLocaleString(lang, { useGrouping: false, maximumFractionDigits: 10 });
+    if (/e[+-]/i.test(bare)) return value.toExponential(digits);
+    const fixed = value.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: bare.includes(",") });
+    return literals && literals.length <= 4 ? `${fixed} ${literals}` : fixed;
+  }
+
+  // Resolves to {sheets: [{name, block}], truncated, formulas}. A block is a DocModel table.
+  async function read(buffer, lang) {
+    try {
+      return await readParts(zipReader(new Uint8Array(buffer)), lang);
+    } catch (error) {
+      throw error.code ? error : fail("corrupt");
+    }
+  }
+
+  async function readParts(part, lang) {
+    const book = parseXml(await part("xl/workbook.xml"));
+    if (!book) throw fail("corrupt");
+    const targets = new Map(all(parseXml(await part("xl/_rels/workbook.xml.rels")), "Relationship").map((r) => [r.getAttribute("Id"), r.getAttribute("Target")]));
+    const shared = all(parseXml(await part("xl/sharedStrings.xml")), "si").map(richText);
+    const styles = parseXml(await part("xl/styles.xml"));
+    const custom = new Map(all(first(styles, "numFmts"), "numFmt").map((f) => [f.getAttribute("numFmtId"), f.getAttribute("formatCode")]));
+    const formats = all(first(styles, "cellXfs"), "xf").map((xf) => custom.get(xf.getAttribute("numFmtId")) ?? BUILT_IN[xf.getAttribute("numFmtId")] ?? "");
+    const date1904 = /^(?:1|true)$/.test(first(book, "workbookPr")?.getAttribute("date1904") || "");
+
+    const sheets = [];
+    let truncated = false;
+    let formulas = 0; // formulas without a saved result
+    let budget = MAX_CELLS;
+    for (const sheet of all(book, "sheet")) {
+      if (/hidden/i.test(sheet.getAttribute("state") || "")) continue;
+      const target = targets.get(sheet.getAttributeNS(RELATION, "id") || sheet.getAttributeNS(STRICT_RELATION, "id")) || "";
+      const xml = parseXml(await part(target.startsWith("/") ? target.slice(1) : `xl/${target}`));
+      if (!xml) continue; // for example a chart sheet
+      const rows = [];
+      let nextRow = 0;
+      for (const row of all(first(xml, "sheetData"), "row")) {
+        const index = row.hasAttribute("r") ? Number(row.getAttribute("r")) - 1 : nextRow;
+        nextRow = index + 1;
+        const cells = [];
+        let next = 0;
+        for (const cell of all(row, "c")) {
+          const column = cell.hasAttribute("r") ? columnIndex(cell.getAttribute("r")) : next;
+          next = column + 1;
+          const type = cell.getAttribute("t") || "n";
+          const raw = first(cell, "v")?.textContent ?? "";
+          if (!raw && first(cell, "f")) formulas++;
+          let text = raw;
+          if (type === "s") text = shared[Number(raw)] ?? "";
+          else if (type === "inlineStr") text = richText(first(cell, "is"));
+          else if (type === "b") text = raw === "1" ? (lang === "tr" ? "Evet" : "Yes") : (lang === "tr" ? "Hayır" : "No");
+          else if (type === "n" && raw !== "" && Number.isFinite(Number(raw))) text = formatValue(Number(raw), formats[Number(cell.getAttribute("s") || 0)], lang, date1904);
+          text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
+          if (!text) continue;
+          if (column >= MAX_COLUMNS) { truncated = true; continue; }
+          cells[column] = text;
+        }
+        if (!cells.length) continue;
+        budget -= cells.length;
+        if (rows.length >= MAX_ROWS || budget < 0) { truncated = true; break; }
+        rows.push({ index, cells });
+      }
+      if (!rows.length) continue;
+      sheets.push({ name: sheet.getAttribute("name") || "", ...blockOf(rows, all(xml, "mergeCell").map((m) => m.getAttribute("ref"))) });
+    }
+    if (!sheets.length) throw fail("noText");
+    return { sheets, truncated, formulas };
+  }
+
+  // Drops empty rows and columns. A one-cell row above the grid is the title of the sheet, not a header.
+  function blockOf(rows, merges) {
+    const spans = new Map();
+    merges.forEach((ref) => {
+      const m = /^([A-Z]+)(\d+):([A-Z]+)\d+$/.exec(ref || "");
+      if (m) spans.set(`${Number(m[2]) - 1}:${columnIndex(m[1])}`, columnIndex(m[3]) - columnIndex(m[1]) + 1);
+    });
+    const titles = [];
+    while (rows.length > 2 && rows[0].cells.filter(Boolean).length === 1 && rows[1].cells.filter(Boolean).length !== 1) titles.push(rows.shift().cells.find(Boolean));
+    const width = Math.max(...rows.map((row) => row.cells.length));
+    const used = Array.from({ length: width }, (_, c) => c).filter((c) => rows.some((row) => row.cells[c]));
+    const table = rows.map(({ index, cells }) => {
+      const line = [];
+      for (let i = 0; i < used.length; i++) {
+        const text = cells[used[i]] || "";
+        const span = spans.get(`${index}:${used[i]}`) || 1;
+        let colspan = 1;
+        while (i + 1 < used.length && used[i + 1] < used[i - colspan + 1] + span && !cells[used[i + 1]]) { colspan++; i++; }
+        line.push({ header: false, colspan, rowspan: 1, leaves: text ? [{ type: "p", runs: [{ text }] }] : [] });
+      }
+      return line;
+    });
+    return { titles, block: { type: "table", rows: table } };
+  }
+
+  /* ---------- Writing .xlsx ---------- */
+  const escapeXml = (text) => text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+    .replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  // Turns a displayed number into {value, format}, or null when the text must stay as it is:
+  // codes with leading zeros, more than 15 digits, ranges, notes such as "12*".
+  function parseNumber(source, decimal) {
+    const m = /^([-−–+(]?)\s*(%?)\s*(\d[\d.,\u00a0\u202f ]*|[.,]\d+)\s*(%?)\s*(\)?)$/.exec(source.trim());
+    if (!m || (m[1] === "(") !== (m[5] === ")")) return null;
+    const digits = m[3].replace(/[\u00a0\u202f ]/g, "");
+    const group = decimal === "," ? "." : ",";
+    const [whole, fraction = "", ...rest] = digits.split(decimal);
+    if (rest.length || fraction.includes(group) || (fraction && !/^\d+$/.test(fraction))) return null;
+    if (whole.includes(group) && !new RegExp(`^\\d{1,3}(?:\\${group}\\d{3})+$`).test(whole)) return null;
+    if (/\s/.test(m[3].trim()) && !/^\d{1,3}(?:[\u00a0\u202f ]\d{3})+(?:[.,]\d+)?$/.test(m[3].trim())) return null;
+    const plain = whole.split(group).join("");
+    if (/^0\d/.test(plain) || plain.length + fraction.length > 15) return null;
+    const percent = !!(m[2] || m[4]);
+    const size = Number(`${plain || 0}.${fraction || 0}${percent ? "e-2" : ""}`); // the exponent avoids rounding errors such as 0.19899999
+    const places = fraction ? `.${"0".repeat(fraction.length)}` : "";
+    return { value: /[-−–(]/.test(m[1] || "+") ? -size : size, format: (whole.includes(group) ? "#,##0" : "0") + places + (percent ? "%" : "") };
+  }
+
+  // The decimal sign of a table: clear cases such as "72,5" or "1.234,50" vote; the language decides a tie.
+  function decimalSign(texts, lang) {
+    let comma = 0;
+    for (const text of texts) {
+      if (/\d,\d{1,2}(?!\d)|\d,\d{4,}|\d\.\d{3},\d|(?:^|\D)0,\d/.test(text)) comma++;
+      if (/\d\.\d{1,2}(?!\d)|\d\.\d{4,}|\d,\d{3}\.\d|(?:^|\D)0?\.\d/.test(text)) comma--;
+    }
+    return comma > 0 ? "," : comma < 0 ? "." : lang === "tr" ? "," : ".";
+  }
+
+  // tables: [{name, title, info}], info from SmartLayout.analyzeTable. Returns the .xlsx file as a Blob.
+  function write(tables, theme, lang) {
+    const color = (hex) => `<color rgb="FF${hex.slice(1).toUpperCase()}"/>`;
+    const fill = (hex) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${hex.slice(1).toUpperCase()}"/><bgColor indexed="64"/></patternFill></fill>`;
+    const font = (size, hex, bold) => `<font>${bold ? "<b/>" : ""}<sz val="${size}"/>${color(hex)}<name val="Calibri"/><family val="2"/></font>`;
+    const formats = ["General"];  // number formats, ids from 164 on
+    const styles = [];            // "font|fill|border|format|align" -> index in cellXfs
+    const styleOf = (...key) => { const name = key.join("|"); if (!styles.includes(name)) styles.push(name); return styles.indexOf(name) + 1; };
+    const formatOf = (code) => { if (!formats.includes(code)) formats.push(code); return formats.indexOf(code); };
+
+    const names = new Set();
+    const sheetName = (wanted, index) => {
+      const base = (wanted || `${index + 1}`).replace(/[\\/?*[\]:]/g, " ").replace(/^'+|'+$/g, "").trim().slice(0, 28) || `${index + 1}`;
+      let name = base;
+      for (let n = 2; names.has(name.toLowerCase()); n++) name = `${base.slice(0, 25)} ${n}`;
+      names.add(name.toLowerCase());
+      return name;
+    };
+    const sheets = tables.map(({ name, title, info }, index) => {
+      const decimal = decimalSign(info.rows.flatMap((row) => row.cells.map((cell) => cell.text)), lang);
+      const merges = [];
+      const lines = [];
+      const text = (ref, value, style) => (value ? `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(value)}</t></is></c>` : `<c r="${ref}" s="${style}"/>`);
+      const top = title ? 3 : 1; // a title row and a small gap come first
+      if (title) lines.push(`<row r="1" ht="24" customHeight="1">${text("A1", title, styleOf(4, 0, 0, 0, "left"))}</row>`);
+      info.rows.forEach((row, r) => {
+        const at = top + r;
+        const cells = row.cells.map((cell, c) => {
+          const ref = columnName(c) + at;
+          if (cell.span > 1) merges.push(`${ref}:${columnName(c + cell.span - 1)}${at}`);
+          const align = info.columns[c].align;
+          const look = row.kind === "header" ? [1, 2, 0] : row.kind === "total" ? [2, 4, 2] : [3, row.zebra ? 3 : 0, 1];
+          const number = row.kind === "header" ? null : parseNumber(cell.text, decimal);
+          if (!number) return text(ref, cell.text, styleOf(...look, 0, align));
+          return `<c r="${ref}" s="${styleOf(...look, formatOf(number.format), align)}"><v>${number.value}</v></c>`;
+        });
+        lines.push(`<row r="${at}">${cells.join("")}</row>`);
+      });
+      const headEnd = top + info.headerRows - 1;
+      const last = top + info.rows.length - 1;
+      const lastColumn = columnName(info.columns.length - 1);
+      const totals = info.rows.filter((row) => row.kind === "total").length;
+      const filter = info.headerRows === 1 && !merges.length && info.rows.length - totals > 1 ? `<autoFilter ref="A${top}:${lastColumn}${last - (info.rows.at(-1).kind === "total" ? 1 : 0)}"/>` : "";
+      const pane = info.headerRows ? `<pane ySplit="${headEnd}" topLeftCell="A${headEnd + 1}" activePane="bottomLeft" state="frozen"/>` : "";
+      return { name: sheetName(name, index), xml: `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` +
+        `<sheetViews><sheetView showGridLines="0" workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/>` +
+        `<cols>${info.columns.map((column, c) => `<col min="${c + 1}" max="${c + 1}" width="${Math.min(60, Math.max(10, column.chars + 4))}" customWidth="1"/>`).join("")}</cols>` +
+        `<sheetData>${lines.join("")}</sheetData>${filter}${merges.length ? `<mergeCells count="${merges.length}">${merges.map((ref) => `<mergeCell ref="${ref}"/>`).join("")}</mergeCells>` : ""}` +
+        `<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${info.columns.length > 6 ? "landscape" : "portrait"}" fitToHeight="0"/>` +
+        `<headerFooter><oddFooter>&amp;R&amp;P / &amp;N</oddFooter></headerFooter></worksheet>` };
+    });
+
+    const line = (side, hex, style) => `<${side} style="${style}">${color(hex)}</${side}>`;
+    const xfs = styles.map((key) => {
+      const [f, b, border, format, align] = key.split("|");
+      return `<xf numFmtId="${format === "0" ? 0 : 163 + Number(format)}" fontId="${f}" fillId="${b}" borderId="${border}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${align}" vertical="center"${f === "4" ? "" : ' wrapText="1"'}/></xf>`;
+    });
+    const custom = formats.slice(1);
+    const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    const MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    const PACKAGE = "http://schemas.openxmlformats.org/package/2006";
+    const TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml";
+    const files = [
+      ["[Content_Types].xml", `<Types xmlns="${PACKAGE}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>` +
+        `<Override PartName="/xl/workbook.xml" ContentType="${TYPE}.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${TYPE}.styles+xml"/>` +
+        sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${TYPE}.worksheet+xml"/>`).join("") + "</Types>"],
+      ["_rels/.rels", `<Relationships xmlns="${PACKAGE}/relationships"><Relationship Id="rId1" Type="${RELATION}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `<workbook xmlns="${MAIN}" xmlns:r="${RELATION}"><sheets>${sheets.map((s, i) => `<sheet name="${escapeXml(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `<Relationships xmlns="${PACKAGE}/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${RELATION}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}` +
+        `<Relationship Id="rId${sheets.length + 1}" Type="${RELATION}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", `<styleSheet xmlns="${MAIN}">` +
+        (custom.length ? `<numFmts count="${custom.length}">${custom.map((code, i) => `<numFmt numFmtId="${164 + i}" formatCode="${escapeXml(code)}"/>`).join("")}</numFmts>` : "") +
+        `<fonts count="5">${font(11, "#000000")}${font(11, theme.headInk, true)}${font(11, theme.primary, true)}${font(11, theme.ink)}${font(15, theme.primary, true)}</fonts>` +
+        `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill(theme.head)}${fill(theme.zebra)}${fill(theme.soft)}</fills>` +
+        `<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/>${line("bottom", theme.line, "thin")}<diagonal/></border>` +
+        `<border><left/><right/>${line("top", theme.primary, "medium")}<bottom/><diagonal/></border></borders>` +
+        `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length + 1}"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sheets.map((sheet, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheet.xml]),
+    ];
+    return new Blob(zip(files.map(([name, xml]) => [name, head + xml])), { type: `${TYPE}.sheet` });
+  }
+
+  return { read, write, parseNumber, decimalSign };
+})();
+</script>
+
+<!-- Smart layout: slide templates, themes, table analysis and their HTML, print and Word output. -->
+<script id="smart-layout">
+"use strict";
+/* ---------- Tables in PDF files ---------- */
+// A PDF has no tables, only positioned text. Rows of fragments that line up in columns are marked on
+// their source lines, and DocModel.fromPdfLines then puts one table block in their place.
+const PdfTables = (() => {
+  const LIST_MARKER = /^(?:[•▪●◦‣*–-]|\d{1,2}[.)]|[a-z][.)])$/i;
+
+  function mark(lines) {
+    const pages = new Map();
+    lines.forEach((line) => pages.set(line.page, [...(pages.get(line.page) || []), line]));
+    pages.forEach(markPage);
+    return lines;
+  }
+
+  function markPage(lines) {
+    const rows = []; // visual rows, top to bottom
+    const pieces = lines.flatMap((line) => (Array.isArray(line.parts) ? line.parts : [])
+      .map((part) => ({ text: String(part.text).replace(/\s+/g, " ").trim(), x: Number(part.x) || 0, end: Number(part.end) || 0, y: Number(line.y) || 0, h: Number(line.h) || 10, line })))
+      .filter((piece) => piece.text).sort((a, b) => b.y - a.y || a.x - b.x);
+    for (const piece of pieces) {
+      const row = rows.at(-1);
+      // Closer than two text lines can be: the same row, with cells aligned to its top, middle or bottom.
+      if (row && row.low - piece.y < Math.max(row.h, piece.h) * 0.85) { row.pieces.push(piece); row.low = piece.y; }
+      else rows.push({ y: piece.y, low: piece.y, h: piece.h, pieces: [piece] });
+    }
+    rows.forEach((row) => row.pieces.sort((a, b) => (Math.min(a.end, b.end) > Math.max(a.x, b.x) ? b.y - a.y : a.x - b.x)));
+
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].pieces.length < 2) continue;
+      const region = [rows[i]];
+      let last = i; // the last row with two or more pieces
+      for (let j = i + 1; j < rows.length; j++) {
+        const gap = rows[j - 1].low - rows[j].y;
+        if (gap > rows[j].h * 4) break;
+        if (rows[j].pieces.length > 1) { region.push(...rows.slice(last + 1, j + 1)); last = j; }
+        else if (j - last > 3 || gap > rows[j].h * 1.8) break;
+      }
+      // A wrapped cell can leave one-piece rows after the last full row.
+      const table = region.length > 1 ? toTable(region) : null;
+      if (!table) { if (region.length > 2) i = last; continue; }
+      while (last + 1 < rows.length && rows[last + 1].pieces.length === 1 && table.accepts(rows[last + 1], rows[last])) region.push(rows[++last]);
+      const { block } = toTable(region) || table;
+      region.forEach((row) => row.pieces.forEach((piece) => { piece.line.table = block; }));
+      i = last;
+    }
+  }
+
+  function toTable(rows) {
+    // The usual number of pieces shows the columns; wider or narrower rows (group headings, totals) follow them.
+    const counts = new Map();
+    rows.forEach(({ pieces }) => { if (pieces.length > 1) counts.set(pieces.length, (counts.get(pieces.length) || 0) + 1); });
+    const usual = [...counts].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+    if (!usual || (counts.get(usual) < 2 && rows.length < 3)) return null;
+    const columns = [];
+    const spans = rows.filter((row) => row.pieces.length >= usual).flatMap((row) => row.pieces).map(({ x, end }) => ({ x, end })).sort((a, b) => a.x - b.x);
+    for (const span of spans) {
+      const column = columns.at(-1);
+      if (column && span.x < column.end + 1) column.end = Math.max(column.end, span.end);
+      else columns.push({ ...span });
+    }
+    // A centered header over left-aligned cells gives two spans for one column. Neighbors that never occur
+    // in the same row are joined, nearest first, until no row is narrower than the table.
+    const within = (column, piece) => piece.x >= column.x - 1 && piece.end <= column.end + 1;
+    const most = Math.max(...rows.map((row) => row.pieces.filter((piece, i) => !row.pieces.slice(0, i).some((other) => Math.min(other.end, piece.end) > Math.max(other.x, piece.x))).length));
+    while (columns.length > most) {
+      const joinable = columns.slice(1).map((column, i) => ({ i, gap: column.x - columns[i].end }))
+        .filter(({ i }) => !rows.some((row) => row.pieces.some((piece) => within(columns[i], piece)) && row.pieces.some((piece) => within(columns[i + 1], piece))))
+        .sort((a, b) => a.gap - b.gap)[0];
+      if (!joinable) break;
+      columns.splice(joinable.i, 2, { x: columns[joinable.i].x, end: columns[joinable.i + 1].end });
+    }
+    if (columns.length < 2 || columns.length > 30) return null;
+
+    const all = rows.flatMap((row) => row.pieces);
+    const average = all.reduce((sum, piece) => sum + piece.text.length, 0) / all.length;
+    if (columns.length <= 3 && average > 42) return null; // text columns of a page, not a table
+    const columnOf = (piece) => {
+      const overlap = (c) => Math.min(c.end, piece.end) - Math.max(c.x, piece.x);
+      return columns.reduce((best, c, i) => (overlap(c) > overlap(columns[best]) ? i : best), 0);
+    };
+    if (columns.length === 2 && all.filter((piece) => columnOf(piece) === 0).every((piece) => LIST_MARKER.test(piece.text))) return null;
+
+    const gaps = rows.slice(1).map((row, i) => rows[i].low - row.y).filter((_, i) => rows[i].pieces.length > 1 && rows[i + 1].pieces.length > 1).sort((a, b) => a - b);
+    const typical = gaps[Math.floor(gaps.length / 2)] || rows[0].h * 1.6;
+    const continues = (row, previous, next) => {
+      const gap = previous.low - row.y;
+      // The first line of a tall cell whose neighbors are centered belongs to the row below it.
+      if (next && row.pieces.length < columns.length && row.low - next.y < gap * 0.85) return false;
+      if (gap < typical * 0.8 && gap < row.h * 1.6) return true; // closer than the rows of the table are: a wrapped line
+      return row.pieces.length < columns.length && columnOf(row.pieces[0]) > 0 && gap < row.h * 1.5 && !row.pieces.some((piece) => SmartLayout.isNumeric(piece.text));
+    };
+    const table = [];
+    rows.forEach((row, i) => {
+      if (!i || !continues(row, rows[i - 1], rows[i + 1])) table.push(columns.map(() => ""));
+      const cells = table.at(-1);
+      row.pieces.forEach((piece) => { const c = columnOf(piece); cells[c] = cells[c] ? `${cells[c]} ${piece.text}` : piece.text; });
+    });
+    if (table.length < 2) return null;
+    const block = { type: "table", rows: table.map((cells) => cells.map((text) => (
+      { header: false, colspan: 1, rowspan: 1, leaves: text ? [{ type: "p", runs: [{ text: text.normalize("NFC") }] }] : [] }))) };
+    const accepts = (row, previous) => previous.low - row.y < Math.min(typical * 0.8, row.h * 1.6) && row.pieces[0].x >= columns[0].x - 2;
+    return { block, accepts };
+  }
+
+  // A table that goes on over a page break comes out as two blocks: they become one, without the repeated header.
+  function join(blocks) {
+    const textOf = (row) => row.map((cell) => cell.leaves.map(DocModel.leafText).join(" ")).join("\t");
+    return blocks.reduce((out, block) => {
+      const last = out.at(-1);
+      if (block.type !== "table" || last?.type !== "table" || last.rows[0].length !== block.rows[0].length) return [...out, block];
+      const rows = textOf(last.rows[0]) === textOf(block.rows[0]) ? block.rows.slice(1) : block.rows;
+      return [...out.slice(0, -1), { ...last, rows: [...last.rows, ...rows] }];
+    }, []);
+  }
+
+  return { mark, join };
+})();
+
+/* ---------- Smart layout: DocModel blocks -> slides and styled table reports ----------
+   Pure planning functions, plus renderers that build elements and write text as text nodes only.
+   The module needs DocModel and Engine, and knows nothing about the app screen. */
+const SmartLayout = (() => {
+  const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
+  const SERIF = "Georgia, 'Times New Roman', serif";
+  const THEMES = {
+    indigo: { primary: "#4338ca", accent: "#0891b2", ink: "#1e1b4b", muted: "#5b5f7a", soft: "#e8eaff", zebra: "#f5f6ff", line: "#d9dcf5", paper: "#ffffff",
+      head: "#3730a3", headInk: "#ffffff", cover: "#2e2a7f", coverInk: "#ffffff", coverMuted: "#c9ccff", shape: "#4f46e5", font: SANS, display: SANS },
+    navy: { primary: "#12365f", accent: "#b7791f", ink: "#0f1f33", muted: "#52627a", soft: "#e6edf5", zebra: "#f3f7fb", line: "#d2dce8", paper: "#ffffff",
+      head: "#12365f", headInk: "#ffffff", cover: "#0b2340", coverInk: "#ffffff", coverMuted: "#c3d1e2", shape: "#1d4a7d", font: SANS, display: SANS },
+    academic: { primary: "#1f2937", accent: "#9f1239", ink: "#1f2937", muted: "#57606e", soft: "#f1f0ec", zebra: "#f8f7f4", line: "#dcd9d1", paper: "#ffffff",
+      head: "#2b3544", headInk: "#ffffff", cover: "#faf9f6", coverInk: "#1f2937", coverMuted: "#57606e", shape: "#e9e6de", font: SERIF, display: SERIF },
+  };
+  const WORDS = {
+    tr: { contents: "İçindekiler", section: "Bölüm", continued: (i, n) => `${i} / ${n}`, summary: "Belge özeti", slide: "Slayt" },
+    en: { contents: "Contents", section: "Section", continued: (i, n) => `${i} / ${n}`, summary: "Document summary", slide: "Slide" },
+  };
+
+  const lowered = (text) => [text.trim().toLocaleLowerCase("tr"), text.trim().toLowerCase()]; // upper-case Turkish and English differ
+  const matches = (pattern, text) => lowered(text).some((version) => pattern.test(version));
+  const textOf = (block) => DocModel.leafText(block).replace(/\s+/g, " ").trim();
+  const NUMERIC = /^[<>≤≥~≈=]?\s*[(]?[-−–+]?\s*[₺$€£%]?\s*(?:\d[\d.,\u00a0\u202f ]*|[.,]\d+)\s*(?:%|[₺$€£]|tl|try|usd|eur|gbp|kg|g|km|m|cm|mm|m²|adet|puan)?[)]?\s*\*{0,3}$/i;
+  const EMPTY = /^(?:[-–—.]|n\/?a|yok)?$/i;
+  const YEAR = /^(?:1[89]|20)\d{2}$/;
+  const TOTAL = /^(?:(?:genel|ara|alt|kümülatif) )?(?:toplam|ortalama)(?![\p{L}])|^(?:(?:grand|sub|overall) ?-?)?(?:total|average|mean|sum)(?![\p{L}])/u;
+  const CONCLUSION = /sonuç|öneri|çıkarım|ana mesaj|özetle|değerlendirme|conclusion|recommendation|takeaway|key (?:finding|point|result)|implication|next steps|summary of findings/;
+  const CAPTION = /^(?:tablo|table|çizelge)\s*\d/;
+  const TABLE_NOTE = /^(?:not|note|kaynak|source)s?\s*[.:]/;
+  const DATE = /(?<!\d)(?:\d{1,2}[./]\d{1,2}[./]\d{4}|(?:\d{1,2}\s+)?(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december)\s+(?:\d{1,2},?\s+)?\d{4}|(?:19|20)\d{2}$)/;
+  const PAIR = /^([^:.!?]{2,42}):\s+(\S.*)$/s;
+
+  const CALENDAR = /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/; // 01.02.2025 is a date, not a number
+  const isNumeric = (text) => NUMERIC.test(text.trim()) && !CALENDAR.test(text.trim());
+
+  /* ---------- Table analysis ---------- */
+  // Returns {columns: [{align, chars, width}], headerRows, rows: [{kind, zebra, cells: [{text, leaves, span, covered}]}]}.
+  // Every row gets one cell per column; the cells under a merged cell are `covered`.
+  function analyzeTable(block) {
+    const grid = [];
+    const held = []; // column -> rows still covered by a cell above
+    block.rows.forEach((row) => {
+      const cells = [];
+      const covered = () => ({ text: "", leaves: [], span: 1, covered: true });
+      const skipHeld = () => { while (held[cells.length] > 0) { held[cells.length]--; cells.push({ ...covered(), covered: false }); } };
+      for (const cell of row) {
+        skipHeld();
+        const start = cells.length;
+        cells.push({ text: cell.leaves.map(textOf).join(" "), leaves: cell.leaves, span: cell.colspan, covered: false });
+        for (let i = 1; i < cell.colspan; i++) cells.push(covered());
+        for (let i = 0; i < cell.colspan; i++) held[start + i] = cell.rowspan - 1;
+      }
+      skipHeld();
+      grid.push(cells);
+    });
+    let width = Math.max(1, ...grid.map((cells) => cells.length));
+    grid.forEach((cells) => { while (cells.length < width) cells.push({ text: "", leaves: [], span: 1, covered: false }); });
+
+    const marked = block.rows.findIndex((row) => !row.length || !row.every((cell) => cell.header));
+    let headerRows = marked < 0 ? 0 : marked;
+    if (!headerRows && grid.length > 1) {
+      const looksLikeHeader = (cells) => cells.filter((cell) => cell.text).length >= Math.max(1, width / 2)
+        && cells.every((cell, c) => !isNumeric(cell.text) || (c > 0 && YEAR.test(cell.text)))
+        && !matches(TOTAL, cells[0].text) && cells.every((cell) => cell.text.length < 80);
+      if (looksLikeHeader(grid[0])) {
+        headerRows = 1;
+        if (grid.length > 2 && grid[0].some((cell) => cell.span > 1) && looksLikeHeader(grid[1])) headerRows = 2;
+      }
+    }
+
+    const body = grid.slice(headerRows);
+    const isTotal = (cells) => { const label = cells.find((cell) => cell.text)?.text || ""; return label.length < 60 && matches(TOTAL, label); };
+    const columns = Array.from({ length: width }, (_, c) => {
+      const values = body.map((cells) => cells[c]).filter((cell) => cell.span === 1 && !EMPTY.test(cell.text)).map((cell) => cell.text);
+      const numbers = values.filter(isNumeric).length;
+      const lengths = grid.map((cells) => (cells[c].span === 1 ? cells[c].text.length : 0)).sort((a, b) => a - b);
+      const word = Math.max(0, ...grid.map((cells) => (cells[c].span === 1 ? Math.max(0, ...cells[c].text.split(/\s+/).map((w) => w.length)) : 0)));
+      const chars = Math.max(4, Math.min(24, word), Math.min(44, lengths[Math.floor((lengths.length - 1) * 0.9)]));
+      return { align: values.length && numbers / values.length >= 0.7 ? "right" : "left", chars };
+    });
+    const sum = columns.reduce((total, column) => total + column.chars + 3, 0);
+    columns.forEach((column) => { column.width = (100 * (column.chars + 3)) / sum; });
+
+    let stripe = 0;
+    const rows = grid.map((cells, r) => {
+      const kind = r < headerRows ? "header" : isTotal(cells) ? "total" : "body";
+      return { kind, zebra: kind === "body" && stripe++ % 2 === 1, cells };
+    });
+    return { columns, headerRows, rows };
+  }
+
+  // Keeps the first column and takes the others in groups, so that wide tables stay readable on a slide.
+  function splitColumns(info, limit) {
+    if (info.columns.length <= limit) return [info];
+    const parts = [];
+    for (let from = 1; from < info.columns.length; from += limit - 1) {
+      const picked = [0, ...info.columns.keys()].filter((c, i) => i === 0 || (c >= from && c < from + limit - 1));
+      const columns = picked.map((c) => ({ ...info.columns[c] }));
+      const sum = columns.reduce((total, column) => total + column.chars + 3, 0);
+      columns.forEach((column) => { column.width = (100 * (column.chars + 3)) / sum; });
+      const rows = info.rows.map((row) => ({ ...row, cells: picked.map((c, i) => {
+        let cell = row.cells[c];
+        let span = 1;
+        if (cell.covered) { // the merged cell starts in an earlier part: repeat its text
+          const start = row.cells.findLastIndex((other, k) => k < c && !other.covered);
+          const continued = i > 1 && start >= from;
+          if (continued) return cell;
+          cell = start === 0 ? cell : { ...row.cells[start], covered: false };
+        }
+        while (picked[i + span] === c + span && row.cells[c + span].covered) span++;
+        return { ...cell, span, covered: false };
+      }) }));
+      rows.forEach((row) => row.cells.forEach((cell, i) => { for (let k = 1; k < cell.span; k++) row.cells[i + k] = { ...row.cells[i + k], covered: true, span: 1 }; }));
+      parts.push({ ...info, columns, rows });
+    }
+    return parts;
+  }
+
+  /* ---------- Slide planning ---------- */
+  const partOf = (leaf, from = 0, to = DocModel.leafText(leaf).length) => ({ leaf, from, to, length: to - from });
+
+  // A paragraph becomes its sentences; only very long sentences are divided, and only at a semicolon.
+  function sentencesOf(leaf, lang) {
+    const text = DocModel.leafText(leaf);
+    const found = Engine.splitSentences(text, lang);
+    const parts = [];
+    let from = 0;
+    found.forEach((sentence, i) => { // ranges touch, so characters between two sentences are never lost
+      const to = i === found.length - 1 ? text.length : sentence.end;
+      const own = [];
+      let start = from;
+      if (to - from > 200) {
+        for (const m of text.slice(from, to).matchAll(/;\s+/g)) {
+          const cut = from + m.index + 1;
+          if (cut - start > 50 && to - cut > 50) { own.push([start, cut]); start = cut; }
+        }
+      }
+      own.push([start, to]);
+      own.forEach(([a, b]) => { while (a < b && /\s/.test(text[a])) a++; parts.push(partOf(leaf, a, b)); });
+      from = to;
+    });
+    return parts.length ? parts : [partOf(leaf)];
+  }
+
+  const linesFor = (length, perLine) => Math.max(1, Math.ceil(length / perLine));
+
+  // Fills slides up to `budget`, then lowers the budget as long as the number of slides stays the same,
+  // so the last slide is not left almost empty.
+  function paginate(items, weight, budget, most = Infinity) {
+    const fill = (limit) => {
+      const pages = [];
+      let used = 0;
+      for (const item of items) {
+        const size = weight(item);
+        if (!pages.length || used + size > limit || pages.at(-1).length >= most) { pages.push([]); used = 0; }
+        pages.at(-1).push(item);
+        used += size;
+      }
+      return pages;
+    };
+    let best = fill(budget);
+    if (best.length > 1) {
+      for (let limit = budget - 0.5; limit > budget / 3; limit -= 0.5) {
+        const next = fill(limit);
+        if (next.length > best.length) break;
+        best = next;
+      }
+    }
+    return best;
+  }
+
+  // meta: {file, lang, date}. Returns {title, slides}; each slide is {kind, title, eyebrow, page, pages, ...}.
+  function planSlides(blocks, meta) {
+    const { lang } = meta;
+    const cover = readCover(blocks, meta);
+    const sections = readSections(cover.rest);
+    const slides = [];
+    const add = (section, list) => list.forEach((slide, i) => slides.push({ title: section.title || cover.title, eyebrow: section.eyebrow,
+      ...slide, page: i + 1, pages: list.length }));
+
+    for (let i = 0; i < sections.length; i++) {
+      const group = parallelSections(sections, i);
+      if (group.length > 1) {
+        const parent = group[0].parent;
+        slides.push({ kind: "compare", title: parent?.title || cover.title, eyebrow: parent?.eyebrow || "", page: 1, pages: 1,
+          columns: group.map((section) => ({ title: section.title, items: itemsOf(section.blocks, lang) })) });
+        if (parent) parent.shown = true;
+        i += group.length - 1;
+        continue;
+      }
+      const section = sections[i];
+      if (!section.blocks.length) {
+        const next = parallelSections(sections, i + 1);
+        const titled = next.length > 1 && next[0].parent === section; // the comparison slide carries this title
+        if (!titled && section.title) slides.push({ kind: "section", title: section.title, eyebrow: section.eyebrow, page: 1, pages: 1 });
+        continue;
+      }
+      add(section, contentSlides(section, lang));
+    }
+
+    const chapters = sections.filter((section) => section.level === 1 && section.title);
+    const agenda = chapters.length >= 3 ? paginate(chapters.map((section) => section.title), () => 1, 10)
+      .map((entries, i, list) => ({ kind: "agenda", title: WORDS[lang].contents, eyebrow: "", entries, first: list.slice(0, i).flat().length + 1, page: i + 1, pages: list.length })) : [];
+    return { title: cover.title, slides: [{ kind: "cover", title: cover.title, subtitle: cover.subtitle, people: cover.people, date: cover.date }, ...agenda, ...slides] };
+  }
+
+  // The title page: the first heading (or a short first line) and the short lines below it.
+  function readCover(blocks, { file, date }) {
+    const short = (block, most) => block?.type === "p" && textOf(block).length <= most && !/[.!?;,]$/.test(textOf(block)) && !matches(CAPTION, textOf(block));
+    const start = blocks[0];
+    const own = start && (start.type === "h" || (short(start, 140) && !PAIR.test(textOf(start)))) && !DocModel.isKnownHeading(textOf(start));
+    if (!own) return { title: file, subtitle: "", people: [], date, rest: blocks };
+    const lines = [];
+    let at = 1;
+    // Lines count as title page details only when a heading or a full paragraph follows them.
+    while (at < blocks.length && lines.length < 6 && short(blocks[at], 120)) lines.push(textOf(blocks[at++]));
+    if (at >= blocks.length || blocks[at].type === "table" || blocks[at].type === "li") { lines.length = 0; at = 1; }
+    const dated = lines.findIndex((line) => matches(DATE, line) && line.length < 60);
+    const found = dated >= 0 ? lines.splice(dated, 1)[0] : date;
+    const isName = (line) => line.split(/\s+/).length <= 5 && /^(?:\p{Lu}[\p{L}.'’-]*\s*)+$/u.test(line);
+    const subtitle = lines.length && !isName(lines[0]) && !PAIR.test(lines[0]) ? lines.shift() : "";
+    return { title: textOf(start), subtitle, people: lines, date: found, rest: blocks.slice(at) };
+  }
+
+  function readSections(blocks) {
+    const sections = [];
+    const open = []; // headings above the current one
+    // Some documents start at heading 2; the top level that is used counts as 1.
+    const top = Math.min(4, ...blocks.filter((block) => block.type === "h").map((block) => block.level));
+    let current = { title: "", level: 0, eyebrow: "", parent: null, blocks: [] };
+    for (const block of blocks) {
+      if (block.type !== "h") { current.blocks.push(block); continue; }
+      if (current.blocks.length || current.title) sections.push(current);
+      const level = block.level - top + 1;
+      while (open.length && open.at(-1).level >= level) open.pop();
+      const parent = open.at(-1) || null;
+      current = { title: textOf(block), level, eyebrow: open[0]?.title || "", parent, blocks: [] };
+      open.push(current);
+    }
+    if (current.blocks.length || current.title) sections.push(current);
+    return sections;
+  }
+
+  // Two or three short sections of the same level that follow each other go side by side.
+  function parallelSections(sections, from) {
+    const fits = (section) => section && section.title && section.blocks.length > 0 && section.blocks.length <= 6 && !matches(CONCLUSION, section.title) && !DocModel.isReferencesTitle(section.title)
+      && section.blocks.every((block) => block.type !== "table") && section.blocks.reduce((sum, block) => sum + textOf(block).length, 0) <= 340;
+    if (!fits(sections[from])) return [];
+    let end = from + 1;
+    // A section with children of its own is not a leaf, so the next heading must not be deeper.
+    while (end < sections.length && sections[end].level === sections[from].level && sections[end].parent === sections[from].parent && fits(sections[end])) end++;
+    if (sections[end]?.level > sections[from].level) end--;
+    const count = end - from;
+    return sections.slice(from, from + (count === 3 ? 3 : Math.min(2, count)));
+  }
+
+  function itemsOf(blocks, lang) {
+    return blocks.flatMap((block) => {
+      if (block.type === "li") return [{ part: partOf(block), level: Math.min(1, block.depth), marker: block.ordered ? `${block.index}.` : "" }];
+      const parts = sentencesOf(block, lang);
+      // The first sentence of a longer paragraph leads; the others support it one level below.
+      return parts.map((part, i) => ({ part, level: parts.length > 2 && i ? 1 : 0, marker: "", start: i === 0 }));
+    });
+  }
+
+  function contentSlides(section, lang) {
+    const slides = [];
+    const { blocks } = section;
+    const references = DocModel.isReferencesTitle(section.title);
+    const conclusion = matches(CONCLUSION, section.title);
+    let run = [];
+    const flush = () => {
+      if (!run.length) return;
+      if (references) paginate(run, (block) => linesFor(textOf(block).length, 115) + 0.5, 15).forEach((entries) => slides.push({ kind: "references", entries }));
+      else if (conclusion) calloutSlides(run, lang).forEach((slide) => slides.push(slide));
+      else bulletSlides(run, lang).forEach((slide) => slides.push(slide));
+      run = [];
+    };
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i];
+      if (block.type === "table") {
+        // "Table 1" and its title line stand above the table, notes below it.
+        const caption = [];
+        const isShort = (item) => item?.type === "p" && textOf(item).length <= 160;
+        if (isShort(run.at(-1)) && matches(CAPTION, textOf(run.at(-1)))) caption.push(run.pop());
+        else if (isShort(run.at(-1)) && isShort(run.at(-2)) && matches(CAPTION, textOf(run.at(-2)))) caption.unshift(...run.splice(-2));
+        flush();
+        const note = isShort(blocks[i + 1]) && matches(TABLE_NOTE, textOf(blocks[i + 1])) ? textOf(blocks[++i]) : "";
+        slides.push(...tableSlides(block, caption.map(textOf).join(" · "), note));
+        continue;
+      }
+      const pairs = references ? [] : pairsFrom(blocks, i);
+      if (pairs.length >= 3) {
+        flush();
+        paginate(pairs, (pair) => Math.max(1, (pair.value.length + pair.key.length) / 60), 9, 8).forEach((page) => slides.push({ kind: "pairs", pairs: page }));
+        i += pairs.length - 1;
+        continue;
+      }
+      run.push(block);
+    }
+    flush();
+    return slides;
+  }
+
+  // Lines such as "Project: X" that follow each other.
+  function pairsFrom(blocks, from) {
+    const pairs = [];
+    for (let i = from; i < blocks.length; i++) {
+      const block = blocks[i];
+      const text = block.type === "table" ? "" : DocModel.leafText(block);
+      const m = block.type !== "h" && text.length <= 220 && PAIR.exec(text);
+      if (!m) break;
+      pairs.push({ key: m[1].trim(), value: m[2].trim(), part: partOf(block, text.length - m[2].length) });
+    }
+    return pairs;
+  }
+
+  function bulletSlides(blocks, lang) {
+    const items = itemsOf(blocks, lang);
+    const weight = (item) => linesFor(item.part.length, item.level ? 98 : 84) * (item.level ? 0.92 : 1.05) + (item.start ? 0.8 : 0.35);
+    // Sentences of one paragraph stay together unless the paragraph alone is too long for a slide.
+    const paragraphs = [];
+    items.forEach((item) => { if (item.start || !paragraphs.length || item.start === undefined) paragraphs.push([]); paragraphs.at(-1).push(item); });
+    const size = (list) => list.reduce((sum, item) => sum + weight(item), 0);
+    const units = paragraphs.flatMap((list) => (size(list) > 11.5 ? paginate(list, weight, 11.5) : [list]));
+    return paginate(units, size, 11.5).map((page) => page.flat()).map((page) => {
+      const groups = []; // one card per paragraph; list items share a card
+      page.forEach((item) => {
+        if (!groups.length || (item.start && (item.part.length > 60 || groups.at(-1).length > 1))) groups.push([]);
+        groups.at(-1).push(item);
+      });
+      return { kind: "bullets", groups: groups.length > 4 ? [page] : groups };
+    });
+  }
+
+  function calloutSlides(blocks, lang) {
+    const items = itemsOf(blocks, lang).map((item) => item.part);
+    const wide = items.some((part) => part.length > 230) || items.length === 1;
+    const pages = paginate(items, (part) => linesFor(part.length, wide ? 80 : 40) + 1, wide ? 12 : 22, wide ? 4 : 6);
+    let count = 0;
+    return pages.map((page) => ({ kind: "callouts", wide: wide || page.length < 3, items: page.map((part) => ({ part, number: ++count })) }));
+  }
+
+  function tableSlides(block, caption, note) {
+    return splitColumns(analyzeTable(block), 7).flatMap((info) => {
+      const heads = info.rows.slice(0, info.headerRows);
+      const size = (row) => Math.max(...row.cells.map((cell, c) => linesFor(cell.text.length * 1.08, Math.max(4, (info.columns[c].width / 100) * 118 - 3)))) * 0.95 + 0.75;
+      const headSize = heads.reduce((sum, row) => sum + size(row), 0);
+      const pages = paginate(info.rows.slice(info.headerRows), size, Math.max(4, 16.5 - headSize - (note ? 1.2 : 0)));
+      return pages.map((rows, i) => ({ kind: "table", caption, note: i === pages.length - 1 ? note : "", info: { ...info, rows: [...heads, ...rows] } }));
+    });
+  }
+
+  /* ---------- Rendering helpers ---------- */
+  const node = (tag, className, ...children) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.append(...children.filter((child) => child !== null && child !== ""));
+    return element;
+  };
+  const partNode = (tag, className, part) => { const element = node(tag, className); DocModel.appendRuns(element, part.leaf, part.from, part.to); return element; };
+  const css = (rules) => Object.entries(rules).map(([name, value]) => `${name}: ${value}`).join("; ");
+
+  // One styled table for slides, reports and Word. Styles are inline, because Word and saved files need them.
+  // `unit(n)` turns design pixels into a length; `text` is the base size in the same pixels.
+  function tableNode(info, theme, unit, text) {
+    const table = node("table", "smart-table");
+    table.style.cssText = css({ width: "100%", "border-collapse": "collapse", "table-layout": "fixed", "font-family": theme.font, "font-size": unit(text), color: theme.ink });
+    const group = node("colgroup");
+    info.columns.forEach((column) => { const col = node("col"); col.style.width = `${column.width.toFixed(2)}%`; group.append(col); });
+    table.append(group);
+    const sections = [["thead", info.rows.slice(0, info.headerRows)], ["tbody", info.rows.slice(info.headerRows)]];
+    for (const [tag, rows] of sections) {
+      if (!rows.length) continue;
+      const section = node(tag);
+      for (const row of rows) {
+        const line = node("tr", `smart-${row.kind}${row.zebra ? " smart-zebra" : ""}`);
+        line.style.cssText = "page-break-inside: avoid; break-inside: avoid";
+        const look = { header: { "background-color": theme.head, color: theme.headInk, "font-weight": "700" },
+          total: { "background-color": theme.soft, color: theme.primary, "font-weight": "700", "border-top": `2px solid ${theme.primary}` },
+          body: { "background-color": row.zebra ? theme.zebra : theme.paper, "font-weight": "400" } }[row.kind];
+        row.cells.forEach((cell, c) => {
+          if (cell.covered) return;
+          const element = node(row.kind === "header" ? "th" : "td");
+          if (cell.span > 1) element.colSpan = cell.span;
+          if (row.kind === "header") element.scope = cell.span > 1 ? "colgroup" : "col";
+          const align = cell.span > 1 ? (row.kind === "header" ? "center" : "left") : info.columns[c].align;
+          element.style.cssText = css({ padding: `${unit(text * 0.5)} ${unit(text * 0.75)}`, "text-align": align, "vertical-align": row.kind === "header" ? "bottom" : "top", "line-height": "1.35",
+            "border-bottom": `1px solid ${theme.line}`, "overflow-wrap": "break-word", ...(align === "right" ? { "font-variant-numeric": "tabular-nums" } : {}), ...look });
+          cell.leaves.forEach((leaf, i) => { if (i) element.append(node("br")); DocModel.appendRuns(element, leaf); });
+          if (!cell.leaves.length) element.append("\u00a0");
+          line.append(element);
+        });
+        section.append(line);
+      }
+      table.append(section);
+    }
+    return table;
+  }
+
+  /* ---------- Slides ---------- */
+  // Every length is a multiple of --u, 1/1280 of the slide width, so one stylesheet serves the preview,
+  // the full screen and the printed page. --fit shrinks a body that would not fit.
+  const u = (n) => `calc(${n} * var(--u))`;
+  const f = (n) => `calc(${+n.toFixed(2)} * var(--u) * var(--fit, 1))`;
+  const DECK_CSS = `
+.slide { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); color: var(--ink); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.slide * { box-sizing: border-box; margin: 0; }
+.slide-in { --u: 0.078125cqw; position: absolute; inset: 0; display: flex; flex-direction: column; padding: ${u(48)} ${u(64)} ${u(22)}; font-family: var(--font); font-size: ${u(22)}; line-height: 1.4; }
+.slide-eyebrow { color: var(--accent); font-size: ${u(16)}; font-weight: 700; }
+.slide-title { display: flex; align-items: baseline; justify-content: space-between; gap: ${u(24)}; padding-bottom: ${u(14)}; border-bottom: ${u(3)} solid var(--primary); font-family: var(--display); font-size: ${u(36)}; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--primary); overflow-wrap: anywhere; }
+.slide-title.is-long { font-size: ${u(27)}; }
+.slide-part { flex-shrink: 0; color: var(--muted); font-size: ${u(17)}; font-weight: 600; letter-spacing: 0; }
+.slide-body { flex: 1; min-height: 0; margin-top: ${u(22)}; overflow: hidden; display: flex; flex-direction: column; gap: ${f(14)}; font-size: ${f(22)}; overflow-wrap: anywhere; }
+.slide-body > * { flex-shrink: 0; }
+.slide-foot { display: flex; align-items: center; justify-content: space-between; gap: ${u(24)}; margin-top: ${u(14)}; padding-top: ${u(10)}; border-top: ${u(1)} solid var(--line); color: var(--muted); font-size: ${u(14)}; }
+.slide-foot span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-foot b { min-width: ${u(34)}; padding: ${u(2)} ${u(10)}; border-radius: ${u(6)}; background: var(--primary); color: #ffffff; text-align: center; }
+.slide-card { padding: ${f(18)} ${f(24)}; border: ${u(1)} solid var(--line); border-radius: ${u(12)}; background: var(--zebra); }
+.slide-body.is-airy { justify-content: safe center; font-size: ${f(26)}; }
+.slide-items { padding: 0; list-style: none; display: flex; flex-direction: column; gap: ${f(8)}; }
+.slide-items li { position: relative; padding-left: ${f(28)}; }
+.slide-items li::before { content: ""; position: absolute; left: ${f(4)}; top: 0.5em; width: ${f(9)}; height: ${f(9)}; border-radius: ${f(2)}; background: var(--primary); }
+.slide-items li.is-sub { margin-left: ${f(28)}; padding-left: ${f(22)}; font-size: 0.88em; }
+.slide-items li.is-sub::before { width: ${f(10)}; height: ${f(2)}; top: 0.65em; left: 0; border-radius: 0; background: var(--accent); }
+.slide-items li[data-marker] { padding-left: ${f(40)}; }
+.slide-items li[data-marker]::before { content: attr(data-marker); top: 0; left: 0; width: auto; height: auto; background: none; color: var(--primary); font-weight: 700; }
+.slide-lead { font-weight: 600; }
+.slide-callouts { display: grid; grid-template-columns: 1fr 1fr; gap: ${f(16)}; align-content: safe center; flex: 1; }
+.slide-callouts.is-wide { grid-template-columns: 1fr; }
+.slide-callout { display: flex; gap: ${f(18)}; padding: ${f(18)} ${f(22)}; border-radius: ${u(12)}; background: var(--soft); }
+.slide-callout:last-child:nth-child(odd), .slide-pairs > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.slide-number { flex-shrink: 0; display: grid; place-items: center; width: ${f(42)}; height: ${f(42)}; border-radius: ${u(10)}; background: var(--primary); color: #ffffff; font-size: ${f(21)}; font-weight: 700; }
+.slide-columns { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: ${f(20)}; }
+.slide-columns .slide-card { padding: 0; overflow: hidden; background: var(--paper); }
+.slide-columns h3 { padding: ${f(14)} ${f(24)}; background: var(--head); color: var(--headInk); font-family: var(--display); font-size: ${f(23)}; font-weight: 700; line-height: 1.25; }
+.slide-columns .slide-card:nth-child(even) h3 { background: var(--accent); color: #ffffff; }
+.slide-columns .slide-items { padding: ${f(20)} ${f(24)}; }
+.slide-columns li.is-sub { margin-left: 0; }
+.slide-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: ${f(14)}; align-content: safe center; flex: 1; }
+.slide-pairs dt { color: var(--accent); font-size: ${f(17)}; font-weight: 700; }
+.slide-pairs dd { font-size: ${f(22)}; font-weight: 600; }
+.slide-agenda { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: ${f(14)}; align-content: safe center; padding: 0; list-style: none; }
+.slide-agenda li { display: flex; align-items: center; gap: ${f(18)}; padding: ${f(14)} ${f(20)}; border: ${u(1)} solid var(--line); border-radius: ${u(12)}; background: var(--zebra); font-weight: 600; }
+.slide-references { display: flex; flex-direction: column; gap: ${f(9)}; font-size: ${f(18)}; }
+.slide-references p { padding-left: ${f(32)}; text-indent: ${f(-32)}; }
+.slide-table { overflow: hidden; border: ${u(1)} solid var(--line); border-radius: ${u(12)}; background: var(--paper); }
+.slide-caption { font-size: ${f(19)}; font-weight: 600; }
+.slide-note { color: var(--muted); font-size: ${f(16)}; }
+.slide-cover .slide-in { justify-content: center; padding: ${u(72)} ${u(96)}; }
+.slide-cover { background: var(--cover); color: var(--coverInk); }
+.slide-cover .cover-shape { position: absolute; background: var(--shape); }
+.slide-cover .cover-shape:nth-of-type(1) { top: 0; right: 0; width: ${u(300)}; height: 100%; clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%); }
+.slide-cover .cover-shape:nth-of-type(2) { right: ${u(56)}; bottom: 0; width: ${u(120)}; height: ${u(240)}; background: var(--accent); clip-path: polygon(46% 0, 100% 0, 54% 100%, 0 100%); }
+.cover-bar { width: ${u(112)}; height: ${u(8)}; margin-bottom: ${u(30)}; background: var(--accent); }
+.cover-title { max-width: ${u(860)}; font-family: var(--display); font-size: ${u(60)}; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.cover-title.is-long { font-size: ${u(42)}; }
+.cover-title.is-huge { font-size: ${u(30)}; }
+.cover-subtitle { max-width: ${u(820)}; margin-top: ${u(20)}; color: var(--coverMuted); font-size: ${u(26)}; line-height: 1.35; }
+.cover-meta { max-width: ${u(820)}; margin-top: ${u(36)}; font-size: ${u(20)}; line-height: 1.6; }
+.slide-section { background: var(--soft); }
+.slide-section .slide-in { justify-content: center; padding-inline: ${u(96)}; }
+.slide-section h2 { font-family: var(--display); font-size: ${u(52)}; line-height: 1.15; color: var(--primary); overflow-wrap: anywhere; }
+.slide-section .slide-foot { position: absolute; left: ${u(64)}; right: ${u(64)}; bottom: ${u(22)}; }`;
+
+  const themeVars = (theme) => ["primary", "accent", "ink", "muted", "soft", "zebra", "line", "paper", "head", "headInk", "cover", "coverInk", "coverMuted", "shape", "font", "display"]
+    .map((name) => `--${name}: ${theme[name]}`).join("; ");
+
+  function itemList(items) {
+    const list = node("ul", "slide-items");
+    items.forEach(({ part, level, marker }, i) => {
+      const item = partNode("li", `${level ? "is-sub" : ""}`, part);
+      if (marker) item.dataset.marker = marker;
+      if (!level && items[i + 1]?.level) item.classList.add("slide-lead");
+      list.append(item);
+    });
+    return list;
+  }
+
+  const BODIES = {
+    agenda: ({ entries, first }) => [node("ol", "slide-agenda", ...entries.map((text, i) => node("li", "", node("span", "slide-number", String(first + i)), node("span", "", text))))],
+    bullets: ({ groups }) => groups.map((items) => node("div", "slide-card", itemList(items))),
+    callouts: ({ items, wide }) => [node("div", `slide-callouts${wide ? " is-wide" : ""}`, ...items.map(({ part, number }) =>
+      node("div", "slide-callout", node("span", "slide-number", String(number)), partNode("p", "", part))))],
+    compare: ({ columns }) => [node("div", "slide-columns", ...columns.map(({ title, items }) => node("div", "slide-card", node("h3", "", title), itemList(items))))],
+    pairs: ({ pairs }) => [node("dl", "slide-pairs", ...pairs.map(({ key, part }) => node("div", "slide-card", node("dt", "", key), partNode("dd", "", part))))],
+    references: ({ entries }) => [node("div", "slide-references", ...entries.map((leaf) => partNode("p", "", partOf(leaf))))],
+    table: ({ caption, note, info }, theme) => [caption ? node("p", "slide-caption", caption) : null,
+      node("div", "slide-table", tableNode(info, theme, f, 18)), note ? node("p", "slide-note", note) : null].filter(Boolean),
+  };
+
+  // Returns one <section> per slide.
+  function slideNodes(deck, themeName, { lang }) {
+    const theme = THEMES[themeName];
+    return deck.slides.map((slide, index) => {
+      const section = node("section", `slide slide-${slide.kind}`);
+      section.style.cssText = themeVars(theme);
+      section.lang = lang;
+      section.setAttribute("aria-label", `${WORDS[lang].slide} ${index + 1}: ${slide.title}`);
+      const inner = node("div", "slide-in");
+      section.append(inner);
+      if (slide.kind === "cover") {
+        const size = slide.title.length > 150 ? " is-huge" : slide.title.length > 70 ? " is-long" : "";
+        inner.append(node("div", "cover-shape"), node("div", "cover-shape"), node("div", "cover-bar"), node("h1", `cover-title${size}`, slide.title));
+        if (slide.subtitle) inner.append(node("p", "cover-subtitle", slide.subtitle));
+        const meta = node("div", "cover-meta");
+        [slide.people.join(" · "), slide.date].filter(Boolean).forEach((line) => meta.append(node("p", "", line)));
+        inner.append(meta);
+        return section;
+      }
+      const foot = node("footer", "slide-foot", node("span", "", deck.title), node("b", "", String(index + 1)));
+      if (slide.kind === "section") {
+        inner.append(node("div", "cover-bar"), node("h2", "", slide.title), foot);
+        return section;
+      }
+      const eyebrow = slide.eyebrow && slide.eyebrow !== slide.title ? node("p", "slide-eyebrow", slide.eyebrow) : null;
+      const title = node("h2", `slide-title${slide.title.length > 75 ? " is-long" : ""}`, node("span", "", slide.title));
+      if (slide.pages > 1) title.append(node("span", "slide-part", WORDS[lang].continued(slide.page, slide.pages)));
+      const airy = slide.kind === "bullets" && slide.groups.flat().length <= 3 && slide.groups.flat().reduce((sum, item) => sum + item.part.length, 0) < 420;
+      const body = node("div", `slide-body${airy ? " is-airy" : ""}`, ...BODIES[slide.kind](slide, theme));
+      if (slide.fit) body.style.setProperty("--fit", slide.fit);
+      if (eyebrow) inner.append(eyebrow);
+      inner.append(title, body, foot);
+      return section;
+    });
+  }
+
+  // Sets the text of every body as large as its slide allows, within limits. Runs in the page and, as source text, in the saved deck,
+  // because another computer can have other fonts. It must not reference anything from this module.
+  function fitBodies(root) {
+    root.querySelectorAll(".slide-body").forEach((body) => {
+      const tooBig = () => body.scrollHeight > body.clientHeight + 1 || [...body.querySelectorAll("td, th")].some((cell) => cell.scrollWidth > cell.clientWidth + 1);
+      let fit = 1.4;
+      body.style.setProperty("--fit", fit);
+      while (tooBig() && fit > 0.2) {
+        fit = Math.round((fit - 0.04) * 100) / 100;
+        body.style.setProperty("--fit", fit);
+      }
+      // One step of room, because lines and borders round differently at other sizes.
+      if (fit < 1.4) body.style.setProperty("--fit", Math.round((fit - 0.04) * 100) / 100);
+    });
+  }
+
+  // Measures the deck at full size outside the screen and keeps the result on the slides.
+  function fitDeck(deck, themeName, options) {
+    const host = node("div");
+    host.style.cssText = "position: absolute; left: -99999px; top: 0; width: 1280px; visibility: hidden";
+    const sections = slideNodes({ ...deck, slides: deck.slides.map((slide) => ({ ...slide, fit: 0 })) }, themeName, options);
+    host.append(...sections);
+    document.body.append(host);
+    fitBodies(host);
+    const slides = deck.slides.map((slide, i) => ({ ...slide, fit: Number(sections[i].querySelector(".slide-body")?.style.getPropertyValue("--fit")) || 0 }));
+    host.remove();
+    return { ...deck, slides };
+  }
+
+  /* ---------- HTML deck ---------- */
+  // Runs in the saved file. Without scripts the deck is a scrollable list of slides.
+  function deckMain(fit) {
+    fit(document);
+    const slides = [...document.querySelectorAll(".slide")];
+    const label = document.querySelector("nav output");
+    let at = 0;
+    const show = (next) => {
+      at = Math.max(0, Math.min(slides.length - 1, next));
+      slides.forEach((slide, i) => slide.classList.toggle("on", i === at));
+      label.textContent = `${at + 1} / ${slides.length}`;
+    };
+    document.body.classList.add("present");
+    show(0);
+    const actions = { back: () => show(at - 1), next: () => show(at + 1),
+      full: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()), print: () => window.print() };
+    document.querySelectorAll("nav button").forEach((button) => button.addEventListener("click", () => { actions[button.dataset.act](); button.blur(); }));
+    const keys = { ArrowRight: actions.next, ArrowDown: actions.next, PageDown: actions.next, " ": actions.next, Enter: actions.next,
+      ArrowLeft: actions.back, ArrowUp: actions.back, PageUp: actions.back, Backspace: actions.back, Home: () => show(0), End: () => show(slides.length - 1), f: actions.full, F: actions.full };
+    addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || !keys[event.key] || (event.target.closest("button") && /^(?: |Enter)$/.test(event.key))) return;
+      event.preventDefault();
+      keys[event.key]();
+    });
+    let startX = null;
+    addEventListener("touchstart", (event) => { startX = event.touches[0].clientX; }, { passive: true });
+    addEventListener("touchend", (event) => {
+      const moved = event.changedTouches[0].clientX - startX;
+      if (startX !== null && Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+
+  const PLAYER_CSS = `
+html, body { margin: 0; background: #14161c; }
+.slide { margin: 0 auto 16px; max-width: 1280px; }
+nav { display: none; }
+.present { overflow: hidden; }
+.present .slide { display: none; }
+.present .slide.on { display: block; position: fixed; inset: 0; margin: auto; width: min(100vw, 177.777vh); max-width: none; height: min(100vh, 56.25vw); }
+.present nav { position: fixed; left: 50%; bottom: 14px; display: flex; align-items: center; gap: 4px; padding: 4px; transform: translateX(-50%); border-radius: 10px; background: rgb(20 22 28 / 0.85); color: #ffffff; font: 600 14px/1 'Segoe UI', Arial, sans-serif; opacity: 0.25; transition: opacity 160ms; }
+.present nav:hover, .present nav:focus-within { opacity: 1; }
+nav button { min-width: 40px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+nav button:hover { background: rgb(255 255 255 / 0.16); }
+nav button:focus-visible { outline: 2px solid #ffffff; }
+nav output { min-width: 64px; text-align: center; }
+@media (hover: none) { .present nav { opacity: 0.8; } }
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: #ffffff; }
+  .present { overflow: visible; }
+  .slide, .present .slide, .present .slide.on { display: block; position: relative; inset: auto; width: 1280px; max-width: none; height: 720px; margin: 0; break-after: page; break-inside: avoid; }
+  .slide:last-of-type { break-after: auto !important; }
+  .present nav { display: none; }
+}`;
+
+  function deckHtml(deck, themeName, { lang, labels }) {
+    const root = document.implementation.createHTMLDocument(deck.title); // inert; the browser escapes all text
+    root.documentElement.lang = lang;
+    const meta = (attributes) => { const tag = root.createElement("meta"); Object.entries(attributes).forEach(([name, value]) => tag.setAttribute(name, value)); return tag; };
+    const style = root.createElement("style");
+    style.textContent = DECK_CSS + PLAYER_CSS;
+    root.head.prepend(meta({ charset: "utf-8" }), meta({ name: "viewport", content: "width=device-width, initial-scale=1" }),
+      meta({ "http-equiv": "Content-Security-Policy", content: "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" }));
+    root.head.append(style);
+    const nav = node("nav");
+    nav.setAttribute("aria-label", labels.nav);
+    for (const [act, sign, label] of [["back", "‹", labels.back], ["count"], ["next", "›", labels.next], ["full", "⛶", labels.full], ["print", "PDF", labels.print]]) {
+      if (act === "count") { nav.append(node("output")); continue; }
+      const button = node("button", "", sign);
+      button.type = "button";
+      button.dataset.act = act;
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      nav.append(button);
+    }
+    const script = root.createElement("script");
+    script.textContent = `(${deckMain})(${fitBodies});`;
+    root.body.append(...slideNodes(deck, themeName, { lang }), nav, script);
+    return new Blob([`<!doctype html>\n${root.documentElement.outerHTML}`], { type: "text/html" });
+  }
+
+  /* ---------- Reports: a document with styled headings and smart tables ---------- */
+  // report: {title, meta, blocks}. Styles are inline for the page, the printer and Word alike.
+  function reportNodes(report, themeName, lang) {
+    const theme = THEMES[themeName];
+    const px = (n) => `${+(n * 0.75).toFixed(2)}pt`;
+    const base = (size, more = "") => `margin: 0; font-family: ${theme.font}; font-size: ${px(size)}; line-height: 1.5; color: ${theme.ink}; ${more}`;
+    const heading = (size, more) => base(size, `line-height: 1.3; font-family: ${theme.display}; font-weight: 700; page-break-after: avoid; break-after: avoid; ${more}`);
+    const STYLES = {
+      "rp-h1": heading(24, `margin-top: 18pt; margin-bottom: 6pt; padding-bottom: 4pt; color: ${theme.primary}; border-bottom: 1.5pt solid ${theme.primary};`),
+      "rp-h2": heading(19, `margin-top: 14pt; margin-bottom: 4pt; color: ${theme.primary};`),
+      "rp-h3": heading(16, `margin-top: 11pt; margin-bottom: 3pt; color: ${theme.accent};`),
+      "rp-h4": heading(15, "margin-top: 9pt; margin-bottom: 3pt;"),
+      "rp-p": base(15, "margin-bottom: 8pt;"),
+      "rp-reference": base(14, "margin-bottom: 6pt; margin-left: 24pt; text-indent: -24pt;"),
+      "rp-li": base(15, "margin-bottom: 3pt;"),
+      "rp-ul": "margin: 0 0 8pt 20pt; padding: 0; list-style-type: disc;",
+      "rp-ol": "margin: 0 0 8pt 20pt; padding: 0; list-style-type: decimal;",
+      "rp-caption": base(14, `margin-top: 10pt; margin-bottom: 5pt; font-weight: 700; color: ${theme.primary}; page-break-after: avoid; break-after: avoid;`),
+      "rp-gap": base(8, ""),
+    };
+    const styled = (tag, text, style) => { const element = node(tag, "", text); element.style.cssText = style; return element; };
+    // The title band is a one-cell table, because Word draws the background of a table cell reliably.
+    const band = node("table");
+    band.style.cssText = "width: 100%; border-collapse: collapse; margin-bottom: 14pt; print-color-adjust: exact; -webkit-print-color-adjust: exact";
+    const cell = node("td");
+    cell.style.cssText = `padding: 14pt 18pt; background-color: ${theme.head}; border-bottom: 4pt solid ${theme.accent}`;
+    cell.append(styled("h1", report.title, `margin: 0; font-family: ${theme.display}; font-size: 20pt; line-height: 1.2; font-weight: 700; color: ${theme.headInk}`),
+      styled("p", report.meta, `margin: 4pt 0 0; font-family: ${theme.font}; font-size: 9.5pt; color: ${theme.headInk}`));
+    band.append(node("tbody", "", node("tr", "", cell)));
+
+    const out = [band];
+    let run = [];
+    const flush = () => {
+      const nodes = DocModel.build(run, "rp", (element, leaf) => DocModel.appendRuns(element, leaf));
+      nodes.forEach((part) => [part, ...part.querySelectorAll("[class]")].forEach((element) => { element.style.cssText = STYLES[element.className] || STYLES["rp-p"]; element.removeAttribute("class"); }));
+      out.push(...nodes);
+      run = [];
+    };
+    for (const block of report.blocks) {
+      if (block.type !== "table") { run.push(block.type === "p" && matches(CAPTION, textOf(block)) && textOf(block).length <= 160 ? { ...block, style: "caption" } : block); continue; }
+      flush();
+      const info = analyzeTable(block);
+      const table = tableNode(info, theme, px, info.columns.length > 8 ? 12 : 14);
+      table.style.marginBottom = "12pt";
+      table.style.setProperty("print-color-adjust", "exact");
+      table.style.setProperty("-webkit-print-color-adjust", "exact");
+      if (info.rows.length <= 12) table.style.pageBreakInside = "avoid"; // a longer table continues with its header repeated
+      out.push(table);
+    }
+    flush();
+    out.forEach((element) => { element.lang = lang; });
+    return out;
+  }
+
+  const widestTable = (blocks) => Math.max(0, ...blocks.filter((block) => block.type === "table").map((block) => {
+    const { columns } = analyzeTable(block);
+    return columns.length > 6 ? 100 : columns.reduce((sum, column) => sum + column.chars + 3, 0);
+  }));
+  const needsLandscape = (blocks) => widestTable(blocks) > 95;
+
+  /* ---------- Word output ---------- */
+  function handoutNodes(deck, themeName, { lang }) {
+    const theme = THEMES[themeName];
+    const text = (size, more = "") => `margin: 0; font-family: ${theme.font}; font-size: ${size}pt; line-height: 1.35; color: ${theme.ink}; ${more}`;
+    const set = (element, style) => { element.style.cssText = style; return element; };
+    // Word supports neither grid nor flex, so columns and boxes are table cells.
+    const layout = (rows, widths, spacing = 0) => {
+      const table = set(node("table"), `width: 100%; border-collapse: separate; border-spacing: ${spacing}pt`);
+      table.setAttribute("cellspacing", String(spacing));
+      table.append(node("tbody", "", ...rows.map((cells) => node("tr", "", ...cells.map((cell, i) => { if (widths) cell.style.width = widths[i]; return cell; })))));
+      return table;
+    };
+    const cell = (style, ...children) => set(node("td", "", ...children), `vertical-align: top; ${style}`);
+    const numbered = (number, content) => [cell(`padding: 7pt; background-color: ${theme.primary}; text-align: center`, set(node("p", "", String(number)), text(14, "font-weight: 700; color: #ffffff"))),
+      cell(`padding: 7pt 12pt; background-color: ${theme.soft}`, content)];
+    const inRows = (list, count) => Array.from({ length: Math.ceil(list.length / count) }, (_, i) => list.slice(i * count, (i + 1) * count));
+    const listOf = (items) => items.map(({ part, level, marker }) => {
+      const line = partNode("p", "", part);
+      line.prepend(`${marker || (level ? "–" : "■")}\u00a0\u00a0`);
+      return set(line, text(level ? 11.5 : 13, `margin: 0 0 5pt ${level ? 36 : 16}pt; text-indent: -14pt; ${marker || level ? "" : "font-weight: 600"}`));
+    });
+    const bodies = {
+      agenda: ({ entries, first }) => [layout(entries.map((entry, i) => numbered(first + i, set(node("p", "", entry), text(13, "font-weight: 600")))), ["8%", "92%"], 4)],
+      bullets: ({ groups }) => groups.flatMap(listOf),
+      callouts: ({ items }) => [layout(items.map(({ part, number }) => numbered(number, set(partNode("p", "", part), text(12.5)))), ["8%", "92%"], 5)],
+      compare: ({ columns }) => { const share = `${Math.floor(100 / columns.length)}%`; return [layout([
+        columns.map(({ title }, i) => cell(`padding: 7pt 12pt; background-color: ${i % 2 ? theme.accent : theme.head}`, set(node("p", "", title), text(14, "font-weight: 700; color: #ffffff")))),
+        columns.map(({ items }) => cell(`padding: 10pt 12pt; background-color: ${theme.zebra}`, ...listOf(items)))], columns.map(() => share), 4)]; },
+      pairs: ({ pairs }) => [layout(inRows(pairs, 2).map((row) => [...row.map(({ key, part }) => cell(`padding: 7pt 12pt; background-color: ${theme.zebra}`,
+        set(node("p", "", key), text(10, `font-weight: 700; color: ${theme.accent}`)), set(partNode("p", "", part), text(13, "font-weight: 600")))), ...(row.length < 2 ? [cell("", "\u00a0")] : [])]), ["50%", "50%"], 5)],
+      references: ({ entries }) => entries.map((leaf) => set(partNode("p", "", partOf(leaf)), text(10.5, "margin: 0 0 5pt 24pt; text-indent: -24pt"))),
+      table: ({ caption, note, info }) => [caption ? set(node("p", "", caption), text(12, "margin-bottom: 6pt; font-weight: 700")) : null,
+        tableNode(info, theme, (n) => `${+(n * 0.75).toFixed(2)}pt`, 14.5), note ? set(node("p", "", note), text(9.5, `margin-top: 5pt; color: ${theme.muted}`)) : null].filter(Boolean),
+    };
+    return deck.slides.map((slide, index) => {
+      const page = node("div");
+      if (slide.kind === "cover" || slide.kind === "section") {
+        const cover = slide.kind === "cover";
+        const ink = cover ? theme.coverInk : theme.primary;
+        const inner = cell(`height: 300pt; vertical-align: middle; padding: 40pt; background-color: ${cover ? theme.cover : theme.soft}; border-left: 14pt solid ${theme.accent}`,
+          set(node(cover ? "h1" : "h2", "", slide.title), `margin: 0; font-family: ${theme.display}; font-size: ${slide.title.length > 90 ? 24 : 34}pt; font-weight: 700; line-height: 1.15; color: ${ink}`));
+        if (cover) [slide.subtitle, slide.people.join(" · "), slide.date].filter(Boolean).forEach((line, i) =>
+          inner.append(set(node("p", "", line), text(i ? 12 : 16, `margin-top: 10pt; color: ${theme.coverMuted}`))));
+        page.append(layout([[inner]], ["100%"]));
+      } else {
+        const title = slide.pages > 1 ? `${slide.title} (${WORDS[lang].continued(slide.page, slide.pages)})` : slide.title;
+        page.append(set(node("h2", "", title), `margin: 0 0 12pt; padding-bottom: 5pt; border-bottom: 2pt solid ${theme.primary}; font-family: ${theme.display}; font-size: ${title.length > 80 ? 17 : 22}pt; font-weight: 700; line-height: 1.2; color: ${theme.primary}`),
+          ...bodies[slide.kind](slide));
+      }
+      page.append(set(node("p", "", `${deck.title}  ·  ${index + 1}`), text(9, `margin-top: 14pt; padding-top: 5pt; border-top: 1px solid ${theme.line}; color: ${theme.muted}`)));
+      if (index) { // a break on a paragraph works in every word processor; a section page starts with a table
+        if (page.firstChild.tagName !== "H2") page.prepend(set(node("p", "", "\u00a0"), "margin: 0; font-size: 1pt; line-height: 1pt"));
+        page.firstChild.style.pageBreakBefore = "always";
+      }
+      return page;
+    });
+  }
+
+  // Word-compatible HTML (.doc). The nodes carry inline styles; the browser escapes the text.
+  function wordBlob(nodes, { lang, landscape }) {
+    const root = node("div", "WordSection1", ...nodes);
+    root.querySelectorAll("h1, h2, h3, h4").forEach((heading) => { // Word's own heading look wins unless the text is marked too
+      const { fontFamily, fontSize, color } = heading.style;
+      const mark = node("b", "", node("span"));
+      mark.firstChild.style.cssText = css({ "font-family": fontFamily, "font-size": fontSize, color });
+      mark.firstChild.append(...heading.childNodes);
+      heading.append(mark);
+    });
+    root.querySelectorAll("td, th").forEach((cell) => { // bare text in a cell would get paragraph spacing
+      if ([...cell.childNodes].some((child) => child.nodeType === Node.TEXT_NODE || /^(?:STRONG|EM|U)$/.test(child.tagName))) {
+        const line = node("p", "", ...cell.childNodes);
+        const { fontFamily, fontSize, fontWeight, color, textAlign } = cell.style;
+        line.style.cssText = css({ margin: "0", "line-height": "1.3", "font-family": fontFamily || cell.closest("table").style.fontFamily, "font-size": fontSize || cell.closest("table").style.fontSize,
+          ...(fontWeight ? { "font-weight": fontWeight } : {}), ...(color ? { color } : {}), ...(textAlign ? { "text-align": textAlign } : {}) });
+        cell.append(line);
+      }
+    });
+    root.querySelectorAll("td, th").forEach((cell) => { // older Word versions read the attribute, not the style
+      const [r, g, b] = (cell.style.backgroundColor.match(/\d+/g) || []).map(Number);
+      if (b !== undefined) cell.setAttribute("bgcolor", `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`);
+      if (cell.style.width) cell.setAttribute("width", cell.style.width);
+      if (cell.style.textAlign) cell.setAttribute("align", cell.style.textAlign);
+      const sides = ["top", "right", "bottom", "left"].map((side) => `padding-${side}: ${cell.style.getPropertyValue(`padding-${side}`) || "0pt"}`);
+      cell.setAttribute("style", `${cell.getAttribute("style").replace(/(?:^|;)\s*padding:[^;]*/, "")}; ${sides.join("; ")}`); // LibreOffice ignores the short form
+    });
+    root.querySelectorAll("[style]").forEach((element) => { // browsers store the modern names, which Word does not know
+      const style = element.getAttribute("style").replace(/(?<![\w-])break-(before|after): page/g, "page-break-$1: always").replace(/(?<![\w-])break-(before|after|inside): avoid/g, "page-break-$1: avoid");
+      element.setAttribute("style", style);
+    });
+    root.querySelectorAll("col").forEach((col) => col.setAttribute("width", col.style.width));
+    root.querySelectorAll("table").forEach((table) => { table.setAttribute("width", "100%"); table.setAttribute("cellpadding", "6"); });
+    const size = landscape ? "size: 29.7cm 21cm; mso-page-orientation: landscape;" : "size: 21cm 29.7cm;";
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="${lang === "tr" ? "tr-TR" : "en-US"}">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+@page { ${size} margin: 1.8cm; }
+@page WordSection1 { ${size} margin: 1.8cm; }
+div.WordSection1 { page: WordSection1; }
+</style>
+</head>
+<body>
+${root.outerHTML}
+</body>
+</html>`;
+    return new Blob(["\ufeff", html], { type: "application/msword" });
+  }
+
+  return { THEMES, DECK_CSS, isNumeric, analyzeTable, planSlides, fitDeck, fitBodies, slideNodes, deckHtml, handoutNodes, reportNodes, needsLandscape, wordBlob };
+})();
+</script>
+
+<!-- Paper cleaning for photos of documents: canvas only, nothing leaves the page. -->
+<script id="paper">
+"use strict";
+const PaperCleaner = (() => {
+  const MAX_SIDE = 3000;          // about 260 dpi on A4; also below the canvas limit of phones
+  const MAP_SIDE = 240;           // size of the small map that holds the color of the paper
+  const DARKEST_PAPER = 0.3;      // deeper shadows are treated as content, not as paper
+  const BLACK = 0.12;             // ink at or below this share of the paper color becomes full black
+
+  // Largest value within `radius` along one axis: letters disappear, the paper around them stays.
+  function spread(source, width, height, radius, dx, dy) {
+    const out = new Float32Array(source.length);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        let best = 0;
+        for (let k = -radius; k <= radius; k++) {
+          const px = Math.min(width - 1, Math.max(0, x + k * dx));
+          const py = Math.min(height - 1, Math.max(0, y + k * dy));
+          best = Math.max(best, source[py * width + px]);
+        }
+        out[y * width + x] = best;
+      }
+    }
+    return out;
+  }
+
+  function blur(source, width, height, radius, dx, dy) {
+    const out = new Float32Array(source.length);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += source[Math.min(height - 1, Math.max(0, y + k * dy)) * width + Math.min(width - 1, Math.max(0, x + k * dx))];
+        out[y * width + x] = sum / (2 * radius + 1);
+      }
+    }
+    return out;
+  }
+
+  // The color of the paper at every point of a small map, one plane per channel.
+  function paperMap(canvas) {
+    const scale = Math.min(1, MAP_SIDE / Math.max(canvas.width, canvas.height));
+    const width = Math.max(1, Math.round(canvas.width * scale));
+    const height = Math.max(1, Math.round(canvas.height * scale));
+    const small = Object.assign(document.createElement("canvas"), { width, height });
+    const context = small.getContext("2d", { willReadFrequently: true });
+    context.imageSmoothingQuality = "high";
+    context.drawImage(canvas, 0, 0, width, height);
+    const { data } = context.getImageData(0, 0, width, height);
+    const planes = [0, 1, 2].map((channel) => {
+      let plane = Float32Array.from({ length: width * height }, (_, i) => data[i * 4 + channel]);
+      const brightest = Float32Array.from(plane).sort()[Math.floor(plane.length * 0.95)];
+      for (const [dx, dy] of [[1, 0], [0, 1]]) plane = spread(plane, width, height, 7, dx, dy);
+      for (const [dx, dy] of [[1, 0], [0, 1], [1, 0], [0, 1]]) plane = blur(plane, width, height, 5, dx, dy);
+      return plane.map((value) => Math.max(value, brightest * DARKEST_PAPER, 1));
+    });
+    small.width = 0;
+    return { planes, width, height };
+  }
+
+  // Divides every pixel by the color of the paper around it, so shadows and yellow tones disappear.
+  // `strength` (0-100) sets how dark a spot may be and still turn white.
+  function clean(image, map, filter, strength) {
+    const { data, width, height } = image;
+    const white = 0.96 - strength * 0.0045;
+    const [red, green, blue] = map.planes;
+    const middle = white - 0.06;
+    for (let y = 0; y < height; y++) {
+      const my = Math.min(map.height - 1, Math.max(0, ((y + 0.5) * map.height) / height - 0.5));
+      const y0 = Math.floor(my);
+      const fy = my - y0;
+      const top = y0 * map.width;
+      const bottom = Math.min(map.height - 1, y0 + 1) * map.width;
+      for (let x = 0; x < width; x++) {
+        const mx = Math.min(map.width - 1, Math.max(0, ((x + 0.5) * map.width) / width - 0.5));
+        const x0 = Math.floor(mx);
+        const x1 = Math.min(map.width - 1, x0 + 1);
+        const fx = mx - x0;
+        const paper = (plane) => (plane[top + x0] * (1 - fx) + plane[top + x1] * fx) * (1 - fy) + (plane[bottom + x0] * (1 - fx) + plane[bottom + x1] * fx) * fy;
+        const i = (y * width + x) * 4;
+        const r = data[i] / paper(red);
+        const g = data[i + 1] / paper(green);
+        const b = data[i + 2] / paper(blue);
+        if (filter === "scan") {
+          // A narrow ramp instead of a hard step keeps the edges of the letters smooth.
+          const level = 0.299 * r + 0.587 * g + 0.114 * b;
+          data[i] = data[i + 1] = data[i + 2] = ((level - middle) / 0.08 + 0.5) * 255;
+        } else {
+          data[i] = ((r - BLACK) / (white - BLACK)) * 255;
+          data[i + 1] = ((g - BLACK) / (white - BLACK)) * 255;
+          data[i + 2] = ((b - BLACK) / (white - BLACK)) * 255;
+        }
+        data[i + 3] = 255;
+      }
+    }
+  }
+
+  // Resolves to the processed photo as a data: URL. filter: "clean" keeps ink colors, "scan" is black and white.
+  async function process(url, filter, strength) {
+    const source = new Image();
+    source.src = url;
+    await source.decode();
+    const scale = Math.min(1, MAX_SIDE / Math.max(source.naturalWidth, source.naturalHeight));
+    const canvas = Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(source.naturalWidth * scale)), height: Math.max(1, Math.round(source.naturalHeight * scale)) });
+    try {
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      context.imageSmoothingQuality = "high";
+      context.fillStyle = "#ffffff"; // transparent parts count as paper
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      const map = paperMap(canvas);
+      const image = context.getImageData(0, 0, canvas.width, canvas.height);
+      clean(image, map, filter, strength);
+      context.putImageData(image, 0, 0);
+      const result = filter === "scan" ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.92);
+      if (result.length < 100) throw new Error("process"); // an empty result means the canvas was refused
+      return result;
+    } finally {
+      canvas.width = 0; // frees the memory at once
+    }
+  }
+
+  return { process };
 })();
 </script>
 
@@ -2926,8 +4366,8 @@ const Inspector = (() => {
     tr: {
       tagline: "Türkçe ve İngilizce için akademik yazım ve özgünlük koçu",
       uiLanguage: "Arayüz dili",
-      tabsLabel: "Araçlar", tabAnalyzer: "AI Analiz", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
-      signalsTitle: "Beş sinyal", tabImagePdf: "Fotoğraf → PDF",
+      tabsLabel: "Araçlar", tabAnalyzer: "AI Analiz", 
+      signalsTitle: "Beş sinyal", tabImagePdf: "Belge Tara & Fotoğraf → PDF",
       sectionsTitle: "Bölüm bazlı AI oranı", sectionsHint: "Bölümler; Giriş, Yöntem, Bulgular, Tartışma ve Sonuç gibi başlıklardan bulunur. Her bölüm ayrı bir metin gibi puanlanır; oranlar istatistiksel tahmindir.",
       sectionsNone: "Metinde bölüm başlığı bulunamadı.", sectionBefore: "İlk başlıktan önce", sectionShort: "Metin kısa; oran için en az 3 cümle ve 40 kelime gerekir", sectionSentences: (n) => `${n} cümle`,
       densityTitle: "Paragraf başına geçiş ve çekince yoğunluğu", densityHint: "100 kelimedeki geçiş ifadesi (ancak, ayrıca…) ve çekince (olabilir, söylenebilir…) sayısı. 3’e kadar Düşük, 6’ya kadar Orta, üstü Yüksek. 20 kelimeden kısa paragraflar atlanır.",
@@ -2952,12 +4392,13 @@ const Inspector = (() => {
       },
       formatIssues: { ampersand: "Parantez içinde yazarları “&” ile bağlayın", wordInText: "Cümle içinde “&” yerine “ve” yazın", etAlDot: "Kısaltmanın noktası eksik (vd. / et al.)", etAlMix: "“vd.” ve “et al.” karışık kullanılmış", yearComma: "Yazar ile yıl arasında virgül olmalı", manyAuthors: "Üç veya daha çok yazarda ilk addan sonra “vd.” yazın", yearBrackets: "Yılı paranteze alın" },
       levelIssue: (level, previous) => (previous ? `${previous}. düzeyden ${level}. düzeye atlanmış` : `İlk başlık ${level}. düzey`),
-      imageTitle: "Fotoğrafları PDF’e dönüştür", imageIntro: "Fotoğrafları seçin, sıralayın ve her biri ayrı bir A4 sayfasında olacak şekilde tek PDF olarak kaydedin.",
+      imageTitle: "Belge tara, fotoğrafları PDF’e dönüştür", imageIntro: "Fotoğraf seçin veya çekin, kâğıt arka planını temizleyin, sıralayın ve her biri ayrı bir A4 sayfasında olacak şekilde tek PDF olarak kaydedin.",
+      cameraButton: "Kameradan Çek", imageClean: "Arka Planı Kaldır", imageScan: "Belge Tarama (S&B)", imageStrength: "Eşik", imageFilterFor: (label, name) => `${label}: ${name}`,
       imageUpload: "Fotoğraf ekle (.jpg, .png, .webp)", imageLimits: "Birden çok dosya sürükleyebilirsiniz · fotoğraf başına 15 MB, toplam 30 MB",
       imageOrientation: "Sayfa", imagePortrait: "A4 dikey", imageLandscape: "A4 yatay", imagePlacement: "Yerleşim", imageFit: "Sayfaya sığdır", imageMargin: "Kenar boşluklu",
-      imageFooter: `Son sayfaya ${SITE_NAME} imzası ekle`, imageSave: "PDF Oluştur ve İndir", imageClear: "Tümünü kaldır", imageHint: "Açılan pencerede hedef olarak “PDF olarak kaydet” seçeneğini seçin; kenar boşluğu ayarı “Varsayılan” kalsın. Fotoğraflar cihazınızdan çıkmaz.",
+      imageSave: "PDF Oluştur ve İndir", imageClear: "Tümünü kaldır", imageHint: "Açılan pencerede hedef olarak “PDF olarak kaydet” seçeneğini seçin; kenar boşluğu ayarı “Varsayılan” kalsın. Fotoğraflar cihazınızdan çıkmaz.",
       imagePages: (n) => `${n} sayfa`, imageUp: (name) => `Yukarı taşı: ${name}`, imageDown: (name) => `Aşağı taşı: ${name}`, imageRemove: (name) => `Kaldır: ${name}`,
-      imageErrors: { type: "yalnızca JPG, PNG ve WebP eklenebilir", size: "15 MB sınırını aşıyor", total: "toplam 30 MB sınırı doldu", corrupt: "dosya bozuk veya gerçek bir fotoğraf değil" }, signalsHint: "Çubuklar her sinyalin gücünü gösterir (%0 doğal, %100 çok belirgin). Parantez içindeki değer, sinyalin orandaki ağırlığıdır.",
+      imageErrors: { type: "yalnızca JPG, PNG ve WebP eklenebilir", size: "15 MB sınırını aşıyor", total: "toplam 30 MB sınırı doldu", corrupt: "dosya bozuk veya gerçek bir fotoğraf değil", process: "arka plan işlenemedi, özgün fotoğraf kullanılıyor" }, signalsHint: "Çubuklar her sinyalin gücünü gösterir (%0 doğal, %100 çok belirgin). Parantez içindeki değer, sinyalin orandaki ağırlığıdır.",
       signals: { phrases: "Kalıp ve dolgu ifadeler", rhythm: "Cümle ve paragraf ritmi", passive: "Edilgen ve kişisiz anlatım", lexical: "Kelime çeşitliliği", starters: "Tekrarlayan cümle başlangıçları" },
       signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "Bu sinyal için metin kısa",
       signalDetails: {
@@ -2967,17 +4408,28 @@ const Inspector = (() => {
         lexical: (r, n) => `farklı kelime oranı ${n(r.ttr, 2)}`,
         starters: (r, n) => `${n(r.repeatedStarts)} cümle öncekine benzer başlıyor`,
       },
-      converters: {
-        "word-pdf": { title: "Word belgesini PDF’e dönüştür", intro: "Bir .docx dosyası yükleyin. Başlıklar, paragraflar, listeler ve tablolar APA 7 biçiminde önizlenir; ardından tek tıkla PDF olarak kaydedin.",
-          limits: "Resimler, denklemler, dipnot yerleşimi ve özel sayfa düzenleri aktarılmaz. Belge, özgün görünümüyle değil sade APA 7 biçimiyle oluşturulur.",
-          upload: "Word dosyası seç (.docx)", download: "PDF olarak indir", hint: "Açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini seçin." },
-        "pdf-word": { title: "PDF belgesini Word’e dönüştür", intro: "Bir .pdf dosyası yükleyin. Metin, paragraflar ve başlıklar çıkarılır; ardından tek tıkla Word dosyası olarak indirin.",
-          limits: "Taranmış veya resimden oluşan PDF’ler önce OCR gerektirir. Çok sütunlu, tablolu veya karmaşık düzenlerin Word’de kısaca gözden geçirilmesi gerekebilir.",
-          upload: "PDF dosyası seç (.pdf)", download: "Word olarak indir (.doc)", hint: "Dosya cihazınızda oluşturulur, hiçbir yere yüklenmez." },
+      tabSmart: "Dönüştür", smartMenu: "Dönüştürme türü", smartTheme: "Tema", smartPreview: "Canlı tasarım önizlemesi",
+      smartEmpty: "Bir dosya seçtiğinizde tasarlanmış slaytlar veya tablolar burada görünür. Temayı indirmeden önce değiştirebilirsiniz.",
+      smartKinds: {
+        "word-pdf": { name: "Word → PDF", title: "Word belgesini PDF’e dönüştür", intro: "Başlıklar, listeler ve tablolar seçtiğiniz temayla veya sade APA 7 biçimiyle düzenlenir. Resimler, denklemler ve özel sayfa düzenleri aktarılmaz." },
+        "pdf-word": { name: "PDF → Word", title: "PDF belgesini Word’e dönüştür", intro: "Metin, başlıklar ve tablolar çıkarılır, APA 7 biçiminde veya seçtiğiniz temayla Word dosyası olur. Taranmış PDF’ler önce OCR gerektirir; çok sütunlu sayfaları Word’de gözden geçirin." },
+        "word-slides": { name: "Word → Slayt", title: "Word belgesinden sunum oluştur", intro: "Başlıklar, paragraflar ve tablolar; kapak, madde kartı, karşılaştırma, tablo ve sonuç slaytlarına yerleştirilir." },
+        "pdf-slides": { name: "PDF → Slayt", title: "PDF belgesinden sunum oluştur", intro: "Metin ve tablolar sayfa düzeninden çıkarılır, sonra uygun slayt şablonlarına yerleştirilir. Taranmış PDF’ler önce OCR gerektirir." },
+        "pdf-excel": { name: "PDF → Excel", title: "PDF tablolarını Excel’e aktar", intro: "PDF’teki tablolar bulunur; her biri biçimlendirilmiş ayrı bir sayfa olur. Tablo dışındaki metin aktarılmaz." },
+        "excel-pdf": { name: "Excel → PDF", title: "Excel dosyasından tablo raporu oluştur", intro: "Görünür sayfalardaki veriler; başlık satırı, zebra satırlar ve toplam vurgusuyla raporlanır. Grafikler ve hücre renkleri aktarılmaz." },
       },
-      converting: "Dosya dönüştürülüyor…", previewTitle: "Önizleme", errOnlyDocx: "Bu sekmede yalnızca .docx dosyaları yüklenebilir.", errOnlyPdf: "Bu sekmede yalnızca .pdf dosyaları yüklenebilir.",
+      smartUploads: { docx: "Word dosyası seç (.docx)", pdf: "PDF dosyası seç (.pdf)", xlsx: "Excel dosyası seç (.xlsx)" },
+      smartThemes: { indigo: "Indigo Modern", navy: "Corporate Navy", academic: "Academic Minimal", apa: "APA 7" },
+      smartFormats: { pdf: "PDF indir", html: "HTML sunum indir", doc: "Word indir (.doc)", xlsx: "Excel indir (.xlsx)" },
+      smartSlides: (n) => `${n} slayt`, smartTables: (n, rows) => `${n} tablo · ${rows} satır`, smartDocument: "Belge", smartTable: (n) => `Tablo ${n}`,
+      smartCut: "Dosya çok büyük: yalnızca ilk bölümü alındı.", smartFormulas: (n) => `${n} formülün kayıtlı sonucu yok, hücreleri boş bırakıldı. Dosyayı Excel’de açıp kaydederek yeniden deneyin.`,
+      smartHints: { deck: "PDF için açılan pencerede “PDF olarak kaydet” seçeneğini seçin; sayfa boyutu ve yön otomatik gelir. Tarayıcı sayfaya tarih veya site adresi eklerse aynı pencerede “Üstbilgi ve altbilgi” seçeneğini kapatın. HTML sunumda ok tuşlarıyla ilerleyin, F ile tam ekrana geçin.", report: "PDF için açılan pencerede “PDF olarak kaydet” seçeneğini seçin; kenar boşlukları “Varsayılan” kalsın. Tarayıcı sayfaya tarih veya site adresi eklerse aynı pencerede “Üstbilgi ve altbilgi” seçeneğini kapatın." },
+      smartPlayer: { nav: "Slayt denetimleri", back: "Önceki slayt", next: "Sonraki slayt", full: "Tam ekran (F)", print: "PDF olarak yazdır" },
+      errOnlyXlsx: "Bu dönüştürme için yalnızca .xlsx dosyası yüklenebilir. Eski .xls dosyalarını Excel’de .xlsx olarak kaydedin.", errNoTables: "Bu PDF’te tablo bulunamadı. Metin, Excel’e düz olarak aktarılmaz; dosya “PDF → Slayt” için kullanılabilir.", errTooBig: "Dosyanın açılmış hâli çok büyük. Daha küçük bir dosya deneyin.",
+      errOldBrowser: "Tarayıcınız Excel dosyalarını açmak için gereken özelliği desteklemiyor. Tarayıcınızı güncelleyin.",
+      converting: "Dosya dönüştürülüyor…", errOnlyDocx: "Bu dönüştürme için yalnızca .docx dosyası yüklenebilir.", errOnlyPdf: "Bu dönüştürme için yalnızca .pdf dosyası yüklenebilir.",
       privacy: `${SITE_NAME} %100 tarayıcıda çalışır: Metniniz cihazınızdan asla çıkmaz.`,
-      privacyFiles: "Belgelerinizin içeriği de cihazınızda kalır. PDF veya DOCX seçtiğinizde yalnızca okuyucu kütüphane internetten indirilir (cdn.jsdelivr.net) ve yalıtılmış bir alanda çalışır. .txt dosyaları çevrimdışı açılır.",
+      privacyFiles: "Belgelerinizin içeriği de cihazınızda kalır. PDF veya DOCX seçtiğinizde yalnızca okuyucu kütüphane internetten indirilir (cdn.jsdelivr.net) ve yalıtılmış bir alanda çalışır. .txt ve .xlsx dosyaları çevrimdışı açılır.",
       disclaimerTitle: "Bu bir suçlama aracı değildir.",
       disclaimer: "Sonuçlar basit istatistiksel göstergelere dayanan olasılıksal tahminlerdir; metni kimin veya neyin yazdığını asla kanıtlamaz. İnsanlar da bu kalıplarla yazar.",
       inputLabel: "Metniniz", textLanguage: "Metnin dili:", auto: "Otomatik",
@@ -3034,10 +4486,10 @@ const Inspector = (() => {
       revisionNote: "Öneriler cihazınızdaki yerel kurallarla yapılan sadeleştirmelerdir; harici bir yapay zekâ modeli kullanılmaz. Düzenlenen taslağı dil bilgisi, anlam ve akış açısından gözden geçirin.",
       exportTitle: "Dışa Aktar", exportText: "Sadece düzenlenmiş metin", exportReport: "Düzenlenmiş metin + Analiz özeti",
       exportPdf: "PDF olarak indir", exportWord: "Word olarak indir (.doc)",
-      exportHint: "Çıktılar APA 7 biçimindedir. PDF için açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini seçin. Dosyalar cihazınızda oluşturulur, hiçbir yere yüklenmez.",
+      exportHint: "Çıktılar APA 7 biçimindedir. PDF için açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini seçin. Tarayıcı sayfaya tarih veya site adresi eklerse aynı pencerede “Üstbilgi ve altbilgi” seçeneğini kapatın. Dosyalar cihazınızda oluşturulur, hiçbir yere yüklenmez.",
       exportDone: "Word dosyası oluşturuldu ve indirilenlere gönderildi.", errExport: "Dosya oluşturulamadı. Tekrar deneyin.",
       pendingEdit: "Uygulanmamış cümle düzenlemeniz var; uygulamadan dışa aktarılan metne eklenmez.",
-      reportTitle: `${SITE_NAME} Analiz Özeti`, reportDate: "Tarih", reportSummary: "Göstergeler", reportSentences: "İşaretlenen cümleler",
+      reportTitle: "Analiz Özeti", reportDate: "Tarih", reportSummary: "Göstergeler", reportSentences: "İşaretlenen cümleler",
       reportClean: "İzlenen kalıplardan hiçbiri bulunmadı.",
       howTitle: "Oran nasıl hesaplanıyor ve sınırları neler?",
       method: "Yapay Zekâdan Çıkma Oranı (%0–%100) beş sinyalin ağırlıklı ortalamasıdır: kalıp ve dolgu ifadeler (%50), cümle ve paragraf uzunluklarının tekdüzeliği (%20), edilgen ve kişisiz anlatım yoğunluğu (%12), kelime çeşitliliği (%10, 50 kelimelik kayan pencere) ve tekrarlayan cümle başlangıçları (%8). Metin bir sinyal için kısaysa o sinyal hesaba katılmaz. %0–34 Düşük, %35–64 Orta, %65–100 Yüksek. Tek bir cümlenin yüzdesi yalnızca o cümledeki işaretlerden hesaplanır ve ayrı eşikler kullanır: %0–24 Düşük, %25–54 Orta, %55–100 Yüksek. Bu, istatistik ve kalıp temelli bir tahmindir; sunucuda çalışan bir yapay sinir ağı değildir. %42, metnin %42 olasılıkla veya %42’sinin yapay zekâ tarafından yazıldığı anlamına gelmez.",
@@ -3057,8 +4509,8 @@ const Inspector = (() => {
     en: {
       tagline: "Academic writing and originality coach for Turkish and English",
       uiLanguage: "Interface language",
-      tabsLabel: "Tools", tabAnalyzer: "AI Analyzer", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
-      signalsTitle: "Five signals", tabImagePdf: "Image → PDF",
+      tabsLabel: "Tools", tabAnalyzer: "AI Analyzer", 
+      signalsTitle: "Five signals", tabImagePdf: "Scan & Image → PDF",
       sectionsTitle: "AI rate by section", sectionsHint: "Sections are found from titles such as Introduction, Method, Results, Discussion and Conclusion. Each one is scored like a text of its own; the rates are statistical estimates.",
       sectionsNone: "No section titles were found in the text.", sectionBefore: "Before the first heading", sectionShort: "Too short; a rate needs 3 sentences and 40 words", sectionSentences: (n) => `${n} ${n === "1" ? "sentence" : "sentences"}`,
       densityTitle: "Transition and hedging density by paragraph", densityHint: "Transitions (however, moreover…) and hedges (may, it can be argued…) per 100 words. Up to 3 Low, up to 6 Medium, above that High. Paragraphs under 20 words are skipped.",
@@ -3083,12 +4535,13 @@ const Inspector = (() => {
       },
       formatIssues: { ampersand: "Join the authors with “&” inside brackets", wordInText: "Write “and” instead of “&” in running text", etAlDot: "The abbreviation needs a period (et al. / vd.)", etAlMix: "“et al.” and “vd.” are mixed", yearComma: "Put a comma between author and year", manyAuthors: "With three or more authors, use “et al.” after the first name", yearBrackets: "Put the year in brackets" },
       levelIssue: (level, previous) => (previous ? `Jumps from level ${previous} to level ${level}` : `The first heading is level ${level}`),
-      imageTitle: "Convert images to PDF", imageIntro: "Choose your images, put them in order and save them as one PDF with each image on its own A4 page.",
+      imageTitle: "Scan documents and convert images to PDF", imageIntro: "Choose or take photos, clean the paper background, put them in order and save them as one PDF with each image on its own A4 page.",
+      cameraButton: "Capture Photo", imageClean: "Clean Background", imageScan: "Document Scan (B&W)", imageStrength: "Threshold", imageFilterFor: (label, name) => `${label}: ${name}`,
       imageUpload: "Add images (.jpg, .png, .webp)", imageLimits: "You can drop several files · 15 MB per image, 30 MB in total",
       imageOrientation: "Page", imagePortrait: "A4 portrait", imageLandscape: "A4 landscape", imagePlacement: "Placement", imageFit: "Fit to page", imageMargin: "With margin",
-      imageFooter: `Add the ${SITE_NAME} signature to the last page`, imageSave: "Create & Save PDF", imageClear: "Remove all", imageHint: "Choose “Save as PDF” as the destination in the print dialog and leave its margins on “Default”. Images never leave your device.",
+      imageSave: "Create & Save PDF", imageClear: "Remove all", imageHint: "Choose “Save as PDF” as the destination in the print dialog and leave its margins on “Default”. Images never leave your device.",
       imagePages: (n) => `${n} ${n === "1" ? "page" : "pages"}`, imageUp: (name) => `Move up: ${name}`, imageDown: (name) => `Move down: ${name}`, imageRemove: (name) => `Remove: ${name}`,
-      imageErrors: { type: "only JPG, PNG and WebP can be added", size: "is over the 15 MB limit", total: "the 30 MB total is used up", corrupt: "is damaged or not a real image" }, signalsHint: "The bars show how strong each signal is (0% natural, 100% very marked). The value in brackets is the weight of the signal in the rate.",
+      imageErrors: { type: "only JPG, PNG and WebP can be added", size: "is over the 15 MB limit", total: "the 30 MB total is used up", corrupt: "is damaged or not a real image", process: "could not be processed, so the original image is used" }, signalsHint: "The bars show how strong each signal is (0% natural, 100% very marked). The value in brackets is the weight of the signal in the rate.",
       signals: { phrases: "Stock and filler phrases", rhythm: "Sentence and paragraph rhythm", passive: "Passive and impersonal voice", lexical: "Lexical diversity", starters: "Repetitive sentence starters" },
       signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "The text is too short for this signal",
       signalDetails: {
@@ -3098,17 +4551,28 @@ const Inspector = (() => {
         lexical: (r, n) => `share of unique words ${n(r.ttr, 2)}`,
         starters: (r, n) => `sentences that start like the one before: ${n(r.repeatedStarts)}`,
       },
-      converters: {
-        "word-pdf": { title: "Convert a Word document to PDF", intro: "Upload a .docx file. Headings, paragraphs, lists and tables are previewed in APA 7 format; then save them as a PDF in one click.",
-          limits: "Images, equations, footnote placement and custom page layouts are not carried over. The document gets a clean APA 7 format instead of its original look.",
-          upload: "Choose a Word file (.docx)", download: "Download / Save as PDF", hint: "Choose “Save as PDF” as the destination in the print dialog." },
-        "pdf-word": { title: "Convert a PDF to Word", intro: "Upload a .pdf file. Text, paragraphs and headings are extracted; then download them as a Word file in one click.",
-          limits: "Scanned or image-only PDFs need OCR first. Complex multi-column layouts and tables may need a quick review in Word.",
-          upload: "Choose a PDF file (.pdf)", download: "Download as Word (.doc)", hint: "The file is created on your device and is not uploaded." },
+      tabSmart: "Convert", smartMenu: "Conversion type", smartTheme: "Theme", smartPreview: "Live design preview",
+      smartEmpty: "Choose a file to see the designed slides or tables here. You can switch the theme before you download.",
+      smartKinds: {
+        "word-pdf": { name: "Word → PDF", title: "Convert a Word document to PDF", intro: "Headings, lists and tables follow the theme you choose, or plain APA 7. Images, equations and custom page layouts are not carried over." },
+        "pdf-word": { name: "PDF → Word", title: "Convert a PDF to Word", intro: "Text, headings and tables are extracted into a Word file in APA 7 format or in the theme you choose. Scanned or image-only PDFs need OCR first; review multi-column pages in Word." },
+        "word-slides": { name: "Word → Slides", title: "Create slides from a Word document", intro: "Headings, paragraphs and tables are placed on cover, bullet card, comparison, table and conclusion slides." },
+        "pdf-slides": { name: "PDF → Slides", title: "Create slides from a PDF", intro: "Text and tables are read from the page layout and placed on fitting slide templates. Scanned PDFs need OCR first." },
+        "pdf-excel": { name: "PDF → Excel", title: "Export PDF tables to Excel", intro: "The tables in the PDF are found, and each one becomes a formatted sheet. Text outside tables is not exported." },
+        "excel-pdf": { name: "Excel → PDF", title: "Create a table report from Excel", intro: "The data of the visible sheets gets a header row, zebra rows and highlighted totals. Charts and cell colors are not carried over." },
       },
-      converting: "Converting the file…", previewTitle: "Preview", errOnlyDocx: "Only .docx files can be uploaded in this tab.", errOnlyPdf: "Only .pdf files can be uploaded in this tab.",
+      smartUploads: { docx: "Choose a Word file (.docx)", pdf: "Choose a PDF file (.pdf)", xlsx: "Choose an Excel file (.xlsx)" },
+      smartThemes: { indigo: "Indigo Modern", navy: "Corporate Navy", academic: "Academic Minimal", apa: "APA 7" },
+      smartFormats: { pdf: "Download PDF", html: "Download HTML deck", doc: "Download Word (.doc)", xlsx: "Download Excel (.xlsx)" },
+      smartSlides: (n) => `Slides: ${n}`, smartTables: (n, rows) => `Tables: ${n} · Rows: ${rows}`, smartDocument: "Document", smartTable: (n) => `Table ${n}`,
+      smartCut: "The file is very large: only its first part was taken.", smartFormulas: (n) => `Formulas without a saved result: ${n}. Their cells are empty. Open and save the file in Excel, then try again.`,
+      smartHints: { deck: "For PDF, choose “Save as PDF” in the print dialog; page size and orientation are set for you. If the browser adds a date or the site address, turn off “Headers and footers” in the same dialog. In the HTML deck, use the arrow keys, and F for full screen.", report: "For PDF, choose “Save as PDF” in the print dialog and leave its margins on “Default”. If the browser adds a date or the site address, turn off “Headers and footers” in the same dialog." },
+      smartPlayer: { nav: "Slide controls", back: "Previous slide", next: "Next slide", full: "Full screen (F)", print: "Print as PDF" },
+      errOnlyXlsx: "Only .xlsx files can be used for this conversion. Save old .xls files as .xlsx in Excel.", errNoTables: "No table was found in this PDF. Plain text is not dumped into Excel; you can still use the file for “PDF → Slides”.", errTooBig: "The unpacked file is too large. Try a smaller file.",
+      errOldBrowser: "Your browser lacks the feature that opens Excel files. Please update it.",
+      converting: "Converting the file…", errOnlyDocx: "Only .docx files can be used for this conversion.", errOnlyPdf: "Only .pdf files can be used for this conversion.",
       privacy: `${SITE_NAME} is 100% browser-based: Your text never leaves your device.`,
-      privacyFiles: "Document contents stay on your device too. When you pick a PDF or DOCX, only the reader library is downloaded (cdn.jsdelivr.net) and it runs in an isolated frame. .txt files open offline.",
+      privacyFiles: "Document contents stay on your device too. When you pick a PDF or DOCX, only the reader library is downloaded (cdn.jsdelivr.net) and it runs in an isolated frame. .txt and .xlsx files open offline.",
       disclaimerTitle: "This is not an accusation tool.",
       disclaimer: "Results are probabilistic estimates from simple statistical indicators. They are never proof of who or what wrote a text. People write with these patterns too.",
       inputLabel: "Your text", textLanguage: "Text language:", auto: "Automatic",
@@ -3165,10 +4629,10 @@ const Inspector = (() => {
       revisionNote: "Suggestions are simplifications made by local rules on your device, not by an external AI model. Review the revised draft for grammar, meaning and natural flow.",
       exportTitle: "Export", exportText: "Humanized text only", exportReport: "Humanized text + Analysis summary",
       exportPdf: "Download as PDF", exportWord: "Download as Word (.doc)",
-      exportHint: "Exports use APA 7 formatting. For PDF, choose “Save as PDF” as the destination in the print dialog. Files are created on your device and are not uploaded.",
+      exportHint: "Exports use APA 7 formatting. For PDF, choose “Save as PDF” as the destination in the print dialog. Files are created on your device and are not uploaded. If the browser adds a date or the site address, turn off “Headers and footers” in the same dialog.",
       exportDone: "The Word file was created and sent to your downloads.", errExport: "The file could not be created. Please try again.",
       pendingEdit: "You have a sentence edit that is not applied yet. It is left out of exports until you apply it.",
-      reportTitle: `${SITE_NAME} Analysis Summary`, reportDate: "Date", reportSummary: "Indicators", reportSentences: "Flagged sentences",
+      reportTitle: "Analysis Summary", reportDate: "Date", reportSummary: "Indicators", reportSentences: "Flagged sentences",
       reportClean: "None of the tracked patterns were found.",
       howTitle: "How is the rate calculated, and what are its limits?",
       method: "The Estimated AI Probability (0–100%) is a weighted average of five signals: stock and filler phrases (50%), uniformity of sentence and paragraph lengths (20%), density of passive and impersonal voice (12%), lexical diversity (10%, moving 50-word window) and repetitive sentence starters (8%). A signal is left out when the text is too short for it. 0–34% Low, 35–64% Medium, 65–100% High. The percentage of a single sentence comes only from the flags in that sentence and uses separate thresholds: 0–24% Low, 25–54% Medium, 55–100% High. This is an estimate based on statistics and patterns, not a neural network running on a server. 42% does not mean that AI wrote the text with 42% probability, or that it wrote 42% of it.",
@@ -3227,11 +4691,12 @@ const Inspector = (() => {
     drafts: new Map(), // unapplied edits: sentence text -> textarea value
     exportStatus: null,
     filter: "all",     // "all" or a sentence level
-    tab: "analyzer",   // "analyzer", "word-pdf" or "pdf-word"
+    tab: "analyzer",   // "analyzer", "smart" or "image-pdf"
     shown: {},         // last value of each animated bar
     inspection: null,  // Inspector.inspect() of the current text
-    pictures: [],      // Image to PDF pages: {name, size, url}
-    converted: {},     // converter tab -> {name, blocks, images, truncated}
+    pictures: [],      // Image to PDF pages: {name, size, url, filter, strength, output, job}
+    // sources: file type -> loaded file; apa: document conversions that use APA 7 instead of the theme
+    smart: { kind: "word-pdf", theme: "indigo", apa: { "word-pdf": false, "pdf-word": true }, sources: {}, output: null },
   };
   const MAX_UNDO = 50;
   const t = () => I18N[state.locale];
@@ -3246,7 +4711,7 @@ const Inspector = (() => {
   // Errors and progress appear in the panel of the active tab.
   function showNote(kind, key) {
     state[kind] = key;
-    for (const [selector, active] of [["", state.tab === "analyzer"], ["convert", state.tab !== "analyzer"]]) {
+    for (const [selector, active] of [["", state.tab === "analyzer"], ["smart", state.tab === "smart"]]) {
       const id = kind === "error" ? "message" : "status";
       const box = $(`#${selector ? selector + id[0].toUpperCase() + id.slice(1) : id}`);
       box.textContent = key && active ? t()[key] : "";
@@ -3259,7 +4724,7 @@ const Inspector = (() => {
   function setBusy(busy) {
     state.busy = busy;
     $("#file").disabled = busy;
-    $("#convertFile").disabled = busy;
+    $("#smartFile").disabled = busy;
     $("#input").setAttribute("aria-busy", String(busy));
     document.body.classList.toggle("is-busy", busy);
     showStatus(!busy ? null : state.tab === "analyzer" ? "extracting" : "converting");
@@ -3824,6 +5289,7 @@ const Inspector = (() => {
 
   /* ---------- Export ---------- */
   const exportContent = () => $("input[name=exportContent]:checked").value;
+  const fileName = (name) => (name.endsWith(EXPORT_SUFFIX) ? name : name + EXPORT_SUFFIX);
   const exportName = () => (exportContent() === "report" ? `${SITE_NAME.toLowerCase()}-revised-text-and-summary` : `${SITE_NAME.toLowerCase()}-revised-text`);
 
   function renderExportStatus() {
@@ -3832,13 +5298,6 @@ const Inspector = (() => {
     if (state.images) notes.push(t().imagesLost(state.images));
     $("#exportStatus").textContent = notes.join(" ");
     $("#exportStatus").hidden = !notes.length;
-  }
-
-  // The site signature that ends every exported file.
-  function withSiteFooter(blocks) {
-    const isFooter = (block) => block?.type === "p" && Object.values(SITE_FOOTER_TEXT).includes(block.runs.map((run) => run.text).join("").trim());
-    const kept = isFooter(blocks.at(-1)) ? blocks.slice(0, -1) : blocks; // a converted file may already carry one
-    return [...kept, { type: "p", runs: [{ text: SITE_FOOTER_TEXT[state.locale] }], style: "site-footer", lang: state.locale }];
   }
 
   // The document, plus the analysis summary when it is chosen.
@@ -3909,28 +5368,29 @@ const Inspector = (() => {
     return [...currentBlocks(), ...report];
   }
 
-  // What the active tab exports, or null: {blocks, lang, name}. PDF and Word use the same model.
+  // What the analyzer exports, or null: {blocks, lang, name}. PDF and Word use the same model.
   function exportDocument() {
-    const converted = state.converted[state.tab];
-    if (state.tab === "image-pdf") return null; // its pages are built by renderPictures
-    if (state.tab === "analyzer" ? !state.result : !converted) return null;
-    const { blocks, lang, name } = converted || { blocks: analyzerBlocks(), lang: state.result.lang, name: exportName() };
-    return { blocks: withSiteFooter(blocks), lang, name };
+    if (state.tab !== "analyzer" || !state.result) return null; // the other tabs build their own pages
+    return { blocks: analyzerBlocks(), lang: state.result.lang, name: exportName() };
   }
 
   // Decides whether printing shows the export document or the screen.
   function updatePrintTarget() {
-    const ready = { analyzer: !!state.result, "image-pdf": state.pictures.length > 0 }[state.tab] ?? !!state.converted[state.tab];
+    const ready = { analyzer: !!state.result, "image-pdf": state.pictures.length > 0, smart: !!state.smart.output }[state.tab];
     document.body.classList.toggle("has-export", ready);
     $("#printDocument").replaceChildren();
   }
 
   function saveWord() {
     const { blocks, lang, name } = exportDocument();
-    const url = URL.createObjectURL(DocModel.wordBlob(blocks, lang));
+    saveBlob(DocModel.wordBlob(blocks, lang), name, "doc");
+  }
+
+  function saveBlob(blob, name, extension) {
+    const url = URL.createObjectURL(blob);
     const link = el("a");
     link.href = url;
-    link.download = `${name}.doc`;
+    link.download = `${fileName(name)}.${extension}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
@@ -3993,6 +5453,7 @@ const Inspector = (() => {
   const ERROR_KEYS = {
     type: "errType", size: "errSize", empty: "errEmpty", read: "errRead", noText: "errNoText",
     scanned: "errScanned", password: "errPassword", corrupt: "errCorrupt", library: "errLibrary", timeout: "errTimeout",
+    onlyDocx: "errOnlyDocx", onlyPdf: "errOnlyPdf", onlyXlsx: "errOnlyXlsx", noTables: "errNoTables", tooBig: "errTooBig", oldBrowser: "errOldBrowser",
   };
 
   async function loadFile(file) {
@@ -4022,12 +5483,7 @@ const Inspector = (() => {
     }
   }
 
-  /* ---------- Tabs and converters ---------- */
-  const CONVERTERS = {
-    "word-pdf": { accept: ".docx", wrongType: "errOnlyDocx", save: () => window.print() },
-    "pdf-word": { accept: ".pdf", wrongType: "errOnlyPdf", save: () => { saveWord(); showStatus("exportDone"); } },
-  };
-
+  /* ---------- Tabs ---------- */
   $$("[data-site]").forEach((node) => { node.textContent = node.dataset.site === "name" ? SITE_NAME : SITE_DOMAIN; });
 
   function renderTabs() {
@@ -4037,29 +5493,12 @@ const Inspector = (() => {
       tab.tabIndex = active ? 0 : -1;
     });
     $("#analyzer").hidden = state.tab !== "analyzer";
-    $("#converter").hidden = !CONVERTERS[state.tab];
     $("#imager").hidden = state.tab !== "image-pdf";
-    if (CONVERTERS[state.tab]) renderConverter();
     updatePrintTarget();
     if (state.tab === "image-pdf") renderPictures();
-  }
-
-  function renderConverter() {
-    const strings = t().converters[state.tab];
-    const converted = state.converted[state.tab];
-    $("#converter").setAttribute("aria-labelledby", `tab-${state.tab}`);
-    $("#convertAction").textContent = strings.download;
-    for (const part of ["title", "intro", "limits", "upload", "hint"]) $(`#convert${part[0].toUpperCase()}${part.slice(1)}`).textContent = strings[part];
-    $("#convertFile").accept = CONVERTERS[state.tab].accept;
-    $("#convertDownload").disabled = !converted;
-    $("#convertResult").hidden = !converted;
-    $("#convertPreview").replaceChildren();
-    if (!converted) return;
-    $("#convertName").textContent = `📄 ${converted.file}`;
-    const notes = [converted.images && t().imagesLost(converted.images), converted.truncated && t().loadedCut].filter(Boolean);
-    $("#convertNotes").textContent = notes.join(" ");
-    $("#convertPreview").lang = converted.lang;
-    $("#convertPreview").replaceChildren(...DocModel.apaNodes(withSiteFooter(converted.blocks)));
+    $("#smart").hidden = state.tab !== "smart";
+    toggleMenu(false);
+    if (state.tab === "smart") renderSmart();
   }
 
   function openTab(name) {
@@ -4070,28 +5509,212 @@ const Inspector = (() => {
     renderTabs();
   }
 
-  async function convertFile(file) {
-    const tab = state.tab;
+  /* ---------- Smart conversions ---------- */
+  // source: file type; view: "deck", "report" or "tables"; formats: download buttons, the main one first.
+  const SMART_KINDS = {
+    "word-pdf": { source: "docx", view: "report", formats: ["pdf", "doc"] },
+    "pdf-word": { source: "pdf", view: "report", formats: ["doc", "pdf"] },
+    "word-slides": { source: "docx", view: "deck", formats: ["pdf", "html", "doc"] },
+    "pdf-slides": { source: "pdf", view: "deck", formats: ["pdf", "html", "doc"] },
+    "pdf-excel": { source: "pdf", view: "tables", formats: ["xlsx", "pdf"] },
+    "excel-pdf": { source: "xlsx", view: "report", formats: ["pdf", "doc"] },
+  };
+  const APA_SWATCH = { cover: "#ffffff", primary: "#000000", accent: "#ffffff", soft: "#ffffff" };
+  const ONLY = { docx: "onlyDocx", pdf: "onlyPdf", xlsx: "onlyXlsx" };
+  const coded = (code) => Object.assign(new Error(code), { code });
+
+  // Tables of a document with the caption that stands above each of them.
+  function tablesOf(blocks) {
+    const caption = /^(?:tablo|table|çizelge)\s*\d/i;
+    const textAt = (i) => (blocks[i] && blocks[i].type !== "table" ? DocModel.leafText(blocks[i]).trim() : "");
+    return blocks.flatMap((block, i) => {
+      if (block.type !== "table") return [];
+      const one = textAt(i - 1);
+      const two = textAt(i - 2);
+      const title = caption.test(one) ? one : caption.test(two) ? `${two} · ${one}` : "";
+      return [{ block, title: title.length <= 200 ? title : "", info: SmartLayout.analyzeTable(block) }];
+    });
+  }
+
+  async function readSource(file, type) {
+    const name = file.name.replace(/\.[^.]+$/, "");
+    if (type !== "xlsx") {
+      const { blocks, images, truncated } = await Extractor.extract(file, { tables: true });
+      return { file: file.name, name, blocks, images, truncated, lang: Engine.detectLanguage(DocModel.layout(blocks).text.slice(0, Engine.MAX_CHARS)) };
+    }
+    if (typeof DecompressionStream !== "function") throw coded("oldBrowser");
+    if (!file.size) throw coded("empty");
+    if (file.size > 10 * 1024 * 1024) throw coded("size");
+    const buffer = await readAs(file, "readAsArrayBuffer").catch(() => { throw coded("read"); });
+    const head = new DataView(buffer).byteLength > 4 ? new DataView(buffer).getUint32(0) : 0;
+    if (head === 0xd0cf11e0) throw coded("password"); // encrypted or old .xls
+    if (head !== 0x504b0304) throw coded("corrupt");
+    const lang = state.locale; // numbers and dates are written the way the reader expects
+    const { sheets, truncated, formulas } = await Workbook.read(buffer, lang);
+    const line = (type, text) => ({ type, ...(type === "h" ? { level: 1 } : {}), runs: [{ text }] });
+    const blocks = sheets.flatMap(({ name: sheet, titles, block }) => [...(sheets.length > 1 ? [line("h", sheet)] : []), ...titles.map((text) => line("p", text)), block]);
+    return { file: file.name, name, blocks, images: 0, truncated, formulas, lang };
+  }
+
+  async function loadSmart(file) {
     if (!file) return;
+    const { source: type } = SMART_KINDS[state.smart.kind];
     cancelExtraction();
     const job = state.job;
     showError(null);
-    if (!file.name.toLowerCase().endsWith(CONVERTERS[tab].accept)) return showError(CONVERTERS[tab].wrongType);
+    if (!file.name.toLowerCase().endsWith(`.${type}`)) return showError(ERROR_KEYS[ONLY[type]]);
     setBusy(true);
     let error = null;
     try {
-      const { blocks, images, truncated } = await Extractor.extract(file);
+      const source = await readSource(file, type);
       if (job !== state.job) return;
-      state.converted[tab] = { file: file.name, name: file.name.replace(/\.[^.]+$/, ""), blocks, images, truncated,
-        lang: Engine.detectLanguage(DocModel.layout(blocks).text.slice(0, Engine.MAX_CHARS)) };
+      state.smart.sources[type] = source;
     } catch (problem) {
       if (job !== state.job) return;
-      error = ERROR_KEYS[problem.code] || "errRead"; // an earlier conversion stays available
+      error = ERROR_KEYS[problem.code] || "errRead"; // an earlier file stays available
     }
     setBusy(false);
     renderTabs();
-    showError(error);
+    if (error) showError(error);
   }
+
+  // Lays the loaded file out for the chosen conversion and theme.
+  function buildSmart() {
+    const { kind, theme, apa, sources } = state.smart;
+    const { source: type, view } = SMART_KINDS[kind];
+    const source = sources[type];
+    if (!source) return null;
+    const { lang, name } = source;
+    if (view === "deck") {
+      const date = new Date().toLocaleDateString(lang, { dateStyle: "long" });
+      const options = { lang };
+      const deck = SmartLayout.fitDeck(SmartLayout.planSlides(source.blocks, { file: name, lang, date }), theme, options);
+      return { view, source, deck, nodes: () => SmartLayout.slideNodes(deck, theme, options), landscape: true };
+    }
+    const tables = tablesOf(source.blocks);
+    const count = tables.reduce((sum, { info }) => sum + info.rows.length - info.headerRows, 0);
+    const summary = tables.length ? t().smartTables(number(tables.length), number(count)) : t().smartDocument;
+    if (apa[kind]) return { view, source, summary, apa: true, landscape: false, nodes: () => DocModel.apaNodes(source.blocks) };
+    if (view === "tables" && !tables.length) return { source, missing: true };
+    const label = (table, i) => table.title || t().smartTable(i + 1);
+    const blocks = view === "report" ? source.blocks : tables.flatMap((table, i) => [{ type: "p", runs: [{ text: label(table, i) }], style: "caption" }, table.block]);
+    // A Word document that opens with its title does not need the file name above it as well.
+    const first = blocks[0];
+    const titled = type === "docx" && first.type === "h" && !DocModel.isKnownHeading(DocModel.leafText(first));
+    const report = { title: titled ? DocModel.leafText(first) : name, meta: `${new Date().toLocaleDateString(state.locale, { dateStyle: "long" })} · ${summary}`,
+      blocks: titled ? blocks.slice(1) : blocks };
+    return { view, source, summary, tables: tables.map((table, i) => ({ ...table, name: t().smartTable(i + 1), title: label(table, i) })),
+      landscape: SmartLayout.needsLandscape(blocks), nodes: () => SmartLayout.reportNodes(report, theme, lang) };
+  }
+
+  // The dropdown under the "Convert" tab: the one place where a conversion is chosen.
+  function toggleMenu(open) {
+    const menu = $("#smartMenu");
+    menu.hidden = !open;
+    $("#tab-smart").setAttribute("aria-expanded", String(open));
+    if (!open) return;
+    menu.replaceChildren(...Object.keys(SMART_KINDS).map((kind) => {
+      const item = button(t().smartKinds[kind].name, "", () => {
+        cancelExtraction();
+        showError(null);
+        Object.assign(state, { tab: "smart" });
+        state.smart.kind = kind;
+        renderTabs();
+        $("#tab-smart").focus();
+      });
+      item.dataset.kind = kind;
+      item.setAttribute("role", "menuitemradio");
+      item.setAttribute("aria-checked", String(state.tab === "smart" && kind === state.smart.kind));
+      return item;
+    }));
+    (menu.querySelector('[aria-checked="true"]') || menu.firstChild).focus();
+  }
+
+  $("#smartMenu").addEventListener("keydown", (event) => {
+    const items = [...$("#smartMenu").children];
+    const at = items.indexOf(document.activeElement);
+    const next = { ArrowDown: at + 1, ArrowUp: at - 1 + items.length, Home: 0, End: items.length - 1 }[event.key];
+    if (event.key === "Escape") { toggleMenu(false); $("#tab-smart").focus(); }
+    else if (event.key === "Tab") toggleMenu(false);
+    else if (next === undefined) return;
+    else items[next % items.length].focus();
+    if (event.key !== "Tab") event.preventDefault();
+  });
+  document.addEventListener("click", (event) => { if (!event.target.closest(".menu-anchor")) toggleMenu(false); });
+
+  function renderSmart() {
+    const { kind, theme } = state.smart;
+    const { source: type, formats } = SMART_KINDS[kind];
+    const apa = state.smart.apa[kind]; // undefined when the conversion has no APA 7 version
+    const strings = t().smartKinds[kind];
+    $("#smartTitle").textContent = strings.title;
+    $("#smartIntro").textContent = strings.intro;
+    $("#smartUpload").textContent = t().smartUploads[type];
+    $("#smartFile").accept = `.${type}`;
+    $("#smartThemes").replaceChildren(...[...Object.entries(SmartLayout.THEMES), ...(apa === undefined ? [] : [["apa", APA_SWATCH]])].map(([name, colors]) => {
+      const label = el("label");
+      const input = el("input", "sr-only");
+      Object.assign(input, { type: "radio", name: "smartTheme", value: name, checked: name === (apa ? "apa" : theme) });
+      input.addEventListener("change", () => {
+        if (apa !== undefined) state.smart.apa[kind] = name === "apa";
+        if (name !== "apa") state.smart.theme = name;
+        const { scrollTop } = $("#smartPreview");
+        renderTabs();
+        $("#smartPreview").scrollTop = scrollTop; // the reader keeps looking at the same slide
+        $(`#smartThemes [value="${name}"]`).focus();
+      });
+      const swatch = el("span", "theme-swatch");
+      ["cover", "primary", "accent", "soft"].forEach((key) => { const color = el("i"); color.style.background = colors[key]; swatch.append(color); });
+      label.append(input, swatch, el("span", "", t().smartThemes[name]));
+      return label;
+    }));
+
+    const built = buildSmart();
+    const output = built && !built.missing ? built : null;
+    state.smart.output = output;
+    updatePrintTarget();
+    $("#smartResult").hidden = !output;
+    $("#smartEmpty").hidden = !!output;
+    $("#smartPreview").replaceChildren();
+    if (built?.missing) showError("errNoTables");
+    if (!output) return;
+    const { source, view } = output;
+    $("#smartName").textContent = `📄 ${source.file} · ${view === "deck" ? t().smartSlides(number(output.deck.slides.length)) : output.summary}`;
+    $("#smartNotes").textContent = [source.images && t().imagesLost(source.images), source.truncated && t().smartCut, source.formulas && t().smartFormulas(number(source.formulas))].filter(Boolean).join(" ");
+    $("#smartHint").textContent = t().smartHints[view === "deck" ? "deck" : "report"];
+    $("#smartActions").replaceChildren(...formats.map((format, i) => {
+      const action = button("", i ? "btn-secondary" : PRIMARY_CLASSES, () => { try { downloadSmart(format); } catch { showError("errExport"); } });
+      if (i) action.classList.add(...SECONDARY_CLASSES.split(" "));
+      action.dataset.format = format;
+      action.append(el("span", "", t().smartFormats[format]));
+      withIcon(action, "download");
+      return action;
+    }));
+    $("#smartPreview").classList.toggle("is-deck", view === "deck");
+    $("#smartPreview").lang = source.lang;
+    if (view === "deck") {
+      $("#smartPreview").replaceChildren(...output.nodes());
+      SmartLayout.fitBodies($("#smartPreview")); // small slides round differently from the full size
+    } else { const paper = el("div", "smart-paper"); paper.append(...output.nodes()); $("#smartPreview").append(paper); }
+  }
+
+  function downloadSmart(format) {
+    const { theme, output: { view, source, deck, nodes, tables, landscape, apa } } = state.smart;
+    const { lang, name } = source;
+    if (format === "pdf") return window.print();
+    const options = { lang };
+    const blob = format === "html" ? SmartLayout.deckHtml(deck, theme, { ...options, labels: I18N[lang].smartPlayer })
+      : format === "xlsx" ? Workbook.write(tables, SmartLayout.THEMES[theme], lang)
+      : apa ? DocModel.wordBlob(source.blocks, lang)
+      : SmartLayout.wordBlob(view === "deck" ? SmartLayout.handoutNodes(deck, theme, options) : nodes(), { lang, landscape });
+    saveBlob(blob, name, format);
+  }
+
+  // Slides fill a 16:9 sheet; reports use A4 with a page number.
+  const smartPageCss = ({ view, landscape, apa }) => (apa ? "" : view === "deck" ? "@page { size: 13.333in 7.5in; margin: 0; }"
+    : `@page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 14mm 14mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Arial, sans-serif; color: #64748b; } }`);
+
+  $("#smartFile").addEventListener("change", (event) => { loadSmart(event.target.files[0]); event.target.value = ""; });
 
   /* ---------- Image to PDF ---------- */
   const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
@@ -4109,7 +5732,7 @@ const Inspector = (() => {
 
   // Returns {name, size, url} or throws an Error whose message is a key of imageErrors.
   async function readPicture(file) {
-    if (!/\.(?:jpe?g|png|webp)$/i.test(file.name)) throw new Error("type");
+    if (!/\.(?:jpe?g|png|webp)$/i.test(file.name) && !/^image\/(?:jpeg|png|webp)$/.test(file.type)) throw new Error("type");
     if (file.size > MAX_IMAGE_BYTES) throw new Error("size");
     try {
       const head = await readAs(file.slice(0, 16), "readAsBinaryString");
@@ -4119,10 +5742,61 @@ const Inspector = (() => {
       const probe = new Image();
       probe.src = url;
       await probe.decode();
-      return { name: file.name, size: file.size, url };
+      return { name: file.name, size: file.size, url, filter: null, strength: 50, output: url, job: 0, ready: Promise.resolve() };
     } catch {
       throw new Error("corrupt");
     }
+  }
+
+  // Applies the chosen filter to the original photo. `output` is what the card shows and what the PDF prints.
+  function filterPicture(picture, refresh) {
+    const job = ++picture.job; // a newer setting wins over one that is still being drawn
+    picture.ready = (async () => {
+      if (picture.filter) await new Promise((resolve) => setTimeout(resolve, 120)); // the slider sends many values
+      if (job !== picture.job) return;
+      try {
+        const output = picture.filter ? await PaperCleaner.process(picture.url, picture.filter, picture.strength) : picture.url;
+        if (job !== picture.job) return;
+        picture.output = output;
+      } catch {
+        if (job !== picture.job) return;
+        Object.assign(picture, { filter: null, output: picture.url });
+        showPictureProblems([`${picture.name}: ${t().imageErrors.process}`]);
+      }
+      refresh();
+      if (state.tab === "image-pdf") renderPicturePages();
+    })();
+    refresh();
+  }
+
+  // The two filter buttons and the threshold of one photo.
+  function pictureFilters(picture, item, image) {
+    const box = el("div", "image-filters");
+    const choose = (filter) => { picture.filter = picture.filter === filter ? null : filter; showPictureProblems([]); filterPicture(picture, refresh); };
+    const toggles = [["clean", t().imageClean], ["scan", t().imageScan]].map(([filter, label]) => {
+      const toggle = button(label, "", () => choose(filter));
+      toggle.dataset.filter = filter;
+      toggle.setAttribute("aria-label", t().imageFilterFor(label, picture.name));
+      return toggle;
+    });
+    const label = el("label", "", t().imageStrength);
+    const value = el("output");
+    const slider = el("input");
+    Object.assign(slider, { type: "range", min: 0, max: 100, step: 1, value: picture.strength });
+    slider.setAttribute("aria-label", t().imageFilterFor(t().imageStrength, picture.name));
+    slider.addEventListener("input", () => { picture.strength = Number(slider.value); filterPicture(picture, refresh); });
+    label.append(value, slider);
+    let drawn = picture.job; // the job whose result is on the card
+    function refresh() {
+      if (image.src !== picture.output) { image.src = picture.output; drawn = picture.job; }
+      toggles.forEach((toggle) => toggle.setAttribute("aria-pressed", String(toggle.dataset.filter === picture.filter)));
+      label.hidden = !picture.filter;
+      value.textContent = number(picture.strength);
+      item.setAttribute("aria-busy", String(!!picture.filter && drawn !== picture.job));
+    }
+    box.append(...toggles, label);
+    refresh();
+    return box;
   }
 
   let pictureQueue = Promise.resolve(); // files are added in the order in which they were chosen
@@ -4172,7 +5846,7 @@ const Inspector = (() => {
     $("#imageList").replaceChildren(...pictures.map((picture, index) => {
       const item = el("li");
       const image = el("img");
-      image.src = picture.url;
+      image.src = picture.output;
       image.alt = picture.name;
       const name = el("p", "", `${index + 1}. ${picture.name}`);
       name.title = picture.name;
@@ -4187,7 +5861,7 @@ const Inspector = (() => {
         withIcon(action, icon);
         actions.append(action);
       }
-      item.append(image, name, actions);
+      item.append(image, name, pictureFilters(picture, item, image), actions);
       return item;
     }));
     renderPicturePages();
@@ -4197,33 +5871,35 @@ const Inspector = (() => {
   function renderPicturePages() {
     const landscape = option("imageOrientation") === "landscape";
     $("#printDocument").lang = state.locale;
-    $("#printDocument").replaceChildren(...state.pictures.map((picture, index) => {
-      const signed = $("#imageFooter").checked && index === state.pictures.length - 1;
-      const page = el("div", `image-page${landscape ? " landscape" : ""}${option("imagePlacement") === "margin" ? " margin" : ""}${signed ? " signed" : ""}`);
+    $("#printDocument").replaceChildren(...state.pictures.map((picture) => {
+      const page = el("div", `image-page${landscape ? " landscape" : ""}${option("imagePlacement") === "margin" ? " margin" : ""}`);
       const image = el("img");
-      image.src = picture.url;
+      image.src = picture.output;
       image.alt = picture.name;
       page.append(image);
-      if (signed) page.append(el("p", "", SITE_IMAGE_FOOTER_TEXT[state.locale]));
       return page;
     }));
   }
 
   async function savePictures() {
+    await Promise.all(state.pictures.map((picture) => picture.ready));
     await Promise.all([...$$("#printDocument img")].map((image) => image.decode()));
     window.print();
   }
 
   $("#imageFiles").addEventListener("change", (event) => { addPictures(event.target.files); event.target.value = ""; });
-  $$("[name=imageOrientation], [name=imagePlacement], #imageFooter").forEach((input) => input.addEventListener("change", renderPicturePages));
+  $("#cameraButton").addEventListener("click", () => $("#cameraFile").click());
+  $("#cameraFile").addEventListener("change", (event) => { addPictures(event.target.files); event.target.value = ""; });
+  $$("[name=imageOrientation], [name=imagePlacement]").forEach((input) => input.addEventListener("change", renderPicturePages));
   $("#imageSave").addEventListener("click", savePictures);
   $("#imageClear").addEventListener("click", () => { state.pictures = []; showPictureProblems([]); renderTabs(); $("#imageFiles").focus(); });
 
-  const openFiles = (files) => (state.tab === "image-pdf" ? addPictures(files) : state.tab === "analyzer" ? loadFile(files[0]) : convertFile(files[0]));
+  const openFiles = (files) => (state.tab === "image-pdf" ? addPictures(files) : state.tab === "smart" ? loadSmart(files[0]) : loadFile(files[0]));
 
   $$("[data-tab]").forEach((tab, index, tabs) => {
-    tab.addEventListener("click", () => openTab(tab.dataset.tab));
+    tab.addEventListener("click", () => (tab.dataset.tab === "smart" ? toggleMenu($("#smartMenu").hidden) : openTab(tab.dataset.tab)));
     tab.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" && tab.dataset.tab === "smart") { event.preventDefault(); toggleMenu(true); return; }
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step) return;
       event.preventDefault();
@@ -4232,11 +5908,6 @@ const Inspector = (() => {
       next.focus();
     });
   });
-  $("#convertFile").addEventListener("change", (event) => { convertFile(event.target.files[0]); event.target.value = ""; });
-  $("#convertDownload").addEventListener("click", () => {
-    try { CONVERTERS[state.tab].save(); } catch { showError("errExport"); }
-  });
-
   $$(".btn-secondary").forEach((b) => b.classList.add(...SECONDARY_CLASSES.split(" ")));
 
   $$("[data-locale]").forEach((button) => button.addEventListener("click", () => {
@@ -4295,12 +5966,19 @@ const Inspector = (() => {
   window.addEventListener("beforeprint", () => {
     const pictures = state.tab === "image-pdf" && state.pictures.length > 0;
     pageStyle.textContent = pictures ? `@page { size: A4 ${option("imageOrientation")}; margin: 0; }` : "";
-    if (pictures) document.title = `${SITE_NAME.toLowerCase()}-images`;
+    if (pictures) document.title = fileName(`${SITE_NAME.toLowerCase()}-images`);
+    const smart = state.tab === "smart" && state.smart.output;
+    if (smart) {
+      pageStyle.textContent = smartPageCss(smart);
+      $("#printDocument").lang = smart.source.lang;
+      $("#printDocument").replaceChildren(...smart.nodes());
+      document.title = fileName(smart.source.name);
+    }
     const output = exportDocument();
     if (!output) return;
     $("#printDocument").lang = output.lang;
     $("#printDocument").replaceChildren(...DocModel.apaNodes(output.blocks));
-    document.title = output.name; // browsers suggest the title as the PDF file name
+    document.title = fileName(output.name); // browsers suggest the title as the PDF file name
   });
   window.addEventListener("afterprint", () => { document.title = SITE_NAME; pageStyle.textContent = ""; });
   $("#exportPdf").addEventListener("click", () => window.print());
@@ -4310,7 +5988,7 @@ const Inspector = (() => {
   $("#pasteText").addEventListener("click", () => { setText(""); $("#input").focus(); });
 
   // The preview and the printed page use the same APA 7 rules as the Word file.
-  document.head.append(el("style", "", DocModel.APA_CSS));
+  document.head.append(el("style", "", DocModel.APA_CSS), el("style", "", SmartLayout.DECK_CSS));
 
   renderStatic();
   updateInput();

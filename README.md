@@ -1,4 +1,4 @@
-# TrueDraftAI
+# AIdraftUE
 
 A privacy-first academic writing and originality coach for Turkish and English.
 Everything runs in your browser. Your text is never sent anywhere.
@@ -15,10 +15,33 @@ Double-click `index.html`. It opens in your web browser. There is nothing to ins
 | --- | --- |
 | **AI Analyzer** | Rates, coaches and revises a text (see below). |
 | **Word → PDF** | Upload a `.docx`, check the APA 7 preview, then **Download / Save as PDF**. |
+| **Image → PDF** | Add `.jpg`, `.png` or `.webp` images (15 MB each, 30 MB in total), order them, choose the page, then **Create & Save PDF**. |
 | **PDF → Word** | Upload a `.pdf`, check the extracted text, then **Download as Word (.doc)**. |
+| **Convert ▾** | Designed slides and tables with a live preview and three themes (see [Smart conversions](#smart-conversions)). |
 
-The converters produce a clean APA 7 document, not a copy of the original page design. Scanned or
+The first three converters produce a clean APA 7 document, not a copy of the original page design. Scanned or
 image-only PDFs need OCR first, and multi-column pages and tables may need a quick review in Word.
+
+## Smart conversions
+
+| Conversion | Result | Downloads |
+| --- | --- | --- |
+| Word → Slides, PDF → Slides | 16:9 slide deck | PDF, HTML deck, Word handout (`.doc`) |
+| PDF → Excel | One formatted sheet per table | Excel (`.xlsx`), PDF |
+| Excel → PDF | Table report | PDF, Word |
+| Word → PDF | Document with styled headings and tables | PDF, Word |
+
+- **Slide templates:** cover, contents (from three main headings on), section, bullet cards, side-by-side comparison
+  (two or three short sections in a row), key-value cards (three or more `Key: value` lines), table, numbered
+  conclusion boxes and references. Long paragraphs become their sentences. No sentence is shortened or left out.
+- **Tables:** contrasting header, zebra rows, numbers aligned right, highlighted total rows, column widths taken from
+  the content, repeated headers on new pages.
+- **Themes:** Indigo Modern, Corporate Navy, Academic Minimal. The preview changes at once.
+- **HTML deck:** open the file in any browser. Arrow keys move, `F` is full screen. It needs no internet.
+- **PDF → Excel** exports tables only. If the PDF has none, the app says so.
+- **Excel → PDF** reads visible sheets of `.xlsx` files, up to 5,000 rows and 50 columns per sheet and 60,000 cells in total.
+  Formulas show their last saved result. Charts, images and cell colors are not carried over.
+- Every downloaded file name ends with `_aiue` (`EXPORT_SUFFIX` in the `config` script).
 
 ## Use the analyzer
 
@@ -70,7 +93,7 @@ analysis summary is single-spaced.
   and `SITE_FOOTER_TEXT` in the first script (`config`) of `index.html`. Copied text has no signature.
 - To remove the date, title and file address that some browsers print on each page, turn off
   **Headers and footers** in the print dialog.
-- The `.doc` file cannot be loaded into TrueDraftAI again. Save it as `.docx` in Word first.
+- The `.doc` file cannot be loaded into AIdraftUE again. Save it as `.docx` in Word first.
 
 ## What is analyzed
 
@@ -81,6 +104,29 @@ The results also show words per sentence, reading time (200 words per minute), t
 sentences over 30 words, and up to eight repeated words or two-word phrases without common function
 words.
 
+### Sections and paragraphs
+
+Sections are found from common titles (Giriş/Introduction, Yöntem/Method, Bulgular/Results,
+Tartışma/Discussion, Sonuç/Conclusion and similar) and from first-level headings. Each one is scored
+like a text of its own and needs 3 sentences and 40 words. The density list counts transitions and
+hedges per 100 words in every paragraph of 20 words or more: up to 3 Low, up to 6 Medium, above that High.
+
+### Similarity & Citation Check
+
+This check looks **only inside the open document**. It does not search the web, Turnitin or any other
+database and does not replace a plagiarism report.
+
+- Repeated runs of 5 or more words, and sentences that share at least 80% of their words.
+- Quotations of 4 or more words without a source or page number nearby.
+- APA citations without a reference entry, and reference entries that are never cited.
+
+### APA 7 Format Inspector
+
+Seven checks: references section, alphabetical order, citations matching references, in-text citation
+format, quotations, heading levels, and paragraphs over 200 or sentences over 40 words. Checks with
+nothing to inspect are not counted in the score. In Turkish texts "ve" and "&" inside brackets are both
+accepted, and only a mix of them is reported.
+
 ## Files, online and offline
 
 | Input | Internet needed? | Reader |
@@ -89,6 +135,7 @@ words.
 | `.txt` | No | Browser `FileReader` |
 | `.pdf` | Yes, to load the reader | PDF.js 6.2.108 (Apache-2.0) |
 | `.docx` | Yes, to load the reader | Mammoth 1.13.1 (BSD-2-Clause) |
+| `.xlsx` | No | Built in (`DecompressionStream`, `DOMParser`) |
 
 - The maximum file size is **10 MB**. At most 500 pages and 1,000,000 characters are imported;
   the first 100,000 characters are analyzed.
@@ -111,16 +158,20 @@ Text is not stored. The browser asks for confirmation before you leave a page th
 - HTML from the DOCX reader is parsed into an inert document. Only headings, paragraphs, lists,
   tables and bold/italic/underline are copied into a new structure; scripts, attributes, links and
   images are dropped. The page and the Word file are built from that structure.
+- `.xlsx` files are read by the page itself: document type definitions are refused, and unpacking stops at 60 MB.
+- The saved HTML deck has its own policy, which blocks every connection.
+- Images are checked by their first bytes and kept as `data:` URLs, because the policy allows no `blob:`
+  images. They are freed when they are removed.
 - When updating a library, check its security advisories, change the version in both the
   policy and the `extract` script, and recompute the hashes.
 
 ## Publish it for free
 
-Only `index.html` is required. Keeping `LICENSE` next to it is recommended.
+Upload `index.html`, `LICENSE` and the `legal/` folder together; the footer links to the pages in `legal/`.
 
 ### Netlify Drop
 
-1. Create a new folder and put `index.html` in it.
+1. Create a new folder and put `index.html`, `LICENSE` and the `legal/` folder in it.
 2. Open <https://app.netlify.com/drop> and drag the folder onto the page.
 3. Sign up (free) and claim the site to keep it. A site that is not claimed is temporary.
 
@@ -163,21 +214,29 @@ wrote 42% of the text.
   unfairly high.
 - AI-generated text that avoids stock phrases can score low.
 - Scanned or image-only PDFs contain no text; run OCR first.
+- The citation checks recognize common APA patterns. Unusual names, institutions with abbreviations or
+  numbered citation styles can be missed or flagged by mistake.
 - Password-protected files and the old `.doc` format cannot be read.
 - The structure of a PDF is inferred, so a heading or paragraph break can be missed. Tables come out
   as lines of text, and columns can come out in a mixed order. Review the result.
+- In slides and PDF → Excel, tables are found from text that lines up in columns. Tables with merged cells or cells
+  that are far apart can be split in the wrong place. Check the preview.
+- A slide deck is HTML, PDF or Word, not an editable `.pptx`.
+- PDF page size and orientation are set by the page. Browsers without support for this need landscape chosen by hand.
 - A very complex or malicious document can make the tab slow or unresponsive.
 - Browser extensions (for example grammar checkers) can read text typed into any page.
 
 ## For developers
 
-The file has five scripts: `config` (site name, domain and signature), `engine` (pure analysis and revision rules), `extract` (file reading), `document`
-(document structure, sanitizer, PDF layout and APA 7 output) and `ui`. The styles are precompiled Tailwind CSS (MIT License). Adding a new
+The file has eight scripts: `config` (site name, domain and signature), `engine` (pure analysis and revision rules), `extract` (file reading), `document`
+(document structure, sanitizer, PDF layout and APA 7 output), `workbook` (reads and writes `.xlsx`), `smart-layout` (PDF tables, slide planning, themes, styled tables),
+`inspect` (sections, repetition, citations, APA 7 checks)
+and `ui`. The styles are precompiled Tailwind CSS (MIT License). Adding a new
 Tailwind class requires recompiling that stylesheet. A second, hand-written style block holds
 the tabs, the preview, the bars, the filter buttons and the print layout. The logo is an inline SVG; the favicon is the same
 drawing as a `data:` URI, so change both together.
 The title and description tags in `<head>` spell the name out, because link previews read them without running scripts;
-change them too when the name changes. `tests/package3.test.cjs` holds the
+change them too when the name changes. `tests/package3.test.cjs` and `tests/smart-layout.test.cjs` hold the
 end-to-end tests (Node.js and Playwright; run with `LC_ALL=C.UTF-8`).
 
 ## License
