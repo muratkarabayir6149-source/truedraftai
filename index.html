@@ -826,12 +826,12 @@ body { background: radial-gradient(60rem 26rem at 12% -8rem, #e0e7ff, transparen
 .app-bar { position: relative; overflow: hidden; padding: 1.25rem 1rem 1rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow-soft); }
 .app-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #312e81, #4f46e5, #10b981); }
 .brand { width: fit-content; background: linear-gradient(90deg, #312e81, #4f46e5 60%, #047857); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: 1.875rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
-.tabs { display: flex; gap: 0.25rem; margin-top: 1rem; padding: 0.25rem; border-radius: 999px; background: #eef2ff; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 1rem; padding: 0.25rem; border-radius: 1.5rem; background: #eef2ff; }
 .tab { flex: 1; padding: 0.6rem 0.5rem; border-radius: 999px; color: #3730a3; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--ease), box-shadow var(--ease); }
 .tab:hover { background: #fff; }
 .tab[aria-selected="true"] { background: linear-gradient(90deg, #312e81, #4f46e5); color: #fff; box-shadow: var(--shadow-lift); }
 .tab:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
-@media (min-width: 640px) { .app-bar { padding: 1.5rem 1.5rem 1.25rem; } .tabs { width: fit-content; } .tab { padding-inline: 1.5rem; } }
+@media (min-width: 640px) { .app-bar { padding: 1.5rem 1.5rem 1.25rem; } .tabs { display: flex; width: fit-content; } .tab { padding-inline: 1.25rem; } }
 @media (max-width: 420px) { .app-bar header, .app-bar header > div { gap: 0.5rem; } #logo { width: 36px; height: 36px; } .brand { font-size: 1.375rem; } .tab { font-size: 0.875rem; } }
 
 /* ---------- Cards ---------- */
@@ -878,6 +878,36 @@ main section.bg-white, .metrics > div, #coach, .sheet { box-shadow: var(--shadow
 .is-busy .dropzone { opacity: 0.6; cursor: progress; }
 .is-busy #status::before, .is-busy #convertStatus::before { content: ""; display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: 0.5rem; border: 2px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 50%; vertical-align: -0.125rem; animation: spin 800ms linear infinite; }
 #highlighted [data-index] { transition: background-color var(--ease); }
+/* ---------- Document checks ---------- */
+.notice { padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #eef2ff; color: #312e81; }
+.density { display: grid; gap: 0.5rem; }
+.density button, .finding { display: block; width: 100%; padding: 0.375rem 0.625rem; border-radius: 0.5rem; background: #f8fafc; text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: background-color var(--ease); }
+.density button:hover, .finding:hover { background: #eef2ff; }
+.density button:focus-visible, .finding:focus-visible { outline: 2px solid #312e81; outline-offset: 1px; }
+.check-group { padding-block: 0.75rem; border-top: 1px solid #e2e8f0; }
+.check-group > ul { display: grid; gap: 0.375rem; margin-top: 0.5rem; }
+.check-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.badge { flex-shrink: 0; padding: 0.125rem 0.625rem; border: 1px solid; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.badge-pass { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+.badge-warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+.badge-na { border-color: #e2e8f0; background: #f8fafc; color: #475569; }
+.apa-score { color: #312e81; font-size: 1.25rem; font-weight: 800; }
+[data-repeated] { outline: 2px dotted #7c3aed; outline-offset: 1px; }
+
+/* ---------- Image to PDF ---------- */
+.image-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2rem; }
+.image-options label { margin-right: 0.75rem; cursor: pointer; }
+.image-options input { accent-color: #4f46e5; }
+.image-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.image-list li { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #fff; box-shadow: var(--shadow-soft); }
+.image-list img { width: 100%; height: 9rem; border-radius: 0.5rem; background: #f1f5f9; object-fit: contain; }
+.image-list p { overflow: hidden; font-size: 0.75rem; text-overflow: ellipsis; white-space: nowrap; }
+.image-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; }
+.image-actions button { display: grid; place-items: center; min-height: 2.5rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; color: #3730a3; cursor: pointer; transition: background-color var(--ease); }
+.image-actions button:hover:not(:disabled) { background: #eef2ff; }
+.image-actions button:focus-visible { outline: 2px solid #312e81; }
+.image-actions button:disabled { opacity: 0.35; cursor: not-allowed; }
+
 /* ---------- Typography and small screens ---------- */
 body { line-height: 1.6; text-wrap: pretty; }
 h2, h3 { line-height: 1.35; letter-spacing: -0.01em; }
@@ -891,6 +921,9 @@ main .text-xs { line-height: 1.55; }
   #highlighted { max-height: 26rem; }
 }
 .site-footer { padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: 0.8125rem; text-align: center; }
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-top: 0.5rem; }
+.legal-links a { padding-block: 0.375rem; color: #4338ca; text-decoration: underline; text-underline-offset: 3px; }
+.legal-links a:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
 .appear { animation: appear 400ms ease-out; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes spin { to { transform: rotate(1turn); } }
@@ -932,6 +965,14 @@ main .text-xs { line-height: 1.55; }
 @media print {
   body { background: #fff; color: #000; }
   .site-footer, .dropzone { display: none; }
+  /* One picture per sheet. A little less than the page height, so rounding never adds an empty page. */
+  .image-page { position: relative; box-sizing: border-box; width: 210mm; height: 296mm; page-break-after: always; break-after: page; break-inside: avoid; }
+  .image-page.landscape { width: 297mm; height: 209mm; }
+  .image-page.margin { padding: 20mm; }
+  .image-page.signed { padding-bottom: 20mm; }
+  .image-page:last-child { page-break-after: auto; break-after: auto; }
+  .image-page img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .image-page p { position: absolute; inset: auto 0 7mm; color: #555555; font: 9pt 'Times New Roman', serif; text-align: center; }
   button, select, textarea, .btn-secondary { display: none !important; }
   /* Once there is something to export, only the export document is printed, never the app screen. */
   body.has-export > main { display: none; }
@@ -950,6 +991,9 @@ main .text-xs { line-height: 1.55; }
   <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></symbol>
   <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
   <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></symbol>
+  <symbol id="icon-remove" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 </defs></svg>
 
 <main class="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6 sm:py-10">
@@ -973,6 +1017,7 @@ main .text-xs { line-height: 1.55; }
     <button type="button" role="tab" id="tab-analyzer" data-tab="analyzer" aria-controls="analyzer" class="tab" data-i18n="tabAnalyzer"></button>
     <button type="button" role="tab" id="tab-word-pdf" data-tab="word-pdf" aria-controls="converter" class="tab" data-i18n="tabWordPdf"></button>
     <button type="button" role="tab" id="tab-pdf-word" data-tab="pdf-word" aria-controls="converter" class="tab" data-i18n="tabPdfWord"></button>
+    <button type="button" role="tab" id="tab-image-pdf" data-tab="image-pdf" aria-controls="imager" class="tab" data-i18n="tabImagePdf"></button>
   </div>
   </div>
 
@@ -1038,6 +1083,16 @@ main .text-xs { line-height: 1.55; }
       <ul id="signals" class="signals my-2 text-sm"></ul>
       <p class="text-xs text-slate-600" data-i18n="signalsHint"></p>
     </section>
+    <section class="rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="sectionsTitle">
+      <h3 id="sectionsTitle" class="text-sm font-semibold" data-i18n="sectionsTitle"></h3>
+      <ul id="sections" class="signals my-2 text-sm"></ul>
+      <p class="text-xs text-slate-600" data-i18n="sectionsHint"></p>
+      <details class="mt-3 text-sm">
+        <summary class="cursor-pointer font-semibold" data-i18n="densityTitle"></summary>
+        <ol id="density" class="density mt-2"></ol>
+        <p class="mt-2 text-xs text-slate-600" data-i18n="densityHint"></p>
+      </details>
+    </section>
     <p id="summaryNote" class="text-sm text-slate-600"></p>
     <section class="humanize rounded-xl p-4" aria-labelledby="revisionTitle">
       <h3 id="revisionTitle" class="font-semibold" data-i18n="revisionTitle"></h3>
@@ -1074,6 +1129,19 @@ main .text-xs { line-height: 1.55; }
       </div>
       <aside id="coach" aria-live="polite" class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:p-6 lg:sticky lg:top-4 lg:col-span-2 min-w-0"></aside>
     </div>
+    <div class="grid items-start gap-5 lg:grid-cols-5">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-3 min-w-0" aria-labelledby="integrityTitle">
+        <h3 id="integrityTitle" class="font-semibold" data-i18n="integrityTitle"></h3>
+        <p class="notice mt-2 text-xs" data-i18n="integrityNote"></p>
+        <div id="integrity" class="mt-3"></div>
+      </section>
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-2 min-w-0" aria-labelledby="apaTitle">
+        <h3 id="apaTitle" class="font-semibold" data-i18n="apaTitle"></h3>
+        <p id="apaScore" class="apa-score mt-2"></p>
+        <ul id="apaChecks" class="mt-3 text-sm"></ul>
+        <p class="mt-2 text-xs text-slate-600" data-i18n="apaHint"></p>
+      </section>
+    </div>
     <details class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
       <summary class="cursor-pointer font-semibold" data-i18n="howTitle"></summary>
       <p class="mt-2" data-i18n="method"></p>
@@ -1108,7 +1176,48 @@ main .text-xs { line-height: 1.55; }
     </section>
   </div>
 
-  <footer class="site-footer"><strong data-site="name"></strong> · <span data-site="domain"></span><br><span data-i18n="footerNote"></span></footer>
+  <!-- Image to PDF: the pictures stay in memory as data: URLs, which the policy already allows. -->
+  <div id="imager" role="tabpanel" aria-labelledby="tab-image-pdf" class="panel" hidden>
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h2 class="text-xl font-bold" data-i18n="imageTitle"></h2>
+      <p class="mt-1 text-sm text-slate-600" data-i18n="imageIntro"></p>
+      <label class="dropzone mt-3">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong data-i18n="imageUpload"></strong><span class="block text-sm text-slate-600" data-i18n="imageLimits"></span></span>
+        <input id="imageFiles" type="file" accept=".jpg,.jpeg,.png,.webp" multiple class="sr-only">
+      </label>
+      <p id="imageMessage" role="alert" class="mt-2 text-sm font-medium text-red-800" hidden></p>
+      <div class="image-options mt-3 text-sm">
+        <fieldset><legend class="font-semibold" data-i18n="imageOrientation"></legend>
+          <label><input type="radio" name="imageOrientation" value="portrait" checked> <span data-i18n="imagePortrait"></span></label>
+          <label><input type="radio" name="imageOrientation" value="landscape"> <span data-i18n="imageLandscape"></span></label>
+        </fieldset>
+        <fieldset><legend class="font-semibold" data-i18n="imagePlacement"></legend>
+          <label><input type="radio" name="imagePlacement" value="fit"> <span data-i18n="imageFit"></span></label>
+          <label><input type="radio" name="imagePlacement" value="margin" checked> <span data-i18n="imageMargin"></span></label>
+        </fieldset>
+        <label><input type="checkbox" id="imageFooter" checked> <span data-i18n="imageFooter"></span></label>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" id="imageSave" class="btn-primary cursor-pointer rounded-lg px-6 py-2.5 font-semibold text-white disabled:cursor-not-allowed"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="imageSave"></span></button>
+        <button type="button" id="imageClear" class="btn-secondary" data-i18n="imageClear"></button>
+      </div>
+      <p class="mt-2 text-xs text-slate-600" data-i18n="imageHint"></p>
+    </section>
+    <section id="imageResult" aria-labelledby="imagePagesTitle" hidden>
+      <h3 id="imagePagesTitle" class="font-semibold"></h3>
+      <ol id="imageList" class="image-list mt-2"></ol>
+    </section>
+  </div>
+
+  <footer class="site-footer"><strong data-site="name"></strong> · <span data-site="domain"></span><br><span data-i18n="footerNote"></span>
+    <!-- A new tab keeps the text on this page. The script adds the interface language, for example "#tr". -->
+    <nav class="legal-links" data-i18n-label="legalLabel">
+      <a href="legal/privacy.html" target="_blank" rel="noopener" data-i18n="legalPrivacy"></a>
+      <a href="legal/terms.html" target="_blank" rel="noopener" data-i18n="legalTerms"></a>
+      <a href="legal/third-party-notices.html" target="_blank" rel="noopener" data-i18n="legalNotices"></a>
+    </nav>
+  </footer>
 </main>
 
 <!-- Filled just before printing; visible on paper only. -->
@@ -1122,6 +1231,10 @@ const SITE_DOMAIN = "truedraftai.com";
 const SITE_FOOTER_TEXT = {
   tr: `${SITE_NAME} ile analiz edildi ve düzenlendi — ${SITE_DOMAIN}`,
   en: `Analyzed and formatted with ${SITE_NAME} — ${SITE_DOMAIN}`,
+};
+const SITE_IMAGE_FOOTER_TEXT = {
+  tr: `${SITE_NAME} ile oluşturuldu — ${SITE_DOMAIN}`,
+  en: `Created with ${SITE_NAME} — ${SITE_DOMAIN}`,
 };
 </script>
 
@@ -1543,7 +1656,7 @@ const Engine = (() => {
   /* ---------- Five signals ----------
      Each one gives a value from 0 (natural) to 1 (typical of AI-style text); the overall score is their weighted mean. */
   const SIGNAL_WEIGHTS = { phrases: 0.5, rhythm: 0.2, passive: 0.12, lexical: 0.1, starters: 0.08 };
-  const SIGNAL_OF = { closing: "phrases", transition: "phrases", opener: "phrases", inflated: "phrases", filler: "phrases", vague: "phrases", hedge: "phrases",
+  const SIGNAL_OF = { closing: "phrases", transition: "phrases", opener: "phrases", inflated: "phrases", filler: "phrases", vague: "phrases", hedge: "phrases", dense: "phrases",
     passive: "passive", repeatedOpener: "starters", connectorRun: "starters", uniform: "rhythm", uniformParagraph: "rhythm", lexical: "lexical" };
   const MIN_PARAGRAPH = 20;  // words; shorter paragraphs and list items do not count for the paragraph rhythm
 
@@ -1567,15 +1680,43 @@ const Engine = (() => {
     return (stem && !TR_ACTIVE.has(stem)) || TR_IMPERSONAL.test(verb) ? last : null;
   }
 
+  // Connectors and hedges per 100 words. This counts every one of them, also those that are fine in moderation.
+  const CONNECTORS = {
+    tr: ["ancak", "fakat", "oysa", "dolayısıyla", "bu nedenle", "bu sebeple", "bu yüzden", "böylece", "böylelikle", "nitekim", "üstelik", "buna karşın", "buna karşılık", "buna rağmen", "örneğin", "öncelikle", "yine de"],
+    en: ["however", "therefore", "thus", "hence", "nevertheless", "nonetheless", "in contrast", "by contrast", "similarly", "likewise", "for example", "for instance", "as a result", "accordingly", "meanwhile", "first of all"],
+  };
+  const HEDGES = {
+    tr: ["belki", "muhtemelen", "büyük olasılıkla", "genellikle", "genel olarak", "çoğunlukla", "çoğu zaman", "bir ölçüde", "kısmen", "görece", "sanılmaktadır", "tahmin edilmektedir", "düşünülmektedir", "söylenebilir"],
+    en: ["may", "might", "could", "perhaps", "possibly", "probably", "likely", "generally", "often", "somewhat", "relatively", "arguably", "seems?", "appears? to", "suggests? that", "tends? to"],
+  };
+  const wordList = (list) => `(?<![\\p{L}\\p{N}])(?:${list.sort((a, b) => b.length - a.length).join("|").replace(/ /g, "\\s+")})(?![\\p{L}\\p{N}])`;
+  const phrasesOf = (lang, categories) => PHRASES[lang].filter(([phrase, category]) => categories.includes(category) && !phrase.includes("*")).map(([phrase]) => escapeRegExp(phrase));
+  const MARKERS = Object.fromEntries(["tr", "en"].map((lang) => [lang, {
+    transitions: new RegExp(wordList([...CONNECTORS[lang], ...phrasesOf(lang, ["transition", "closing"])]), "gu"),
+    hedges: new RegExp(wordList([...HEDGES[lang], ...phrasesOf(lang, ["hedge"])]) + (lang === "tr" ? "|\\p{L}{2,}[ae]bil(?:ir|mektedir)(?!\\p{L})" : ""), "gu"),
+  }]));
+  const MIN_MARKERS = 3;
+  const densityLevel = (density, count) => (density > 6 && count >= MIN_MARKERS ? "high" : density > 3 ? "medium" : "low");
+
+  function markerDensity(text, length, lang) {
+    const lowered = lower(text, lang);
+    const count = (kind) => (lowered.match(MARKERS[lang][kind]) || []).length;
+    const transitions = count("transitions");
+    const hedges = count("hedges");
+    const density = (100 * (transitions + hedges)) / Math.max(1, length);
+    return { transitions, hedges, density, level: densityLevel(density, transitions + hedges) };
+  }
+
   // Groups consecutive sentences into paragraphs: a blank line, or a line break after a finished sentence, starts a new one.
-  function paragraphsOf(sentences, text) {
+  function paragraphsOf(sentences, text) { // paragraphs of at least MIN_PARAGRAPH words
     const groups = [];
     sentences.forEach((s, i) => {
       const gap = i ? text.slice(sentences[i - 1].end, s.start) : "\n\n";
       if (/\n[ \t]*\n/.test(gap) || (gap.includes("\n") && /[.!?…]["'”’»)\]]*$/.test(sentences[i - 1].text))) groups.push([]);
       groups.at(-1).push(s);
     });
-    return groups.map((list) => ({ first: list[0], length: list.reduce((sum, s) => sum + s.length, 0) })).filter((p) => p.length >= MIN_PARAGRAPH);
+    return groups.map((list) => ({ first: list[0], start: list[0].start, end: list.at(-1).end, length: list.reduce((sum, s) => sum + s.length, 0) }))
+      .filter((p) => p.length >= MIN_PARAGRAPH);
   }
 
   // excluded: [[from, to]] ranges that are shown but neither scored nor rewritten (headings, references, table data).
@@ -1609,7 +1750,9 @@ const Engine = (() => {
     });
 
     // Second pass: how strong each signal is in the whole text. A signal without enough data stays null.
-    const paragraphs = paragraphsOf(sentences, text);
+    const paragraphs = paragraphsOf(sentences, text).map((p) => ({ ...p, ...markerDensity(text.slice(p.start, p.end), p.length, lang) }));
+    const denseParagraphs = paragraphs.filter((p) => p.level === "high");
+    const denseShare = paragraphs.length ? denseParagraphs.length / paragraphs.length : 0;
     const paragraphSpread = burstiness(paragraphs.map((p) => p.length));
     const uniformDocument = sentences.length >= 4 && spread.cv < 0.35;
     const uniformParagraphs = paragraphs.length >= 3 && paragraphSpread.cv < 0.2;
@@ -1619,7 +1762,7 @@ const Engine = (() => {
     const densePassive = sentences.length >= 4 && passiveShare > passiveLimit;
     const range = lang === "tr" ? [0.76, 0.9] : [0.68, 0.82];
     const values = {
-      phrases: enough ? clamp(mean(sentences.map((s) => Math.min(1, s.phrases.reduce((a, p) => a + p.weight, 0) / 2))) / 0.45) : null,
+      phrases: enough ? clamp(mean(sentences.map((s) => Math.min(1, s.phrases.reduce((a, p) => a + p.weight, 0) / 2))) / 0.45 + 0.25 * denseShare) : null,
       rhythm: null,
       passive: sentences.length >= 4 ? clamp((passiveShare - passiveLimit) / 0.45) : null,
       lexical: tokens.length >= DIVERSITY_WINDOW ? clamp((range[1] - diversity) / (range[1] - range[0])) : null,
@@ -1642,6 +1785,8 @@ const Engine = (() => {
       if (paragraph) flag(10, { type: "uniformParagraph", words: paragraph.length });
       if (densePassive && s.passive) flag(15, { type: "passive", phrase: s.passive, share: Math.round(100 * passiveShare) });
       if (s.repeats) flag(10, s.repeats);
+      const dense = denseParagraphs.find((p) => p.first === s);
+      if (dense) flag(10, { type: "dense", count: dense.transitions + dense.hedges, density: dense.density });
       const plain = overused.length ? ` ${words(lower(s.text, lang)).map((w) => w.replace(lang === "tr" ? /'.*$/ : /'s$/, "")).join(" ")} ` : "";
       const term = overused.find((o) => plain.includes(o.key));
       if (term) flag(10, { type: "lexical", word: term.term });
@@ -1666,11 +1811,12 @@ const Engine = (() => {
       longSentences: sentences.filter((s) => s.length > LONG_SENTENCE).length,
       frequent, sentenceCount: sentences.length, burstiness: spread, ttr: diversity,
       signals, passiveShare, repeatedStarts: sentences.filter((s) => s.repeats).length,
-      paragraphs: { count: paragraphs.length, cv: paragraphSpread.cv }, score, level: score === null ? null : levelOf(score, 35, 65),
+      paragraphs: { count: paragraphs.length, cv: paragraphSpread.cv,
+        list: paragraphs.map(({ start, end, length, transitions, hedges, density, level }) => ({ start, end, length, transitions, hedges, density, level })) }, score, level: score === null ? null : levelOf(score, 35, 65),
       truncated: input.length > MAX_CHARS };
   }
 
-  return { MAX_CHARS, analyze, distribution, splitSentences, detectLanguage, burstiness, findPhrases, passiveForm, words };
+  return { MAX_CHARS, analyze, distribution, splitSentences, detectLanguage, burstiness, findPhrases, passiveForm, words, STOPWORDS, LONG_SENTENCE };
 })();
 </script>
 
@@ -2032,17 +2178,18 @@ const DocModel = (() => {
   }
 
   /* ---------- Plain text -> model ---------- */
-  // Leaves keep their offsets, so the text itself is never changed. Only a references title is recognized.
+  // Leaves keep their offsets, so the text itself is never changed. Only common section titles are recognized.
   function fromText(text) {
     const lines = [...text.matchAll(/[^\n]+/g)].map((m) => ({ at: m.index, text: m[0] })).filter((line) => line.text.trim());
     const title = lines.findLastIndex((line) => isReferencesTitle(line.text));
+    const isTitle = (line, index) => index === title || isKnownHeading(line.text);
     const blocks = [];
     let end = 0;
     lines.forEach((line, index) => {
       const last = blocks.at(-1);
-      const joined = last && index !== title && (title < 0 || index < title) && /^\n[ \t]*$/.test(text.slice(end, line.at));
+      const joined = last?.type === "p" && !isTitle(line, index) && index !== title && (title < 0 || index < title) && /^\n[ \t]*$/.test(text.slice(end, line.at));
       if (joined) blocks[blocks.length - 1] = plainLeaf(text.slice(last.at, line.at + line.text.length), { at: last.at });
-      else blocks.push(index === title ? { type: "h", level: 1, runs: [{ text: line.text }], at: line.at } : plainLeaf(line.text, { at: line.at }));
+      else blocks.push(isTitle(line, index) ? { type: "h", level: 1, runs: [{ text: line.text }], at: line.at } : plainLeaf(line.text, { at: line.at }));
       end = line.at + line.text.length;
     });
     return blocks;
@@ -2050,7 +2197,11 @@ const DocModel = (() => {
 
   /* ---------- PDF lines -> model ---------- */
   // A PDF has no paragraphs or headings, only positioned lines, so the structure is inferred from the layout.
-  const KNOWN_HEADING = /^(?:\d+(?:\.\d+)*[.)]?\s*)?(?:öz|özet|abstract|giriş|introduction|yöntem|metot|materyal ve metot|method|methods|methodology|bulgular|results|findings|tartışma|discussion|sonuç|sonuçlar|conclusion|conclusions|tartışma ve sonuç|sonuç ve öneriler|öneriler|literatür taraması|literature review|teşekkür|acknowledge?ments?|ekler|appendix|appendices)$/;
+  const HEADING_NAMES = "öz|özet|abstract|summary|giriş|introduction|background|problem durumu|amaç|kuramsal çerçeve|theoretical framework|alanyazın(?: taraması)?|literatür(?: taraması)?|literature review|related work|" +
+    "(?:araştırmanın )?yöntemi?|metot|metodoloji|materyal|materials?|gereç|methods?|methodology|bulgular|results|findings|yorum|tartışma|discussion|sonuç|sonuçlar|conclusions?|öneriler|recommendations|teşekkür|acknowledge?ments?|ekler?|appendix|appendices";
+  const KNOWN_HEADING = new RegExp(`^(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:${HEADING_NAMES})(?:\\s*(?:,|&|ve|and)\\s*(?:${HEADING_NAMES}))*\\s*:?$`);
+  // Upper-case Turkish and English titles lower-case differently, so both ways are tried.
+  const isKnownHeading = (text) => [text.trim().toLocaleLowerCase("tr"), text.trim().toLowerCase()].some((name) => KNOWN_HEADING.test(name));
   const CAPTION = /^(?:tablo|table|şekil|figure|resim|grafik)\s*\d/i;
   const ENTRY = /^\p{Lu}[\p{L}'’-]+(?:\s\p{Lu}[\p{L}'’-]+)?,\s+\p{Lu}\./u; // "Yılmaz, A."
   const PAGE_NUMBER = /^(?:[-–]\s*)?(?:(?:sayfa|page|s\.)\s*)?(?:\d{1,4}|[ivxl]{1,6})(?:\s*(?:\/|of)\s*\d{1,4})?(?:\s*[-–])?$/i;
@@ -2080,14 +2231,13 @@ const DocModel = (() => {
     const full = lengths[Math.floor(lengths.length * 0.9)];
     const gaps = lines.slice(1).map((line, i) => [Math.round(lines[i].y - line.y), 1]).filter(([gap], i) => gap > 0 && lines[i].page === lines[i + 1].page);
     const leading = mostCommon(gaps) || body * 1.2;
-    const lowered = (line) => [line.text.toLocaleLowerCase("tr"), line.text.toLowerCase()];
     const centered = (line) => Math.abs((line.x + line.end) / 2 - (line.left + line.right) / 2) < 12 && line.end - line.x < full * 0.9;
 
     const isHeading = (line) => {
       if (isReferencesTitle(line.text)) return true;
       if (line.row) return false;
       if (Engine.words(line.text).length > 20 || !/^(?:\d[\d.)]*\s+)?["“'‘(]?\p{Lu}/u.test(line.text) || /[.;,:]$/.test(line.text) || CAPTION.test(line.text)) return false;
-      return line.h > body * 1.12 || (line.bold && boldShare < 0.4) || lowered(line).some((text) => KNOWN_HEADING.test(text));
+      return line.h > body * 1.12 || (line.bold && boldShare < 0.4) || isKnownHeading(line.text);
     };
     lines.forEach((line) => { line.heading = isHeading(line); });
     // The end of a wrapped heading may start with a lower-case letter; four or more marked lines are a bold paragraph.
@@ -2473,7 +2623,297 @@ ${root.outerHTML}
     }).join("");
   }
 
-  return { APA_CSS, fromHtml, fromText, fromPdfLines, layout, revise, build, appendRuns, apaNodes, wordBlob, toPlainText, plainLeaf };
+  return { APA_CSS, fromHtml, fromText, fromPdfLines, isKnownHeading, isReferencesTitle, leafText, layout, revise, build, appendRuns, apaNodes, wordBlob, toPlainText, plainLeaf };
+})();
+</script>
+
+<!-- Document checks: sections, repetition, quotations, citations and APA 7 rules. Pure functions on the text of the
+     open document; nothing is compared with the web or with any database. -->
+<script id="inspect">
+"use strict";
+const Inspector = (() => {
+  const SHINGLE = 5;           // words in the shortest repeated phrase
+  const NEAR_DUPLICATE = 0.8;  // share of common words
+  const MIN_DUPLICATE = 6;     // words; shorter sentences repeat by chance
+  const MIN_QUOTE = 4;         // words; shorter ones are terms, not quotations
+  const VERY_LONG_SENTENCE = 40;
+  const LONG_PARAGRAPH = 200;
+  const MAX_POSTINGS = 200;    // keeps very repetitive documents fast
+
+  const lower = (text, lang) => text.toLocaleLowerCase(lang);
+  // Compares names without case and accents: "Yilmaz" equals "Yılmaz".
+  const fold = (text) => text.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFKD").replace(/\p{M}/gu, "").replace(/[’']/g, "'").replace(/[^\p{L}\p{N}' -]/gu, " ").replace(/\s+/g, " ").trim();
+  const oneLine = (text) => text.replace(/\s+/g, " ").trim();
+
+  /* ---------- Sections ---------- */
+  // A section starts at a common title (Giriş, Method...) or at any first-level heading. Each one is scored like a text of its own.
+  function sections(blocks, leaves, result) {
+    const list = [];
+    let open = { title: null, start: 0 };
+    for (const block of blocks) {
+      if (block.type !== "h") continue;
+      const title = oneLine(DocModel.leafText(block));
+      if (block.level > 1 && !DocModel.isKnownHeading(title) && !DocModel.isReferencesTitle(title)) continue;
+      const { start, end } = leaves.get(block);
+      list.push({ ...open, end: start });
+      open = { title, start: end };
+    }
+    list.push({ ...open, end: result.text.length });
+    if (list.length === 1) return [];
+    const excluded = [...leaves.values()].filter((leaf) => !leaf.prose).map((leaf) => [leaf.start, leaf.end]);
+    return list.filter((section) => section.start < result.text.length && result.sentences.some((s) => s.start >= section.start && s.end <= section.end)).map((section) => {
+      const inside = excluded.filter(([from, to]) => from >= section.start && to <= section.end).map(([from, to]) => [from - section.start, to - section.start]);
+      const { score, level, sentenceCount } = Engine.analyze(result.text.slice(section.start, section.end), result.lang, inside);
+      return { ...section, score, level, sentenceCount };
+    });
+  }
+
+  /* ---------- Repetition inside the document ---------- */
+  function repetition(sentences, lang) {
+    const tokens = sentences.map((s) => Engine.words(lower(s.text, lang)));
+
+    // Near-duplicate sentences: candidates share a three-word run, then their words are compared.
+    const index = new Map();
+    const duplicates = [];
+    const paired = new Set();
+    tokens.forEach((list, i) => {
+      if (list.length < MIN_DUPLICATE) return;
+      const own = new Set(list);
+      const candidates = new Set();
+      const runs = new Set(list.slice(2).map((_, k) => list.slice(k, k + 3).join(" ")));
+      for (const run of runs) {
+        const postings = index.get(run) || [];
+        postings.forEach((j) => candidates.add(j));
+        if (postings.length < MAX_POSTINGS) index.set(run, [...postings, i]);
+      }
+      let best = null;
+      for (const j of candidates) {
+        const other = new Set(tokens[j]);
+        let common = 0;
+        own.forEach((word) => { if (other.has(word)) common++; });
+        const similarity = common / (own.size + other.size - common);
+        if (similarity >= NEAR_DUPLICATE && (!best || similarity > best.similarity)) best = { first: j, second: i, similarity };
+      }
+      if (best) { duplicates.push(best); paired.add(best.first).add(best.second); }
+    });
+
+    // Repeated runs of five or more words, extended as far as they match an earlier place.
+    const places = new Map();
+    const groups = new Map();
+    let repeated = 0;
+    tokens.forEach((list, i) => {
+      let covered = 0; // end of the last repeated run in this sentence
+      for (let k = 0; k + SHINGLE <= list.length; k++) {
+        const key = list.slice(k, k + SHINGLE).join(" ");
+        const earlier = places.get(key);
+        if (!earlier) { places.set(key, [i, k]); continue; }
+        if (k + SHINGLE <= covered) continue;
+        const [j, m] = earlier;
+        let length = SHINGLE;
+        while (k + length < list.length && list[k + length] === tokens[j][m + length]) length++;
+        repeated += k + length - Math.max(covered, k);
+        covered = k + length;
+        const run = list.slice(k, k + length);
+        if (run.filter((word) => !Engine.STOPWORDS[lang].has(word)).length < 3) continue;
+        const phrase = run.join(" ");
+        const group = groups.get(phrase) || { phrase, words: length, sentences: [j] };
+        if (group.sentences.at(-1) !== i) group.sentences.push(i);
+        groups.set(phrase, group);
+      }
+    });
+    const phrases = [...groups.values()].filter((group) => !group.sentences.every((i) => paired.has(i)))
+      .sort((a, b) => b.sentences.length - a.sentences.length || b.words - a.words);
+    const total = tokens.reduce((sum, list) => sum + list.length, 0);
+    return { duplicates, phrases, rate: total ? (100 * repeated) / total : 0, marked: new Set([...paired, ...phrases.flatMap((group) => group.sentences)]) };
+  }
+
+  /* ---------- Citations ---------- */
+  const YEAR = "(?:1[5-9]|20)\\d{2}[a-z]?|t\\.\\s?y\\.|n\\.\\s?d\\.|baskıda|in press";
+  const NAME = "\\p{Lu}[\\p{L}’'-]*\\p{L}";
+  const ET_AL = "(?:vd|ve\\s+ark|ve\\s+diğerleri|et\\s+al|and\\s+colleagues)\\.?";
+  const YEAR_AT = new RegExp(`(?<![\\p{L}\\p{N}])(?:${YEAR})(?![\\p{L}\\p{N}])`, "u");
+  const PARENTHESIS = new RegExp(`\\(([^()]*(?:${YEAR})[^()]*)\\)`, "gu");
+  const NARRATIVE = new RegExp(`((?:${NAME})(?:\\s+${NAME}){0,3}(?:,\\s+${NAME})*(?:,?\\s+(?:ve|and|&)\\s+${NAME})?)(?:\\s+(${ET_AL}))?(?:['’]\\p{Ll}+)?\\s*$`, "u");
+  const LEAD_IN = /^(?:bkz\.?|bk\.?|örn\.?|örneğin|akt\.?|aktaran|see(?: also)?|e\.g\.,?|cf\.?|cited in|as cited in)[\s,]+/iu;
+  const NOT_AUTHOR = /^(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık|january|february|march|april|may|june|july|august|september|october|november|december|tablo|table|şekil|figure|yıl|n|m|p|sd|ss)$/iu;
+  const PERSONAL = /kişisel (?:görüşme|iletişim)|personal communication/i;
+  const PAGE = /(?<!\p{L})(?:ss?|sf|sayfa|pp?|para)\.?\s*\d+/iu;
+
+  // [{text, at, authors, years, narrative, etAl}] for one paragraph that starts at `offset`.
+  function citationsIn(text, offset) {
+    const found = [];
+    for (const m of text.matchAll(PARENTHESIS)) {
+      const inner = m[1];
+      const at = offset + m.index;
+      // "(2020)" after a name: the authors stand in front of the bracket.
+      if (new RegExp(`^\\s*(?:${YEAR})(?:\\s*[,/;]|\\s*$)`, "u").test(inner)) {
+        const names = text.slice(Math.max(0, m.index - 160), m.index).match(NARRATIVE);
+        if (names && !NOT_AUTHOR.test(names[1])) {
+          found.push({ text: oneLine(names[0] + m[0]), at: at - names[0].length, authors: names[1], etAl: names[2] || "", years: inner.match(new RegExp(YEAR, "gu")), narrative: true });
+        }
+        continue;
+      }
+      for (const part of inner.split(";")) {
+        const cited = part.trim().replace(LEAD_IN, "").replace(/^.*?(?:akt\.|aktaran|cited in)\s+/iu, "");
+        const year = cited.match(YEAR_AT);
+        if (!year || PERSONAL.test(cited)) continue;
+        const before = cited.slice(0, year.index);
+        const authors = before.replace(/[\s,]+$/, "");
+        const comma = /,\s*$/.test(before);
+        if (!/^\p{Lu}/u.test(authors) || authors.split(/\s+/).length > 12 || NOT_AUTHOR.test(authors) || /\d/.test(authors)) continue;
+        const etAl = authors.match(new RegExp(`\\s(${ET_AL})$`, "u"))?.[1] || "";
+        found.push({ text: `(${oneLine(cited)})`, at, authors: authors.slice(0, authors.length - etAl.length).replace(/[\s,]+$/, ""), etAl, comma,
+          years: cited.slice(year.index).match(new RegExp(`^(?:${YEAR})(?:\\s*[,/]\\s*(?:${YEAR}))*`, "u"))[0].match(new RegExp(YEAR, "gu")), narrative: false });
+      }
+    }
+    return found;
+  }
+
+  /* ---------- Reference list ---------- */
+  function references(blocks, leaves) {
+    const entries = [];
+    for (const block of blocks) {
+      if (block.type === "table") continue;
+      const info = leaves.get(block);
+      if (!info.reference) continue;
+      const text = oneLine(DocModel.leafText(block)).replace(/^\[?\d+[\].)]\s*/, "");
+      const dated = text.match(new RegExp(`^(.{2,400}?)\\s*\\((${YEAR})[^)]*\\)`, "u"));
+      const last = entries.at(-1);
+      if (!dated && last && !/^\p{Lu}[\p{L}'’-]+,\s+\p{Lu}\./u.test(text)) { // a wrapped line of the entry above
+        last.text += " " + text;
+        continue;
+      }
+      const authors = dated ? dated[1] : text.split(".")[0];
+      const surnames = [...authors.matchAll(/(\p{Lu}[\p{L}'’ -]*?),\s*(?=\p{Lu}\.)/gu)].map((m) => fold(m[1].replace(/^(?:ve|and)\s+/i, "")));
+      const organization = surnames.length ? null : authors.replace(/[.\s]+$/, "");
+      entries.push({ text, at: info.start, authors, surnames, organization, year: dated ? dated[2] : (text.match(YEAR_AT) || [null])[0] });
+    }
+    return entries;
+  }
+
+  const initials = (name) => [...name.matchAll(/(?<!\p{L})\p{Lu}/gu)].map((m) => m[0]).join("");
+  const sameYear = (a, b) => a.replace(/\s/g, "") === b.replace(/\s/g, "");
+
+  function matches(citation, entry) {
+    if (entry.year && !citation.years.some((year) => sameYear(year, entry.year))) return false;
+    if (entry.organization) {
+      const name = citation.authors.replace(/\s*\[.*$/, "");
+      const own = fold(entry.organization);
+      return fold(name) === own || own.startsWith(fold(name)) && fold(name).length > 5 || fold(name).endsWith(own) || (name.length > 1 && name === initials(entry.organization));
+    }
+    const first = entry.surnames[0];
+    if (!first) return fold(entry.text).startsWith(fold(citation.authors));
+    const names = ` ${fold(citation.authors.replace(/['’]\p{Ll}+/gu, ""))} `;
+    // A sentence may put other capitalized words in front of a name in the text, never inside a bracket.
+    return citation.narrative ? names.includes(` ${first} `) : names.startsWith(` ${first} `) || new RegExp(`^ (?:\\p{L} )+${first} `, "u").test(names);
+  }
+
+  /* ---------- Quotations ---------- */
+  const QUOTE = /“([^”“]+)”|"([^"]+)"|«([^»]+)»/g;
+
+  function quotations(text, offset) {
+    return [...text.matchAll(QUOTE)].filter((m) => Engine.words(m[0]).length >= MIN_QUOTE).map((m) => {
+      // The source may stand anywhere in the sentence of the quotation, or in a bracket right after it.
+      const before = text.slice(Math.max(0, m.index - 250), m.index).split(/[.!?…]\s+(?=\p{Lu})/u).at(-1);
+      const rest = text.slice(m.index + m[0].length, m.index + m[0].length + 250);
+      const after = rest.match(/^\s*[.!?…]?\s*\([^()]*\)/)?.[0] ?? rest.split(/[.!?…]\s+(?=\p{Lu})/u)[0];
+      const around = `${before} “” ${after}`;
+      const status = !citationsIn(around, 0).length ? "noSource" : PAGE.test(around) ? "ok" : "noPage";
+      return { text: oneLine(m[0]), at: offset + m.index, status };
+    });
+  }
+
+  /* ---------- APA 7 checks ---------- */
+  function formatIssues(citations, entries, paragraphs, lang) {
+    const issues = [];
+    const add = (type, citation) => issues.push({ type, text: citation.text, at: citation.at });
+    const inBrackets = citations.filter((c) => !c.narrative);
+    const joinedByWord = inBrackets.filter((c) => /\s(?:ve|and)\s/u.test(c.authors));
+    const joinedBySign = inBrackets.filter((c) => c.authors.includes("&"));
+    // Turkish guides differ on "ve" and "&", so there only a mix is reported.
+    if (lang === "en" || joinedBySign.length) joinedByWord.forEach((c) => add("ampersand", c));
+    citations.filter((c) => c.narrative && c.authors.includes("&")).forEach((c) => add("wordInText", c));
+    citations.filter((c) => c.etAl && !c.etAl.endsWith(".") && !/diğerleri|colleagues/.test(c.etAl)).forEach((c) => add("etAlDot", c));
+    const local = citations.filter((c) => /^(?:vd|ve)/.test(c.etAl));
+    const english = citations.filter((c) => c.etAl.startsWith("et"));
+    if (local.length && english.length) (local.length < english.length ? local : english).forEach((c) => add("etAlMix", c));
+    inBrackets.filter((c) => !c.comma).forEach((c) => add("yearComma", c));
+    // Three or more names: APA 7 uses "et al." / "vd." from the first citation on.
+    citations.filter((c) => !c.etAl && (c.authors.match(/,/g) || []).length + (/\s(?:ve|and|&)\s/u.test(c.authors) ? 1 : 0) >= 2 && entries.some((e) => e.surnames.length > 2 && matches(c, e)))
+      .forEach((c) => add("manyAuthors", c));
+    // "Kaya 2022" outside brackets, only for names that are in the reference list.
+    const known = new Set(entries.flatMap((entry) => entry.surnames));
+    for (const { text, start } of paragraphs) {
+      const outside = text.replace(/\([^()]*\)/g, (part) => " ".repeat(part.length));
+      for (const m of outside.matchAll(new RegExp(`(${NAME}),?\\s+(?:1[5-9]|20)\\d{2}(?!\\p{L}|\\d)`, "gu"))) {
+        if (known.has(fold(m[1]))) add("yearBrackets", { text: m[0], at: start + m.index });
+      }
+    }
+    return issues;
+  }
+
+  // The first entry that is out of order in both the Turkish and the English alphabet, or null.
+  function orderIssue(entries) {
+    const key = (entry) => `${(entry.surnames.length ? entry.authors : entry.organization || entry.text).replace(/[^\p{L}\p{N} ]/gu, " ")} ${entry.year || ""}`;
+    const first = (lang) => {
+      const collator = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
+      const i = entries.findIndex((entry, k) => k && collator.compare(key(entries[k - 1]), key(entry)) > 0);
+      return i < 0 ? null : { entry: entries[i], previous: entries[i - 1] };
+    };
+    const issue = first("tr");
+    return issue && first("en") ? issue : null;
+  }
+
+  // Level 1 comes first and no level is skipped on the way down.
+  function headingIssues(blocks, leaves) {
+    let previous = 0;
+    return blocks.filter((block) => block.type === "h").flatMap((block) => {
+      const issue = block.level > previous + 1 ? [{ text: oneLine(DocModel.leafText(block)), at: leaves.get(block).start, level: block.level, previous }] : [];
+      previous = block.level;
+      return issue;
+    });
+  }
+
+  // blocks: the document model; result: Engine.analyze() of its text.
+  function inspect(blocks, result) {
+    const { text, leaves } = DocModel.layout(blocks);
+    const paragraphs = [...leaves.values()].filter((leaf) => leaf.prose && leaf.start < result.text.length)
+      .map(({ start, end }) => ({ start, text: text.slice(start, end) }));
+    const entries = references(blocks, leaves);
+    const hasReferences = blocks.some((block) => block.type === "h" && DocModel.isReferencesTitle(DocModel.leafText(block)));
+    const citations = paragraphs.flatMap((p) => citationsIn(p.text, p.start));
+    const quotes = paragraphs.flatMap((p) => quotations(p.text, p.start));
+    const once = new Set();
+    const missing = !hasReferences ? [] : citations.filter((c) => {
+      const key = fold(c.authors) + c.years;
+      if (once.has(key) || entries.some((entry) => matches(c, entry))) return false;
+      return once.add(key);
+    });
+    const uncited = entries.filter((entry) => !citations.some((c) => matches(c, entry)));
+    const headings = blocks.filter((block) => block.type === "h").length;
+    const format = formatIssues(citations, entries, paragraphs, result.lang);
+    const order = orderIssue(entries);
+    const levels = headingIssues(blocks, leaves);
+    const longSentences = result.sentences.filter((s) => s.length > VERY_LONG_SENTENCE).map((s) => ({ text: s.text, at: s.start, words: s.length }));
+    const longParagraphs = result.paragraphs.list.filter((p) => p.length > LONG_PARAGRAPH).map((p) => ({ text: text.slice(p.start, p.end), at: p.start, words: p.length }));
+    const status = (applies, ok) => (!applies ? "na" : ok ? "pass" : "warn");
+    // "na" means that the document has nothing to check; such rows do not count for the score.
+    const checks = [
+      { id: "references", status: status(true, hasReferences && entries.length) },
+      { id: "order", status: status(entries.length > 1, !order) },
+      { id: "crossCheck", status: status(citations.length || entries.length, hasReferences && !missing.length && !uncited.length) },
+      { id: "format", status: status(citations.length, !format.length) },
+      { id: "quotes", status: status(quotes.length, quotes.every((quote) => quote.status === "ok")) },
+      { id: "headings", status: status(true, headings && !levels.length) },
+      { id: "readability", status: status(true, !longSentences.length && !longParagraphs.length) },
+    ];
+    const counted = checks.filter((check) => check.status !== "na");
+    return { sections: sections(blocks, leaves, result), repetition: repetition(result.sentences, result.lang),
+      citations, entries, hasReferences, missing, uncited, quotes, format, order, levels, headings, longSentences, longParagraphs,
+      checks, passed: counted.filter((check) => check.status === "pass").length, counted: counted.length };
+  }
+
+  return { inspect, VERY_LONG_SENTENCE, LONG_PARAGRAPH };
 })();
 </script>
 
@@ -2487,7 +2927,37 @@ ${root.outerHTML}
       tagline: "Türkçe ve İngilizce için akademik yazım ve özgünlük koçu",
       uiLanguage: "Arayüz dili",
       tabsLabel: "Araçlar", tabAnalyzer: "AI Analiz", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
-      signalsTitle: "Beş sinyal", signalsHint: "Çubuklar her sinyalin gücünü gösterir (%0 doğal, %100 çok belirgin). Parantez içindeki değer, sinyalin orandaki ağırlığıdır.",
+      signalsTitle: "Beş sinyal", tabImagePdf: "Fotoğraf → PDF",
+      sectionsTitle: "Bölüm bazlı AI oranı", sectionsHint: "Bölümler; Giriş, Yöntem, Bulgular, Tartışma ve Sonuç gibi başlıklardan bulunur. Her bölüm ayrı bir metin gibi puanlanır; oranlar istatistiksel tahmindir.",
+      sectionsNone: "Metinde bölüm başlığı bulunamadı.", sectionBefore: "İlk başlıktan önce", sectionShort: "Metin kısa; oran için en az 3 cümle ve 40 kelime gerekir", sectionSentences: (n) => `${n} cümle`,
+      densityTitle: "Paragraf başına geçiş ve çekince yoğunluğu", densityHint: "100 kelimedeki geçiş ifadesi (ancak, ayrıca…) ve çekince (olabilir, söylenebilir…) sayısı. 3’e kadar Düşük, 6’ya kadar Orta, üstü Yüksek. 20 kelimeden kısa paragraflar atlanır.",
+      densityRow: (i, value, level, a, b) => `${i}. paragraf: ${value} (${level}) · ${a} geçiş, ${b} çekince`, densityNone: "20 kelimeden uzun paragraf yok.",
+      integrityTitle: "Benzerlik ve Atıf Kontrolü", integrityNote: "Bu kontrol yalnızca belgenizin içinde yapılır. Canlı web, Turnitin veya başka bir veri tabanı taranmaz; bu nedenle bir intihal raporunun yerini tutmaz.",
+      apaTitle: "APA 7 Biçim Denetçisi", apaScore: (a, b) => `${a} / ${b} kontrol geçti`, apaHint: "Denetim metin kalıplarına dayanır. Yazım yılı, italik ve DOI gibi ayrıntıları ayrıca kontrol edin. Uygulanamayan kontroller puana katılmaz.",
+      status: { pass: "Geçti", warn: "Uyarı", na: "Uygulanamaz" }, more: (n) => `ve ${n} tane daha`,
+      groups: { repeats: "İç tekrar", quotes: "Doğrudan alıntılar", missing: "Kaynakçada olmayan atıflar", uncited: "Metinde anılmayan kaynaklar" },
+      repeatRate: (p) => `Kelimelerin ${p} kadarı belgede daha önce geçen 5+ kelimelik dizilerde. Bu cümleler metinde noktalı çerçeveyle gösterilir.`,
+      duplicate: (p, a, b) => `${p} aynı cümle: “${a}” ↔ “${b}”`, repeated: (n, text) => `${n} cümlede geçiyor: “${text}”`,
+      groupClean: { repeats: "Yinelenen cümle veya 5+ kelimelik dizi bulunmadı.", quotes: "Tüm doğrudan alıntıların yanında kaynak ve sayfa var.", missing: "Metindeki tüm atıflar kaynakçada bulundu.", uncited: "Kaynakçadaki tüm kayıtlar metinde anılıyor." },
+      groupNone: { quotes: "Dört kelime veya daha uzun doğrudan alıntı yok.", missing: "Metinde APA tarzı atıf bulunamadı.", uncited: "Kaynakça kaydı bulunamadı." }, noList: "Kaynakça bölümü bulunamadığı için karşılaştırma yapılamadı.",
+      quoteStatus: { noSource: "Yakınında kaynak yok", noPage: "Sayfa numarası yok (s. / ss.)" },
+      checks: {
+        references: ["Kaynakça bölümü", (i) => (i.hasReferences ? (i.entries.length ? `${i.entries.length} kayıt bulundu.` : "Başlık var ama altında kayıt yok.") : "“Kaynakça” veya “References” başlığı bulunamadı.")],
+        order: ["Alfabetik sıralama", (i) => (i.order ? `“${i.order.entry.authors}”, “${i.order.previous.authors}” kaydından önce gelmeli.` : "Kayıtlar alfabetik sırada.")],
+        crossCheck: ["Atıf ve kaynakça uyumu", (i) => (i.hasReferences ? `Kaynakçada olmayan atıf: ${i.missing.length}. Metinde anılmayan kaynak: ${i.uncited.length}.` : "Kaynakça olmadığı için atıflar eşleştirilemedi.")],
+        format: ["Metin içi atıf biçimi", (i) => (i.format.length ? `${i.format.length} biçim uyarısı:` : `${i.citations.length} atıf tutarlı biçimde yazılmış.`)],
+        quotes: ["Doğrudan alıntılar", (i) => { const n = i.quotes.filter((q) => q.status !== "ok").length; return n ? `${n} alıntıda kaynak veya sayfa numarası eksik.` : "Alıntıların kaynağı ve sayfası var."; }],
+        headings: ["Başlık yapısı", (i) => (!i.headings ? "Başlık bulunamadı. Yapıştırılan metinde yalnızca Giriş, Yöntem gibi yaygın başlıklar tanınır." : i.levels.length ? "Atlanan başlık düzeyi var:" : `${i.headings} başlık doğru düzey sırasında.`)],
+        readability: ["Uzun paragraf ve cümleler", (i) => (i.longParagraphs.length + i.longSentences.length ? `${Inspector.LONG_PARAGRAPH} kelimeyi aşan paragraf: ${i.longParagraphs.length}. ${Inspector.VERY_LONG_SENTENCE} kelimeyi aşan cümle: ${i.longSentences.length}.` : `${Inspector.LONG_PARAGRAPH} kelimeyi aşan paragraf veya ${Inspector.VERY_LONG_SENTENCE} kelimeyi aşan cümle yok.`)],
+      },
+      formatIssues: { ampersand: "Parantez içinde yazarları “&” ile bağlayın", wordInText: "Cümle içinde “&” yerine “ve” yazın", etAlDot: "Kısaltmanın noktası eksik (vd. / et al.)", etAlMix: "“vd.” ve “et al.” karışık kullanılmış", yearComma: "Yazar ile yıl arasında virgül olmalı", manyAuthors: "Üç veya daha çok yazarda ilk addan sonra “vd.” yazın", yearBrackets: "Yılı paranteze alın" },
+      levelIssue: (level, previous) => (previous ? `${previous}. düzeyden ${level}. düzeye atlanmış` : `İlk başlık ${level}. düzey`),
+      imageTitle: "Fotoğrafları PDF’e dönüştür", imageIntro: "Fotoğrafları seçin, sıralayın ve her biri ayrı bir A4 sayfasında olacak şekilde tek PDF olarak kaydedin.",
+      imageUpload: "Fotoğraf ekle (.jpg, .png, .webp)", imageLimits: "Birden çok dosya sürükleyebilirsiniz · fotoğraf başına 15 MB, toplam 30 MB",
+      imageOrientation: "Sayfa", imagePortrait: "A4 dikey", imageLandscape: "A4 yatay", imagePlacement: "Yerleşim", imageFit: "Sayfaya sığdır", imageMargin: "Kenar boşluklu",
+      imageFooter: `Son sayfaya ${SITE_NAME} imzası ekle`, imageSave: "PDF Oluştur ve İndir", imageClear: "Tümünü kaldır", imageHint: "Açılan pencerede hedef olarak “PDF olarak kaydet” seçeneğini seçin; kenar boşluğu ayarı “Varsayılan” kalsın. Fotoğraflar cihazınızdan çıkmaz.",
+      imagePages: (n) => `${n} sayfa`, imageUp: (name) => `Yukarı taşı: ${name}`, imageDown: (name) => `Aşağı taşı: ${name}`, imageRemove: (name) => `Kaldır: ${name}`,
+      imageErrors: { type: "yalnızca JPG, PNG ve WebP eklenebilir", size: "15 MB sınırını aşıyor", total: "toplam 30 MB sınırı doldu", corrupt: "dosya bozuk veya gerçek bir fotoğraf değil" }, signalsHint: "Çubuklar her sinyalin gücünü gösterir (%0 doğal, %100 çok belirgin). Parantez içindeki değer, sinyalin orandaki ağırlığıdır.",
       signals: { phrases: "Kalıp ve dolgu ifadeler", rhythm: "Cümle ve paragraf ritmi", passive: "Edilgen ve kişisiz anlatım", lexical: "Kelime çeşitliliği", starters: "Tekrarlayan cümle başlangıçları" },
       signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "Bu sinyal için metin kısa",
       signalDetails: {
@@ -2514,6 +2984,7 @@ ${root.outerHTML}
       placeholder: "Metninizi buraya yapıştırın veya bir örnek yükleyin…",
       counter: (w, c) => `${w} kelime · ${c} karakter`,
       sampleAi: "Örnek: yapay zekâ tarzı", sampleNatural: "Örnek: doğal metin", upload: "Dosya yükle (.txt, .pdf, .docx)", dropHint: "Dosyayı buraya sürükleyip bırakın veya tıklayıp seçin",
+      legalLabel: "Yasal bilgiler", legalPrivacy: "Gizlilik", legalTerms: "Kullanım koşulları", legalNotices: "Üçüncü taraf lisansları",
       footerNote: "Belgeleriniz cihazınızda işlenir. Sonuçlar tahmindir, yazarlık kanıtı değildir.", clear: "Temizle", analyze: "Analiz Et",
       emptyState: "Sonuçlar burada görünecek. Bir metin yapıştırın veya örnek yükleyip “Analiz Et” düğmesine basın.",
       results: "Sonuçlar", highlighted: "Cümle cümle görünüm",
@@ -2546,6 +3017,7 @@ ${root.outerHTML}
         filler: (r) => [`“${r.phrase}” anlama bir şey eklemeyen dolgu ifadesi.`, "İfadeyi silin ve doğrudan söylemek istediğiniz şeyle başlayın."],
         vague: (r) => [`“${r.phrase}” belirsiz bir ifade.`, "Hangi alanlar, etkenler veya ne kadar olduğunu belirtin."],
         hedge: (r) => [`“${r.phrase}” iddiayı kimin öne sürdüğünü gizleyen kalıp bir çekince.`, "Yargının sahibini ve dayanağını yazın ya da iddiayı doğrudan söyleyin."],
+        dense: (r) => [`Bu paragrafta ${r.count} geçiş ve çekince ifadesi var (100 kelimede ${number(r.density, 1)}).`, "Paragraftaki bağlaç ve çekincelerin yalnızca gerçekten gerekenlerini bırakın."],
         passive: (r) => [`Yüklem edilgen veya kişisiz (“${r.phrase}”) ve metindeki cümlelerde bu oran %${r.share}.`, "Bazı cümlelerde işi yapanı özne yapın: “incelenmiştir” yerine “araştırmacılar inceledi” gibi."],
         connectorRun: (r) => [`Önceki cümle “${r.previous}”, bu cümle “${r.word}” bağlacıyla başlıyor.`, "Art arda gelen bağlaçlardan en az birini çıkarın."],
         uniformParagraph: (r) => [`Paragraf uzunlukları birbirine çok yakın (bu paragraf ${r.words} kelime).`, "Bir paragrafı bölün veya ikisini birleştirin; uzunluğu içeriğe göre belirleyin."],
@@ -2586,7 +3058,37 @@ ${root.outerHTML}
       tagline: "Academic writing and originality coach for Turkish and English",
       uiLanguage: "Interface language",
       tabsLabel: "Tools", tabAnalyzer: "AI Analyzer", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
-      signalsTitle: "Five signals", signalsHint: "The bars show how strong each signal is (0% natural, 100% very marked). The value in brackets is the weight of the signal in the rate.",
+      signalsTitle: "Five signals", tabImagePdf: "Image → PDF",
+      sectionsTitle: "AI rate by section", sectionsHint: "Sections are found from titles such as Introduction, Method, Results, Discussion and Conclusion. Each one is scored like a text of its own; the rates are statistical estimates.",
+      sectionsNone: "No section titles were found in the text.", sectionBefore: "Before the first heading", sectionShort: "Too short; a rate needs 3 sentences and 40 words", sectionSentences: (n) => `${n} ${n === "1" ? "sentence" : "sentences"}`,
+      densityTitle: "Transition and hedging density by paragraph", densityHint: "Transitions (however, moreover…) and hedges (may, it can be argued…) per 100 words. Up to 3 Low, up to 6 Medium, above that High. Paragraphs under 20 words are skipped.",
+      densityRow: (i, value, level, a, b) => `Paragraph ${i}: ${value} (${level}) · transitions ${a}, hedges ${b}`, densityNone: "There is no paragraph with 20 words or more.",
+      integrityTitle: "Similarity & Citation Check", integrityNote: "This check looks only inside your document. It does not search the live web, Turnitin or any other database, so it does not replace a plagiarism report.",
+      apaTitle: "APA 7 Format Inspector", apaScore: (a, b) => `${a} / ${b} checks passed`, apaHint: "The inspection is based on text patterns. Check details such as italics and DOIs yourself. Checks that do not apply are not counted.",
+      status: { pass: "Pass", warn: "Warning", na: "Not applicable" }, more: (n) => `and ${n} more`,
+      groups: { repeats: "Internal repetition", quotes: "Direct quotations", missing: "Citations missing from the references", uncited: "References never cited in the text" },
+      repeatRate: (p) => `${p} of the words are in runs of 5+ words that occur earlier in the document. These sentences have a dotted outline in the text.`,
+      duplicate: (p, a, b) => `${p} the same sentence: “${a}” ↔ “${b}”`, repeated: (n, text) => `In ${n} sentences: “${text}”`,
+      groupClean: { repeats: "No repeated sentence or run of 5+ words was found.", quotes: "Every direct quotation has a source and a page nearby.", missing: "Every citation was found in the reference list.", uncited: "Every reference is cited in the text." },
+      groupNone: { quotes: "There is no direct quotation of four words or more.", missing: "No APA-style citation was found in the text.", uncited: "No reference entry was found." }, noList: "The comparison was not possible because there is no reference list.",
+      quoteStatus: { noSource: "No source nearby", noPage: "No page number (p. / pp.)" },
+      checks: {
+        references: ["References section", (i) => (i.hasReferences ? (i.entries.length ? `Entries found: ${i.entries.length}.` : "The title is there, but no entry follows it.") : "No “References” or “Kaynakça” title was found.")],
+        order: ["Alphabetical order", (i) => (i.order ? `“${i.order.entry.authors}” belongs before “${i.order.previous.authors}”.` : "The entries are in alphabetical order.")],
+        crossCheck: ["Citations match references", (i) => (i.hasReferences ? `Citations without a reference: ${i.missing.length}. References never cited: ${i.uncited.length}.` : "Citations could not be matched without a reference list.")],
+        format: ["In-text citation format", (i) => (i.format.length ? `Format warnings: ${i.format.length}` : `Consistent citations: ${i.citations.length}.`)],
+        quotes: ["Direct quotations", (i) => { const n = i.quotes.filter((q) => q.status !== "ok").length; return n ? `Quotations without a source or page: ${n}.` : "The quotations have a source and a page."; }],
+        headings: ["Heading structure", (i) => (!i.headings ? "No heading was found. In pasted text only common titles such as Introduction or Method are recognized." : i.levels.length ? "A heading level is skipped:" : `Headings in the right order of levels: ${i.headings}.`)],
+        readability: ["Long paragraphs and sentences", (i) => (i.longParagraphs.length + i.longSentences.length ? `Paragraphs over ${Inspector.LONG_PARAGRAPH} words: ${i.longParagraphs.length}. Sentences over ${Inspector.VERY_LONG_SENTENCE} words: ${i.longSentences.length}.` : `No paragraph over ${Inspector.LONG_PARAGRAPH} words and no sentence over ${Inspector.VERY_LONG_SENTENCE} words.`)],
+      },
+      formatIssues: { ampersand: "Join the authors with “&” inside brackets", wordInText: "Write “and” instead of “&” in running text", etAlDot: "The abbreviation needs a period (et al. / vd.)", etAlMix: "“et al.” and “vd.” are mixed", yearComma: "Put a comma between author and year", manyAuthors: "With three or more authors, use “et al.” after the first name", yearBrackets: "Put the year in brackets" },
+      levelIssue: (level, previous) => (previous ? `Jumps from level ${previous} to level ${level}` : `The first heading is level ${level}`),
+      imageTitle: "Convert images to PDF", imageIntro: "Choose your images, put them in order and save them as one PDF with each image on its own A4 page.",
+      imageUpload: "Add images (.jpg, .png, .webp)", imageLimits: "You can drop several files · 15 MB per image, 30 MB in total",
+      imageOrientation: "Page", imagePortrait: "A4 portrait", imageLandscape: "A4 landscape", imagePlacement: "Placement", imageFit: "Fit to page", imageMargin: "With margin",
+      imageFooter: `Add the ${SITE_NAME} signature to the last page`, imageSave: "Create & Save PDF", imageClear: "Remove all", imageHint: "Choose “Save as PDF” as the destination in the print dialog and leave its margins on “Default”. Images never leave your device.",
+      imagePages: (n) => `${n} ${n === "1" ? "page" : "pages"}`, imageUp: (name) => `Move up: ${name}`, imageDown: (name) => `Move down: ${name}`, imageRemove: (name) => `Remove: ${name}`,
+      imageErrors: { type: "only JPG, PNG and WebP can be added", size: "is over the 15 MB limit", total: "the 30 MB total is used up", corrupt: "is damaged or not a real image" }, signalsHint: "The bars show how strong each signal is (0% natural, 100% very marked). The value in brackets is the weight of the signal in the rate.",
       signals: { phrases: "Stock and filler phrases", rhythm: "Sentence and paragraph rhythm", passive: "Passive and impersonal voice", lexical: "Lexical diversity", starters: "Repetitive sentence starters" },
       signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "The text is too short for this signal",
       signalDetails: {
@@ -2613,6 +3115,7 @@ ${root.outerHTML}
       placeholder: "Paste your text here, or load a sample…",
       counter: (w, c) => `${w} words · ${c} characters`,
       sampleAi: "Sample: AI-like", sampleNatural: "Sample: natural", upload: "Upload file (.txt, .pdf, .docx)", dropHint: "Drag and drop the file here, or click to choose it",
+      legalLabel: "Legal", legalPrivacy: "Privacy", legalTerms: "Terms of use", legalNotices: "Third-party licenses",
       footerNote: "Your documents are processed on your device. Results are estimates, not proof of authorship.", clear: "Clear", analyze: "Analyze Text",
       emptyState: "Results will appear here. Paste a text or load a sample, then press “Analyze Text”.",
       results: "Results", highlighted: "Sentence-by-sentence view",
@@ -2645,6 +3148,7 @@ ${root.outerHTML}
         filler: (r) => [`“${r.phrase}” is filler that adds no meaning.`, "Remove it and start with the point itself."],
         vague: (r) => [`“${r.phrase}” is vague.`, "Name which areas or factors, or how much."],
         hedge: (r) => [`“${r.phrase}” is a stock hedge that hides who makes the claim.`, "Name the source of the judgement, or state the claim directly."],
+        dense: (r) => [`This paragraph has ${r.count} transitions and hedges (${number(r.density, 1)} per 100 words).`, "Keep only the connectors and hedges that the paragraph really needs."],
         passive: (r) => [`The sentence is passive or impersonal (“${r.phrase}”), like ${r.share}% of the text.`, "Make the actor the subject in some sentences: “we analyzed” instead of “was analyzed”."],
         connectorRun: (r) => [`The sentence before opens with “${r.previous}” and this one with “${r.word}”.`, "Remove at least one of these connectors in a row."],
         uniformParagraph: (r) => [`Paragraph lengths are very similar (this one has ${r.words} words).`, "Split one paragraph or merge two; let the content decide the length."],
@@ -2725,6 +3229,8 @@ ${root.outerHTML}
     filter: "all",     // "all" or a sentence level
     tab: "analyzer",   // "analyzer", "word-pdf" or "pdf-word"
     shown: {},         // last value of each animated bar
+    inspection: null,  // Inspector.inspect() of the current text
+    pictures: [],      // Image to PDF pages: {name, size, url}
     converted: {},     // converter tab -> {name, blocks, images, truncated}
   };
   const MAX_UNDO = 50;
@@ -2804,6 +3310,7 @@ ${root.outerHTML}
     $$("[data-i18n-placeholder]").forEach((n) => { n.placeholder = t()[n.dataset.i18nPlaceholder]; });
     $$("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t()[n.dataset.i18nLabel]); });
     $$("[data-locale]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.locale === state.locale)));
+    $$(".legal-links a").forEach((link) => { link.setAttribute("href", `${link.getAttribute("href").split("#")[0]}#${state.locale}`); });
     renderTabs();
   }
 
@@ -2893,6 +3400,9 @@ ${root.outerHTML}
       : [el("li", "text-slate-600", t().frequentNone)]));
     renderDistribution(r);
     renderSignals(r);
+    renderSections(r);
+    renderIntegrity();
+    renderChecks();
     renderRevisionBar(r);
     const notes = [t().summary(languageName(r.lang))];
     if (r.score === null) notes.push(t().tooShort);
@@ -2933,6 +3443,7 @@ ${root.outerHTML}
     span.title = sentenceRate(s);
     span.dataset.index = index;
     span.dataset.level = s.level;
+    if (state.inspection.repetition.marked.has(index)) span.dataset.repeated = "";
     return span;
   }
 
@@ -3004,6 +3515,121 @@ ${root.outerHTML}
       grow(bar, signal.key, "width", `${100 * (signal.value ?? 0)}%`);
       track.append(bar);
       item.append(line, track, el("p", "mt-1 text-xs text-slate-600", signalDetail(signal, r)));
+      return item;
+    }));
+  }
+
+  /* ---------- Sections, similarity, citations and APA 7 checks ---------- */
+  const sectionTitle = (section) => section.title ?? t().sectionBefore;
+  const sectionDetail = (section) => (section.score === null ? t().sectionShort : `${t().levels[section.level]} · ${t().sectionSentences(number(section.sentenceCount))}`);
+  const densityText = (p, i) => t().densityRow(i + 1, number(p.density, 1), t().levels[p.level], p.transitions, p.hedges);
+  const shorten = (text, limit = 140) => { const line = text.replace(/\s+/g, " ").trim(); return line.length > limit ? `${line.slice(0, limit).trimEnd()}…` : line; };
+  const MAX_FINDINGS = 6;
+
+  // Selects the sentence at an offset of the text and brings it into view.
+  function showAt(at) {
+    const index = state.result.sentences.findIndex((s) => s.end > at);
+    if (index < 0) return;
+    state.selected = index;
+    state.filter = "all";
+    render();
+    const target = $(`#highlighted [data-index="${index}"]`);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  // A finding is {text, at}. Headings and references have no sentence to jump to, so they are plain text.
+  function findingNode({ text, at }) {
+    const inText = at !== undefined && state.result.sentences.some((s) => s.start <= at + 2 && s.end > at);
+    const item = el("li");
+    item.append(inText ? button(text, "finding", () => showAt(at)) : el("p", "finding-text break-words", text));
+    return item;
+  }
+
+  function findingList(items) {
+    const list = el("ul");
+    list.append(...items.slice(0, MAX_FINDINGS).map(findingNode));
+    if (items.length > MAX_FINDINGS) list.append(el("li", "text-xs text-slate-600", t().more(number(items.length - MAX_FINDINGS))));
+    return list;
+  }
+
+  const badge = (status) => el("span", `badge badge-${status}`, t().status[status]);
+
+  function renderSections(r) {
+    const { sections } = state.inspection;
+    $("#sections").replaceChildren(...(sections.length ? sections.map((section, i) => {
+      const item = el("li");
+      const line = el("div", "flex justify-between gap-2");
+      line.append(el("span", "min-w-0 font-medium break-words", sectionTitle(section)), el("span", `font-semibold ${SCORE_CLASSES[section.level] || ""}`, percent(section.score)));
+      const track = el("div", "signal-track");
+      const bar = el("span", section.level ? `risk-${section.level}` : "");
+      grow(bar, `section-${i}`, "width", `${section.score ?? 0}%`);
+      track.append(bar);
+      item.append(line, track, el("p", "mt-1 text-xs text-slate-600", sectionDetail(section)));
+      return item;
+    }) : [el("li", "text-slate-600", t().sectionsNone)]));
+    const paragraphs = r.paragraphs.list;
+    $("#density").replaceChildren(...(paragraphs.length ? paragraphs.map((p, i) => {
+      const item = el("li");
+      const row = button("", "", () => showAt(p.start));
+      row.append(el("span", `font-semibold ${SCORE_CLASSES[p.level]}`, densityText(p, i)), el("span", "block text-xs text-slate-600", shorten(r.text.slice(p.start, p.end), 90)));
+      item.append(row);
+      return item;
+    }) : [el("li", "text-slate-600", t().densityNone)]));
+  }
+
+  // The four parts of the similarity and citation panel: [{key, status, note, items: [{text, at}]}].
+  function integrityGroups() {
+    const { repetition, quotes, citations, entries, missing, uncited, hasReferences } = state.inspection;
+    const sentences = state.result.sentences;
+    const repeats = [
+      ...repetition.duplicates.map((d) => ({ at: sentences[d.second].start, text: t().duplicate(percent(100 * d.similarity), shorten(sentences[d.first].text, 90), shorten(sentences[d.second].text, 90)) })),
+      ...repetition.phrases.map((group) => ({ at: sentences[group.sentences[1] ?? group.sentences[0]].start, text: t().repeated(number(group.sentences.length), shorten(group.phrase)) })),
+    ];
+    const badQuotes = quotes.filter((quote) => quote.status !== "ok").map((quote) => ({ at: quote.at, text: `${t().quoteStatus[quote.status]}: ${shorten(quote.text)}` }));
+    const group = (key, applies, items, note = null) => ({ key, items, status: !applies ? "na" : items.length ? "warn" : "pass",
+      note: note ?? (!applies ? t().groupNone[key] : items.length ? null : t().groupClean[key]) });
+    return [
+      group("repeats", true, repeats, repeats.length ? t().repeatRate(percent(repetition.rate)) : null),
+      group("quotes", quotes.length, badQuotes),
+      group("missing", citations.length && hasReferences, missing.map(({ text, at }) => ({ text, at })), citations.length && !hasReferences ? t().noList : null),
+      group("uncited", entries.length, uncited.map((entry) => ({ text: shorten(entry.text) }))),
+    ];
+  }
+
+  function renderIntegrity() {
+    $("#integrity").replaceChildren(...integrityGroups().map((group) => {
+      const box = el("div", "check-group text-sm");
+      const head = el("div", "check-head");
+      head.append(el("h4", "font-semibold", t().groups[group.key]), badge(group.status));
+      box.append(head);
+      if (group.note) box.append(el("p", "mt-1 text-slate-600", group.note));
+      if (group.items.length) box.append(findingList(group.items));
+      return box;
+    }));
+  }
+
+  // [{name, status, detail, items}] for the APA 7 checklist.
+  function apaRows() {
+    const i = state.inspection;
+    const items = {
+      format: i.format.map((issue) => ({ at: issue.at, text: `${t().formatIssues[issue.type]}: ${issue.text}` })),
+      headings: i.levels.map((issue) => ({ text: `${t().levelIssue(issue.level, issue.previous)}: “${shorten(issue.text)}”` })),
+      readability: [...i.longParagraphs, ...i.longSentences].map((part) => ({ at: part.at, text: `${number(part.words)}: ${shorten(part.text, 90)}` })),
+    };
+    return i.checks.map(({ id, status }) => ({ name: t().checks[id][0], status, detail: status === "na" ? "" : t().checks[id][1](i), items: items[id] || [] }));
+  }
+
+  function renderChecks() {
+    const { passed, counted } = state.inspection;
+    $("#apaScore").textContent = t().apaScore(number(passed), number(counted));
+    $("#apaChecks").replaceChildren(...apaRows().map((row) => {
+      const item = el("li", "check-group");
+      const head = el("div", "check-head");
+      head.append(el("span", "font-semibold", row.name), badge(row.status));
+      item.append(head);
+      if (row.detail) item.append(el("p", "mt-1 break-words text-slate-600", row.detail));
+      if (row.items.length) item.append(findingList(row.items));
       return item;
     }));
   }
@@ -3130,6 +3756,7 @@ ${root.outerHTML}
     }
     showError(null);
     state.result = result;
+    state.inspection = Inspector.inspect(currentBlocks(), result);
     const index = at === null ? -1 : result.sentences.findIndex((s) => s.end > at);
     state.selected = index < 0 ? null : index;
     state.exportStatus = null;
@@ -3246,6 +3873,27 @@ ${root.outerHTML}
     if (r.truncated) add(t().truncated);
     heading(t().signalsTitle);
     items(r.signals.map((signal) => `${signalLabel(signal)}: ${percent(signal.value === null ? null : 100 * signal.value)}; ${signalDetail(signal, r)}`));
+    const { sections, passed, counted } = state.inspection;
+    if (sections.length) {
+      heading(t().sectionsTitle);
+      items(sections.map((section) => `${sectionTitle(section)}: ${percent(section.score)} (${sectionDetail(section)})`));
+    }
+    if (r.paragraphs.list.length) {
+      heading(t().densityTitle);
+      items(r.paragraphs.list.map(densityText));
+    }
+    heading(t().integrityTitle);
+    add(t().integrityNote);
+    integrityGroups().forEach((group) => {
+      add(`${t().groups[group.key]}: ${t().status[group.status]}`, "label");
+      if (group.note) add(group.note);
+      items(group.items.map((item) => item.text));
+    });
+    heading(`${t().apaTitle}: ${t().apaScore(number(passed), number(counted))}`);
+    apaRows().forEach((row) => {
+      add(`${row.name}: ${t().status[row.status]}${row.detail ? `. ${row.detail}` : ""}`);
+      items(row.items.map((item) => item.text));
+    });
     heading(t().reportSentences);
     const flagged = r.sentences.filter((s) => s.reasons.length);
     if (!flagged.length) add(t().reportClean);
@@ -3264,6 +3912,7 @@ ${root.outerHTML}
   // What the active tab exports, or null: {blocks, lang, name}. PDF and Word use the same model.
   function exportDocument() {
     const converted = state.converted[state.tab];
+    if (state.tab === "image-pdf") return null; // its pages are built by renderPictures
     if (state.tab === "analyzer" ? !state.result : !converted) return null;
     const { blocks, lang, name } = converted || { blocks: analyzerBlocks(), lang: state.result.lang, name: exportName() };
     return { blocks: withSiteFooter(blocks), lang, name };
@@ -3271,7 +3920,8 @@ ${root.outerHTML}
 
   // Decides whether printing shows the export document or the screen.
   function updatePrintTarget() {
-    document.body.classList.toggle("has-export", state.tab === "analyzer" ? !!state.result : !!state.converted[state.tab]);
+    const ready = { analyzer: !!state.result, "image-pdf": state.pictures.length > 0 }[state.tab] ?? !!state.converted[state.tab];
+    document.body.classList.toggle("has-export", ready);
     $("#printDocument").replaceChildren();
   }
 
@@ -3387,9 +4037,11 @@ ${root.outerHTML}
       tab.tabIndex = active ? 0 : -1;
     });
     $("#analyzer").hidden = state.tab !== "analyzer";
-    $("#converter").hidden = state.tab === "analyzer";
-    if (state.tab !== "analyzer") renderConverter();
+    $("#converter").hidden = !CONVERTERS[state.tab];
+    $("#imager").hidden = state.tab !== "image-pdf";
+    if (CONVERTERS[state.tab]) renderConverter();
     updatePrintTarget();
+    if (state.tab === "image-pdf") renderPictures();
   }
 
   function renderConverter() {
@@ -3441,7 +4093,133 @@ ${root.outerHTML}
     showError(error);
   }
 
-  const openFile = (file) => (state.tab === "analyzer" ? loadFile(file) : convertFile(file));
+  /* ---------- Image to PDF ---------- */
+  const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+  const MAX_IMAGES_BYTES = 30 * 1024 * 1024;
+  // The first bytes decide, not the file name: JPEG, PNG or WebP.
+  const IMAGE_SIGNATURES = [["image/jpeg", /^\xFF\xD8\xFF/], ["image/png", /^\x89PNG\r\n\x1A\n/], ["image/webp", /^RIFF[^]{4}WEBP/]];
+  const pageStyle = document.head.appendChild(el("style")); // the sheet size of the image pages
+
+  const readAs = (blob, method) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader[method](blob);
+  });
+
+  // Returns {name, size, url} or throws an Error whose message is a key of imageErrors.
+  async function readPicture(file) {
+    if (!/\.(?:jpe?g|png|webp)$/i.test(file.name)) throw new Error("type");
+    if (file.size > MAX_IMAGE_BYTES) throw new Error("size");
+    try {
+      const head = await readAs(file.slice(0, 16), "readAsBinaryString");
+      const type = IMAGE_SIGNATURES.find(([, signature]) => signature.test(head))[0];
+      // A data: URL, because the policy allows no blob: images. It is freed as soon as the picture is removed.
+      const url = await readAs(new Blob([file], { type }), "readAsDataURL");
+      const probe = new Image();
+      probe.src = url;
+      await probe.decode();
+      return { name: file.name, size: file.size, url };
+    } catch {
+      throw new Error("corrupt");
+    }
+  }
+
+  let pictureQueue = Promise.resolve(); // files are added in the order in which they were chosen
+  function addPictures(files) {
+    const list = [...files];
+    pictureQueue = pictureQueue.then(async () => {
+      const problems = [];
+      document.body.classList.add("is-busy");
+      for (const file of list) {
+        try {
+          if (state.pictures.reduce((sum, picture) => sum + picture.size, file.size) > MAX_IMAGES_BYTES && file.size <= MAX_IMAGE_BYTES) throw new Error("total");
+          state.pictures.push(await readPicture(file));
+        } catch (error) {
+          problems.push(`${file.name}: ${t().imageErrors[error.message]}`);
+        }
+      }
+      document.body.classList.remove("is-busy");
+      renderTabs();
+      showPictureProblems(problems);
+    });
+    return pictureQueue;
+  }
+
+  function showPictureProblems(problems) {
+    $("#imageMessage").textContent = problems.join(" · ");
+    $("#imageMessage").hidden = !problems.length;
+  }
+
+  // Moves a picture by `step` places, or removes it when `step` is 0. Focus stays on a useful button.
+  function movePicture(index, step) {
+    const [picture] = state.pictures.splice(index, 1);
+    if (step) state.pictures.splice(index + step, 0, picture);
+    renderTabs();
+    showPictureProblems([]);
+    const card = $("#imageList").children[Math.min(index + step, state.pictures.length - 1)];
+    const wanted = card?.querySelector(`[data-move="${step}"]:not(:disabled)`) || card?.querySelector("button:not(:disabled)");
+    (wanted || $("#imageFiles")).focus();
+  }
+
+  const option = (name) => $(`input[name=${name}]:checked`).value;
+
+  function renderPictures() {
+    const { pictures } = state;
+    $("#imageSave").disabled = $("#imageClear").disabled = !pictures.length;
+    $("#imageResult").hidden = !pictures.length;
+    $("#imagePagesTitle").textContent = t().imagePages(number(pictures.length));
+    $("#imageList").replaceChildren(...pictures.map((picture, index) => {
+      const item = el("li");
+      const image = el("img");
+      image.src = picture.url;
+      image.alt = picture.name;
+      const name = el("p", "", `${index + 1}. ${picture.name}`);
+      name.title = picture.name;
+      name.translate = false;
+      const actions = el("div", "image-actions");
+      for (const [icon, step, label, disabled] of [["up", -1, t().imageUp, !index], ["down", 1, t().imageDown, index === pictures.length - 1], ["remove", 0, t().imageRemove, false]]) {
+        const action = button("", "", () => movePicture(index, step));
+        action.dataset.move = step;
+        action.disabled = disabled;
+        action.title = label(picture.name);
+        action.setAttribute("aria-label", label(picture.name));
+        withIcon(action, icon);
+        actions.append(action);
+      }
+      item.append(image, name, actions);
+      return item;
+    }));
+    renderPicturePages();
+  }
+
+  // The printed pages are kept ready, so the browser's own print command works too.
+  function renderPicturePages() {
+    const landscape = option("imageOrientation") === "landscape";
+    $("#printDocument").lang = state.locale;
+    $("#printDocument").replaceChildren(...state.pictures.map((picture, index) => {
+      const signed = $("#imageFooter").checked && index === state.pictures.length - 1;
+      const page = el("div", `image-page${landscape ? " landscape" : ""}${option("imagePlacement") === "margin" ? " margin" : ""}${signed ? " signed" : ""}`);
+      const image = el("img");
+      image.src = picture.url;
+      image.alt = picture.name;
+      page.append(image);
+      if (signed) page.append(el("p", "", SITE_IMAGE_FOOTER_TEXT[state.locale]));
+      return page;
+    }));
+  }
+
+  async function savePictures() {
+    await Promise.all([...$$("#printDocument img")].map((image) => image.decode()));
+    window.print();
+  }
+
+  $("#imageFiles").addEventListener("change", (event) => { addPictures(event.target.files); event.target.value = ""; });
+  $$("[name=imageOrientation], [name=imagePlacement], #imageFooter").forEach((input) => input.addEventListener("change", renderPicturePages));
+  $("#imageSave").addEventListener("click", savePictures);
+  $("#imageClear").addEventListener("click", () => { state.pictures = []; showPictureProblems([]); renderTabs(); $("#imageFiles").focus(); });
+
+  const openFiles = (files) => (state.tab === "image-pdf" ? addPictures(files) : state.tab === "analyzer" ? loadFile(files[0]) : convertFile(files[0]));
 
   $$("[data-tab]").forEach((tab, index, tabs) => {
     tab.addEventListener("click", () => openTab(tab.dataset.tab));
@@ -3489,7 +4267,7 @@ ${root.outerHTML}
     if (!e.dataTransfer.types.includes("Files")) return;
     e.preventDefault();
     markDrag(false);
-    openFile(e.dataTransfer.files[0]);
+    openFiles(e.dataTransfer.files);
   });
 
   $("#analyze").addEventListener("click", () => {
@@ -3515,13 +4293,16 @@ ${root.outerHTML}
 
   // Runs for the PDF button and for the browser's own print command (Ctrl+P).
   window.addEventListener("beforeprint", () => {
+    const pictures = state.tab === "image-pdf" && state.pictures.length > 0;
+    pageStyle.textContent = pictures ? `@page { size: A4 ${option("imageOrientation")}; margin: 0; }` : "";
+    if (pictures) document.title = `${SITE_NAME.toLowerCase()}-images`;
     const output = exportDocument();
     if (!output) return;
     $("#printDocument").lang = output.lang;
     $("#printDocument").replaceChildren(...DocModel.apaNodes(output.blocks));
     document.title = output.name; // browsers suggest the title as the PDF file name
   });
-  window.addEventListener("afterprint", () => { document.title = SITE_NAME; });
+  window.addEventListener("afterprint", () => { document.title = SITE_NAME; pageStyle.textContent = ""; });
   $("#exportPdf").addEventListener("click", () => window.print());
   $("#exportWord").addEventListener("click", downloadWord);
   $("#copyText").addEventListener("click", copyText);
