@@ -1,0 +1,3540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none' blocks data requests. The only remote code allowed is the two pinned document parsers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/ https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cg transform=%22rotate(38 14 37)%22%3E%3Cpath d=%22M9 3h10l4 13-9 21L5 16z%22 fill=%22%23312e81%22/%3E%3Cpath d=%22M14 18v17%22 stroke=%22%23fff%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%2214%22 cy=%2216%22 r=%222.6%22 fill=%22%23fff%22/%3E%3C/g%3E%3Cpath d=%22M3 41c5-4 9-4 13-1s8 3 12 0 8-3 17 0M32 32c3-3 5-3 7-1s4 2 6 0%22 fill=%22none%22 stroke=%22%23059669%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<!-- Search engines and link previews read this part without running scripts, so the name is written out here.
+     Everything else takes it from SITE_NAME and SITE_DOMAIN in the "config" script. -->
+<title>TrueDraftAI</title>
+<meta name="description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and converts Word and PDF files, all in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrueDraftAI">
+<meta property="og:title" content="TrueDraftAI: academic writing and originality coach">
+<meta property="og:description" content="Privacy-first academic writing and originality coach for Turkish and English. Estimates AI-style patterns, suggests natural rewrites and converts Word and PDF files, all in your browser.">
+<!-- Precompiled Tailwind CSS (MIT License, https://tailwindcss.com), inlined so the file works offline. -->
+<style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-200: oklch(88.5% 0.062 18.334);
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-red-800: oklch(44.4% 0.177 26.899);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-amber-950: oklch(27.9% 0.077 45.635);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-100: oklch(95% 0.052 163.051);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-800: oklch(43.2% 0.095 166.913);
+    --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-indigo-50: oklch(96.2% 0.018 272.314);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-700: oklch(45.7% 0.24 277.023);
+    --color-indigo-800: oklch(39.8% 0.195 277.366);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-6xl: 72rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .ml-1 {
+    margin-left: var(--spacing);
+  }
+  .block {
+    display: block;
+  }
+  .contents {
+    display: contents;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .max-h-\[32rem\] {
+    max-height: 32rem;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-6xl {
+    max-width: var(--container-6xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize-y {
+    resize: vertical;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
+  .border-emerald-300 {
+    border-color: var(--color-emerald-300);
+  }
+  .border-indigo-200 {
+    border-color: var(--color-indigo-200);
+  }
+  .border-indigo-400 {
+    border-color: var(--color-indigo-400);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-emerald-50 {
+    background-color: var(--color-emerald-50);
+  }
+  .bg-indigo-50 {
+    background-color: var(--color-indigo-50);
+  }
+  .bg-indigo-700 {
+    background-color: var(--color-indigo-700);
+  }
+  .bg-red-100 {
+    background-color: var(--color-red-100);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-0\.5 {
+    padding-inline: calc(var(--spacing) * 0.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-9 {
+    --tw-leading: calc(var(--spacing) * 9);
+    line-height: calc(var(--spacing) * 9);
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .break-words {
+    overflow-wrap: break-word;
+  }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-amber-950 {
+    color: var(--color-amber-950);
+  }
+  .text-emerald-800 {
+    color: var(--color-emerald-800);
+  }
+  .text-emerald-900 {
+    color: var(--color-emerald-900);
+  }
+  .text-indigo-800 {
+    color: var(--color-indigo-800);
+  }
+  .text-red-800 {
+    color: var(--color-red-800);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .italic {
+    font-style: italic;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .decoration-amber-600 {
+    text-decoration-color: var(--color-amber-600);
+  }
+  .decoration-red-700 {
+    text-decoration-color: var(--color-red-700);
+  }
+  .decoration-dashed {
+    text-decoration-style: dashed;
+  }
+  .decoration-2 {
+    text-decoration-thickness: 2px;
+  }
+  .underline-offset-4 {
+    text-underline-offset: 4px;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .focus-within\:outline-2:focus-within {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .focus-within\:outline-indigo-700:focus-within {
+    outline-color: var(--color-indigo-700);
+  }
+  @media (hover: hover) {
+    .hover\:bg-amber-200:hover {
+      background-color: var(--color-amber-200);
+    }
+    .hover\:bg-emerald-100:hover {
+      background-color: var(--color-emerald-100);
+    }
+    .hover\:bg-indigo-800:hover {
+      background-color: var(--color-indigo-800);
+    }
+    .hover\:bg-red-200:hover {
+      background-color: var(--color-red-200);
+    }
+    .hover\:bg-slate-100:hover {
+      background-color: var(--color-slate-100);
+    }
+  }
+  .focus\:border-indigo-700:focus {
+    border-color: var(--color-indigo-700);
+  }
+  .focus\:outline-2:focus {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .focus\:outline-indigo-200:focus {
+    outline-color: var(--color-indigo-200);
+  }
+  .focus-visible\:outline-2:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .focus-visible\:outline-indigo-700:focus-visible {
+    outline-color: var(--color-indigo-700);
+  }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:bg-slate-400:disabled {
+    background-color: var(--color-slate-400);
+  }
+  .aria-pressed\:bg-indigo-700[aria-pressed="true"] {
+    background-color: var(--color-indigo-700);
+  }
+  .aria-pressed\:text-white[aria-pressed="true"] {
+    color: var(--color-white);
+  }
+  .aria-pressed\:ring-2[aria-pressed="true"] {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .aria-pressed\:ring-indigo-700[aria-pressed="true"] {
+    --tw-ring-color: var(--color-indigo-700);
+  }
+  @media (width >= 40rem) {
+    .sm\:ml-auto {
+      margin-left: auto;
+    }
+    .sm\:w-auto {
+      width: auto;
+    }
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+    .sm\:py-10 {
+      padding-block: calc(var(--spacing) * 10);
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:sticky {
+      position: sticky;
+    }
+    .lg\:top-4 {
+      top: calc(var(--spacing) * 4);
+    }
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .lg\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+    .lg\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+    }
+  }
+}
+</style>
+<!-- Hand-written rules: distribution bar and print layout. Unlayered, so they win over the utilities above. -->
+<style>
+/* Brand palette. Replaces the values of the compiled stylesheet, so its classes follow. */
+:root {
+  --color-indigo-50: #eef2ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-700: #4f46e5;
+  --color-indigo-800: #4338ca;
+  --color-slate-50: #f8fafc;
+  --color-slate-200: #e2e8f0;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -8px rgb(49 46 129 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.06), 0 10px 24px -8px rgb(79 70 229 / 0.45);
+  --ease: 180ms ease;
+}
+body { background: radial-gradient(60rem 26rem at 12% -8rem, #e0e7ff, transparent), radial-gradient(48rem 22rem at 95% -8rem, #d1fae5, transparent), #f8fafc; }
+
+/* ---------- Top bar and tabs ---------- */
+.app-bar { position: relative; overflow: hidden; padding: 1.25rem 1rem 1rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow-soft); }
+.app-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #312e81, #4f46e5, #10b981); }
+.brand { width: fit-content; background: linear-gradient(90deg, #312e81, #4f46e5 60%, #047857); background-clip: text; -webkit-background-clip: text; color: transparent; font-size: 1.875rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.tabs { display: flex; gap: 0.25rem; margin-top: 1rem; padding: 0.25rem; border-radius: 999px; background: #eef2ff; }
+.tab { flex: 1; padding: 0.6rem 0.5rem; border-radius: 999px; color: #3730a3; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--ease), box-shadow var(--ease); }
+.tab:hover { background: #fff; }
+.tab[aria-selected="true"] { background: linear-gradient(90deg, #312e81, #4f46e5); color: #fff; box-shadow: var(--shadow-lift); }
+.tab:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
+@media (min-width: 640px) { .app-bar { padding: 1.5rem 1.5rem 1.25rem; } .tabs { width: fit-content; } .tab { padding-inline: 1.5rem; } }
+@media (max-width: 420px) { .app-bar header, .app-bar header > div { gap: 0.5rem; } #logo { width: 36px; height: 36px; } .brand { font-size: 1.375rem; } .tab { font-size: 0.875rem; } }
+
+/* ---------- Cards ---------- */
+main section.bg-white, .metrics > div, #coach, .sheet { box-shadow: var(--shadow-soft); }
+.humanize { border: 1px solid #a7f3d0; background: linear-gradient(110deg, #ecfdf5, #eef2ff); }
+.metrics { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
+.score-card { display: grid; grid-column: 1 / -1; grid-template-columns: auto 1fr; align-content: center; align-items: center; column-gap: 1rem; row-gap: 0.25rem; padding: 1rem; border: 1px solid var(--edge); border-radius: 1rem; background: linear-gradient(135deg, var(--tint), #fff); }
+.score-card dt { align-self: end; }
+.score-none { --tone: #475569; --ink: #475569; --tint: #f1f5f9; --edge: #e2e8f0; }
+.score-low { --tone: #10b981; --ink: #065f46; --tint: #d1fae5; --edge: #a7f3d0; }
+.score-medium { --tone: #f59e0b; --ink: #92400e; --tint: #fef3c7; --edge: #fde68a; }
+.score-high { --tone: #dc2626; --ink: #991b1b; --tint: #fee2e2; --edge: #fecaca; }
+.score-ring { position: relative; grid-row: 1 / span 3; width: 6rem; height: 6rem; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: 1.5rem; font-weight: 800; }
+.ring-track { stroke: #e2e8f0; }
+.score-card .ring-track { stroke: color-mix(in srgb, var(--tone) 18%, #fff); }
+.ring-value { stroke: var(--tone); }
+.score-level { width: fit-content; padding: 0.125rem 0.625rem; border-radius: 999px; background: #fff; border: 1px solid var(--edge); color: var(--ink); font-size: 0.8125rem; font-weight: 700; }
+.score-change { width: fit-content; padding: 0.125rem 0.625rem; border-radius: 0.5rem; background: #ecfdf5; color: #065f46; font-size: 0.75rem; font-weight: 600; }
+@media (min-width: 768px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .metrics { grid-template-columns: 2fr repeat(4, 1fr); } .score-card { grid-column: auto; } }
+
+/* ---------- Buttons and dropzone ---------- */
+.btn-primary { background: linear-gradient(135deg, #4f46e5, #312e81); box-shadow: 0 1px 2px rgb(15 23 42 / 0.15); transition: transform var(--ease), box-shadow var(--ease), filter var(--ease); }
+.btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; }
+.icon { flex-shrink: 0; width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ease); }
+.btn-primary:hover:not(:disabled) .icon { transform: scale(1.12); }
+.btn-humanize { background: linear-gradient(135deg, #047857, #0f766e); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-lift); filter: brightness(1.08); }
+.btn-primary:active:not(:disabled) { transform: none; }
+.btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
+.btn-primary:disabled { background: #94a3b8; box-shadow: none; }
+#applyAll { padding: 0.625rem 1.25rem; font-size: 1rem; }
+.btn-secondary, .filter-pill { transition: background-color var(--ease), border-color var(--ease), color var(--ease); }
+.btn-secondary:hover:not(:disabled), .filter-pill:hover:not([aria-pressed="true"]) { border-color: #a5b4fc; background: #eef2ff; }
+.dropzone { display: flex; align-items: center; justify-content: center; gap: 0.875rem; padding: 1.25rem 1rem; border: 2px dashed #a5b4fc; border-radius: 1rem; background: #f8faff; cursor: pointer; transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease); }
+.dropzone-icon { flex-shrink: 0; color: #4f46e5; transition: transform var(--ease), color var(--ease); }
+.dropzone:hover { border-color: #4f46e5; background: #eef2ff; }
+.dropzone:hover .dropzone-icon { transform: translateY(-2px); }
+.dropzone:focus-within { outline: 2px solid #312e81; outline-offset: 2px; }
+.is-dragging .dropzone { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 4px rgb(16 185 129 / 0.2); }
+.is-dragging .dropzone-icon { color: #047857; transform: translateY(-2px); }
+.is-busy .dropzone { opacity: 0.6; cursor: progress; }
+.is-busy #status::before, .is-busy #convertStatus::before { content: ""; display: inline-block; width: 0.875rem; height: 0.875rem; margin-right: 0.5rem; border: 2px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 50%; vertical-align: -0.125rem; animation: spin 800ms linear infinite; }
+#highlighted [data-index] { transition: background-color var(--ease); }
+/* ---------- Typography and small screens ---------- */
+body { line-height: 1.6; text-wrap: pretty; }
+h2, h3 { line-height: 1.35; letter-spacing: -0.01em; }
+main .text-xs { line-height: 1.55; }
+@media (max-width: 639px) {
+  main { gap: 1rem; padding-inline: 0.875rem; }
+  main .text-xs { font-size: 0.8125rem; }
+  .btn-primary, .btn-secondary, .filter-pill, .tab { min-height: 2.75rem; }
+  .btn-primary { width: 100%; }
+  #input { font-size: 1rem; } /* smaller text makes iOS zoom in on focus */
+  #highlighted { max-height: 26rem; }
+}
+.site-footer { padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #475569; font-size: 0.8125rem; text-align: center; }
+.appear { animation: appear 400ms ease-out; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .brand { color: CanvasText; background: none; } }
+
+.risk-bar { display: flex; gap: 2px; height: 14px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
+.risk-bar > span { flex: 0 1 0; min-width: 3px; }
+.risk-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; }
+.doc-p, .doc-reference, .doc-cell-text, .doc-head-text, .doc-li, .doc-h1, .doc-h2, .doc-h3, .doc-h4 { white-space: pre-wrap; }
+.doc-p, .doc-reference, .doc-ul, .doc-ol { margin-bottom: 0.75rem; }
+.doc-h1, .doc-h2, .doc-h3, .doc-h4 { margin: 0.75rem 0 0.25rem; font-weight: 700; }
+.doc-h1 { font-size: 1.15rem; }
+.doc-h3, .doc-h4 { font-style: italic; }
+.doc-reference { padding-left: 1.5rem; text-indent: -1.5rem; color: #475569; }
+.doc-ul, .doc-ol { padding-left: 1.5rem; }
+.doc-ul { list-style: disc; }
+.doc-ol { list-style: decimal; }
+.doc-table { width: 100%; margin-bottom: 0.75rem; border-block: 1px solid #0f172a; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
+.doc-cell { padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+.doc-ruled { border-bottom: 1px solid #0f172a; }
+.panel { display: flex; flex-direction: column; gap: 1.25rem; }
+.panel[hidden] { display: none; }
+.sheet { max-height: 40rem; overflow: auto; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; background: #fff; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .sheet { padding: 2.54cm; } }
+.signals { display: grid; gap: 0.6rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.signal-track { height: 6px; margin-top: 0.25rem; border-radius: 3px; background: #e2e8f0; }
+.signal-track > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #818cf8, #4338ca); }
+.filter-pill { border-radius: 999px; }
+.filter-pill[aria-pressed="true"] { border-color: #312e81; background: #312e81; color: #fff; }
+.filter-pill:focus-visible { outline: 2px solid #312e81; outline-offset: 2px; }
+.risk-low { background: #059669; }
+.risk-medium { background: #f59e0b; }
+.risk-high { background: #dc2626; }
+.btn-secondary:disabled { cursor: not-allowed; opacity: 0.5; }
+#printDocument { display: none; }
+
+@page { size: A4; margin: 2.54cm; }
+@media print {
+  body { background: #fff; color: #000; }
+  .site-footer, .dropzone { display: none; }
+  button, select, textarea, .btn-secondary { display: none !important; }
+  /* Once there is something to export, only the export document is printed, never the app screen. */
+  body.has-export > main { display: none; }
+  body.has-export > #printDocument { display: block; }
+  /* The APA 7 text styles come from DocModel.APA_CSS, which the preview and the Word file use too. */
+}
+</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+<noscript><p class="p-4">TrueDraftAI needs JavaScript. / TrueDraftAI için JavaScript gereklidir.</p></noscript>
+
+<!-- Icons used by the buttons, drawn inline so nothing is loaded. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="icon-analyze" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 11.5l2-2.5 1.5 3 1.5-2"/></symbol>
+  <symbol id="icon-humanize" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3M6 3v4M4 5h4M20 15v4M18 17h4"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<main class="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6 sm:py-10">
+  <div class="app-bar">
+  <header class="flex items-start justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <!-- Logo: fountain pen nib and writing lines. The favicon in <head> uses the same shapes. -->
+      <svg id="logo" class="shrink-0" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(38 14 37)"><path d="M9 3h10l4 13-9 21L5 16z" fill="#312e81"/><path d="M14 18v17" stroke="#fff" stroke-width="1.8"/><circle cx="14" cy="16" r="2.6" fill="#fff"/></g><path d="M3 41c5-4 9-4 13-1s8 3 12 0 8-3 17 0M32 32c3-3 5-3 7-1s4 2 6 0" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div>
+        <h1 class="brand" data-site="name">TrueDraftAI</h1>
+        <p class="text-sm text-slate-600" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div role="group" data-i18n-label="uiLanguage" class="flex shrink-0 gap-1 rounded-lg border border-slate-200 bg-white p-1">
+      <button type="button" data-locale="tr" class="cursor-pointer rounded-md px-3 py-1 text-sm font-semibold text-slate-700 aria-pressed:bg-indigo-700 aria-pressed:text-white">TR</button>
+      <button type="button" data-locale="en" class="cursor-pointer rounded-md px-3 py-1 text-sm font-semibold text-slate-700 aria-pressed:bg-indigo-700 aria-pressed:text-white">EN</button>
+    </div>
+  </header>
+
+  <div role="tablist" class="tabs" data-i18n-label="tabsLabel">
+    <button type="button" role="tab" id="tab-analyzer" data-tab="analyzer" aria-controls="analyzer" class="tab" data-i18n="tabAnalyzer"></button>
+    <button type="button" role="tab" id="tab-word-pdf" data-tab="word-pdf" aria-controls="converter" class="tab" data-i18n="tabWordPdf"></button>
+    <button type="button" role="tab" id="tab-pdf-word" data-tab="pdf-word" aria-controls="converter" class="tab" data-i18n="tabPdfWord"></button>
+  </div>
+  </div>
+
+  <p class="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm font-medium text-emerald-900">
+    <span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span>
+    <span class="mt-1 block font-normal" data-i18n="privacyFiles"></span>
+  </p>
+  <div id="analyzer" role="tabpanel" aria-labelledby="tab-analyzer" class="panel">
+  <p class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+    <strong data-i18n="disclaimerTitle"></strong> <span data-i18n="disclaimer"></span>
+  </p>
+
+  <div id="fileBar" class="flex flex-wrap items-center gap-2" hidden>
+    <span id="fileName" translate="no" class="min-w-0 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium break-words"></span>
+    <button type="button" id="newFile" class="btn-secondary" data-i18n="newFile"></button>
+    <button type="button" id="pasteText" class="btn-secondary" data-i18n="pasteText"></button>
+  </div>
+
+  <section id="inputSection" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <label for="input" class="font-semibold" data-i18n="inputLabel"></label>
+      <label class="text-sm text-slate-600"><span data-i18n="textLanguage"></span>
+        <select id="textLanguage" class="ml-1 rounded-md border border-slate-300 bg-white px-2 py-1">
+          <option value="auto" data-i18n="auto"></option>
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+    <!-- spellcheck is off because some browsers send text to a cloud spell checker. -->
+    <textarea id="input" rows="10" spellcheck="false" autocomplete="off" data-gramm="false" data-i18n-placeholder="placeholder" class="w-full resize-y rounded-xl border border-slate-300 p-3 leading-relaxed focus:border-indigo-700 focus:outline-2 focus:outline-indigo-200"></textarea>
+    <p id="counter" class="mt-1 text-right text-sm text-slate-600"></p>
+    <label class="dropzone mt-3">
+      <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong data-i18n="upload"></strong><span class="block text-sm text-slate-600" data-i18n="dropHint"></span></span>
+      <input id="file" type="file" accept=".txt,.pdf,.docx" class="sr-only">
+    </label>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button type="button" data-sample="ai" class="btn-secondary" data-i18n="sampleAi"></button>
+      <button type="button" data-sample="natural" class="btn-secondary" data-i18n="sampleNatural"></button>
+      <button type="button" id="clear" class="btn-secondary" data-i18n="clear"></button>
+      <button type="button" id="analyze" class="btn-primary w-full cursor-pointer rounded-lg bg-indigo-700 px-6 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-400 sm:ml-auto sm:w-auto"><svg class="icon" aria-hidden="true"><use href="#icon-analyze"/></svg><span data-i18n="analyze"></span></button>
+    </div>
+  </section>
+  <p id="status" role="status" class="text-sm font-medium text-indigo-800" hidden></p>
+  <p id="message" role="alert" class="text-sm font-medium text-red-800" hidden></p>
+
+  <p id="empty" class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-600" data-i18n="emptyState"></p>
+
+  <section id="results" class="appear flex flex-col gap-5" hidden>
+    <h2 class="text-xl font-bold" data-i18n="results"></h2>
+    <dl id="metrics" class="metrics"></dl>
+    <ul id="flow" class="flex flex-wrap gap-2 text-xs text-slate-700"></ul>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <h3 class="text-sm font-semibold" data-i18n="distribution"></h3>
+      <div id="riskBar" class="risk-bar my-2" aria-hidden="true"></div>
+      <p id="riskSummary" class="flex flex-wrap items-center gap-2 text-sm text-slate-700"></p>
+      <p class="mt-2 text-xs text-slate-600" data-i18n="estimateNote"></p>
+    </div>
+    <section class="rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="signalsTitle">
+      <h3 id="signalsTitle" class="text-sm font-semibold" data-i18n="signalsTitle"></h3>
+      <ul id="signals" class="signals my-2 text-sm"></ul>
+      <p class="text-xs text-slate-600" data-i18n="signalsHint"></p>
+    </section>
+    <p id="summaryNote" class="text-sm text-slate-600"></p>
+    <section class="humanize rounded-xl p-4" aria-labelledby="revisionTitle">
+      <h3 id="revisionTitle" class="font-semibold" data-i18n="revisionTitle"></h3>
+      <p id="revisionCount" class="mt-1 text-sm"></p>
+      <div id="revisionActions" class="mt-2 flex flex-wrap items-center gap-2"></div>
+      <p class="mt-2 text-xs text-slate-600" data-i18n="revisionNote"></p>
+    </section>
+    <section class="rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="frequentTitle">
+      <h3 id="frequentTitle" class="text-sm font-semibold" data-i18n="frequentTitle"></h3>
+      <ul id="frequent" class="my-2 flex flex-wrap gap-2 text-sm"></ul>
+      <p class="text-xs text-slate-600" data-i18n="frequentHint"></p>
+    </section>
+    <section class="rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="exportTitle">
+      <h3 id="exportTitle" class="font-semibold" data-i18n="exportTitle"></h3>
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <div role="radiogroup" aria-labelledby="exportTitle" class="flex flex-wrap gap-3 text-sm">
+          <label class="cursor-pointer"><input type="radio" name="exportContent" value="text" checked> <span data-i18n="exportText"></span></label>
+          <label class="cursor-pointer"><input type="radio" name="exportContent" value="report"> <span data-i18n="exportReport"></span></label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="copyText" class="btn-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span data-i18n="copyText"></span></button>
+          <button type="button" id="exportPdf" class="btn-primary cursor-pointer rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="exportPdf"></span></button>
+          <button type="button" id="exportWord" class="btn-primary cursor-pointer rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span data-i18n="exportWord"></span></button>
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-slate-600" data-i18n="exportHint"></p>
+      <p id="exportStatus" role="status" class="mt-2 text-sm font-medium text-indigo-800" hidden></p>
+    </section>
+    <div class="grid items-start gap-5 lg:grid-cols-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-3 min-w-0">
+        <h3 class="font-semibold" data-i18n="highlighted"></h3>
+        <div id="filters" role="group" data-i18n-label="filterLabel" class="my-2 flex flex-wrap gap-2"></div>
+        <div id="highlighted" translate="no" class="max-h-[32rem] overflow-y-auto leading-9 break-words"></div>
+      </div>
+      <aside id="coach" aria-live="polite" class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:p-6 lg:sticky lg:top-4 lg:col-span-2 min-w-0"></aside>
+    </div>
+    <details class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+      <summary class="cursor-pointer font-semibold" data-i18n="howTitle"></summary>
+      <p class="mt-2" data-i18n="method"></p>
+      <p class="mt-2" data-i18n="limits"></p>
+    </details>
+  </section>
+  </div>
+
+  <!-- Both converters share this panel; the active tab decides the file type and the action. -->
+  <div id="converter" role="tabpanel" class="panel" hidden>
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h2 id="convertTitle" class="text-xl font-bold"></h2>
+      <p id="convertIntro" class="mt-1 text-sm text-slate-600"></p>
+      <p id="convertLimits" class="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"></p>
+      <label class="dropzone mt-3">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong id="convertUpload"></strong><span class="block text-sm text-slate-600" data-i18n="dropHint"></span></span>
+        <input id="convertFile" type="file" class="sr-only">
+      </label>
+      <div class="mt-3">
+        <button type="button" id="convertDownload" class="btn-primary cursor-pointer rounded-lg bg-indigo-700 px-6 py-2.5 font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-400"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span id="convertAction"></span></button>
+      </div>
+      <p id="convertStatus" role="status" class="mt-2 text-sm font-medium text-indigo-800" hidden></p>
+      <p id="convertMessage" role="alert" class="mt-2 text-sm font-medium text-red-800" hidden></p>
+      <p id="convertHint" class="mt-2 text-xs text-slate-600"></p>
+    </section>
+    <section id="convertResult" aria-labelledby="convertPreviewTitle" hidden>
+      <h3 id="convertPreviewTitle" class="font-semibold" data-i18n="previewTitle"></h3>
+      <p id="convertName" translate="no" class="mt-1 text-sm break-words"></p>
+      <p id="convertNotes" class="mt-1 text-sm text-slate-600"></p>
+      <div id="convertPreview" translate="no" tabindex="0" role="region" aria-labelledby="convertPreviewTitle" class="sheet mt-2"></div>
+    </section>
+  </div>
+
+  <footer class="site-footer"><strong data-site="name"></strong> · <span data-site="domain"></span><br><span data-i18n="footerNote"></span></footer>
+</main>
+
+<!-- Filled just before printing; visible on paper only. -->
+<article id="printDocument" translate="no"></article>
+
+<!-- Site identity. The page, the file names and the signature of every export use these values. -->
+<script id="config">
+"use strict";
+const SITE_NAME = "TrueDraftAI";
+const SITE_DOMAIN = "truedraftai.com";
+const SITE_FOOTER_TEXT = {
+  tr: `${SITE_NAME} ile analiz edildi ve düzenlendi — ${SITE_DOMAIN}`,
+  en: `Analyzed and formatted with ${SITE_NAME} — ${SITE_DOMAIN}`,
+};
+</script>
+
+<!-- Analysis engine: pure functions, no DOM access. -->
+<script id="engine">
+"use strict";
+const Engine = (() => {
+  const MAX_CHARS = 100000;
+  const DIVERSITY_WINDOW = 50;
+
+  /* ---------- Revision rules ----------
+     A rule is {to, start, tail}: `to` is the replacement (a string, or a function of the matched text
+     that returns null when no safe form is known), `start` limits the rule to the start of a sentence,
+     and `tail` must match right after the phrase and is removed with it.
+     Phrases without a rule need facts only the writer has, so they get advice but no suggestion. */
+  const swap = (to) => ({ to });
+  const DROP_TR = { to: "", start: true, tail: /^\s*,?/ };
+  const DROP_EN = { to: "", start: true, tail: /^\s*,/ };
+  const DROP_KI = { to: "", start: true, tail: /^\s+ki(?!\p{L})\s*,?/u };
+  const DROP_THAT = { to: "", start: true, tail: /^\s+that(?!\p{L})\s*,?/u };
+  const firstWord = (forms) => ({ to: (match) => forms[match.split(/\s+/)[0]] ?? null });
+
+  const MATTERS = firstWord({ play: "matter", plays: "matters", played: "mattered" });
+
+  // "önemli bir rol oynamıştır" -> "etkili olmuştur". Unknown verb endings give no suggestion.
+  // Endings are listed with back vowels; front-vowel endings are normalized to them.
+  const TR_ENDINGS = {
+    maktadır: "dir", r: "dir", ar: "dir", yor: "dir", ıyor: "dir", maktaydı: "ydi", yordu: "ydi",
+    dı: " oldu", tı: " oldu", mış: " olmuş", mıştır: " olmuştur", yan: " olan", an: " olan",
+    yacak: " olacak", acak: " olacak", yacaktır: " olacaktır", acaktır: " olacaktır", yabilir: " olabilir", abilir: " olabilir",
+    mak: " olmak", ması: " olması", masını: " olmasını", masına: " olmasına",
+    dığı: " olduğu", tığı: " olduğu", dığını: " olduğunu", tığını: " olduğunu",
+  };
+  const BACK_VOWELS = { e: "a", i: "ı", ü: "u" };
+  const adjective = (word, stem) => ({ to: (match) => {
+    const ending = match.slice(match.lastIndexOf(stem) + stem.length);
+    const known = TR_ENDINGS[ending] ?? TR_ENDINGS[ending.replace(/[eiü]/g, (vowel) => BACK_VOWELS[vowel])];
+    return known ? word + known : null;
+  } });
+  const IMPORTANT = { to: (match) => (match.endsWith("taşıyan") ? "önemli" : adjective("önemli", "taşı").to(match)) };
+  const HAS_IMPORTANCE = { to: (match) => ({ sahip: "önemli", sahiptir: "önemlidir" })[match.split(/\s+/).at(-1)] ?? null };
+  const without = (word) => ({ to: (match) => match.replace(new RegExp(word + "\\s+"), "") });
+  const replacing = (word, simpler) => ({ to: (match) => match.replace(word, simpler) });
+  // "gözler önüne sermektedir" -> "göstermektedir"; the aorist is irregular ("serer" -> "gösterir").
+  const SHOWS = { to: (match) => "göster" + match.split(/\s+/).at(-1).slice(3).replace(/^er(ler)?$/, "ir$1") };
+  const list = (phrases, category, weight, rule) => phrases.map((phrase) => [phrase, category, weight, rule]);
+
+  /* ---------- Phrase dictionaries ----------
+     [phrase, category, weight, rule]; "*" allows any suffix on the word it follows.
+     weight 2 = strongly formulaic, weight 1 = common and fine in moderation. */
+  const PHRASES = {
+    tr: [
+      ["sonuç olarak", "closing", 1, DROP_TR], ["özetle", "closing", 1, DROP_TR], ["özet olarak", "closing", 1, DROP_TR], ["genel olarak bakıldığında", "closing", 2, DROP_TR],
+      ["bununla birlikte", "transition", 1, { to: "ancak", start: true, tail: /^\s*,?/ }], ["öte yandan", "transition", 1, DROP_TR], ["bunun yanı sıra", "transition", 1, DROP_TR], ["ayrıca", "transition", 1, DROP_TR],
+      ["dahası", "transition", 1, DROP_TR], ["bu bağlamda", "transition", 1, DROP_TR], ["bu doğrultuda", "transition", 1, DROP_TR], ["buna ek olarak", "transition", 1, DROP_TR], ["diğer taraftan", "transition", 1, DROP_TR],
+      ["günümüzde", "opener", 1, swap("bugün")], ["günümüz dünyasında", "opener", 2, swap("bugün")],
+      ["hızla değişen dünya*", "opener", 2, { to: (match) => (/dünya(mız)?da$/.test(match) ? "bugün" : null), start: true }], ["dijital çağda", "opener", 2, { to: "bugün", start: true }],
+      ["önemli bir rol oyna*", "inflated", 2, adjective("etkili", "oyna")], ["kritik bir rol oyna*", "inflated", 2, adjective("belirleyici", "oyna")],
+      ...list(["büyük önem taşı*", "büyük bir önem taşı*", "hayati önem taşı*", "kritik önem taşı*"], "inflated", 2, IMPORTANT),
+      ...list(["büyük bir öneme sahip*", "büyük öneme sahip*", "hayati öneme sahip*", "kritik öneme sahip*", "kritik bir öneme sahip*"], "inflated", 2, HAS_IMPORTANCE),
+      ["vazgeçilmez bir parça*", "inflated", 2, replacing("vazgeçilmez", "temel")], ...list(["derinlemesine incele*", "derinlemesine ele al*", "derinlemesine analiz*"], "inflated", 2, without("derinlemesine")),
+      ["yadsınamaz bir gerçek*", "inflated", 2, replacing("yadsınamaz", "açık")],
+      ["belirtmek gerekir ki", "filler", 2, DROP_TR], ["unutulmamalıdır ki", "filler", 2, DROP_TR], ["altını çizmek gerekir*", "filler", 2, DROP_KI], ["dikkat çekmek gerekir*", "filler", 2, DROP_KI], ["söylemek mümkündür", "filler", 1, swap("söyleyebiliriz")],
+      ["çeşitli faktörler*", "vague", 1], ["pek çok açıdan", "vague", 1], ["birçok alanda", "vague", 1], ["önemli ölçüde", "vague", 1],
+      ...list(["sonuç itibarıyla", "sonuç itibariyle", "kısacası", "kısaca özetlemek gerekirse"], "closing", 1, DROP_TR),
+      ...list(["tüm bunlar göz önüne alındığında", "tüm bu bilgiler ışığında", "genel bir değerlendirme yapıldığında"], "closing", 2, DROP_TR),
+      ...list(["bunun yanında", "bu noktada", "bu kapsamda", "bu çerçevede"], "transition", 1, DROP_TR),
+      ...list(["günümüzün hızla değişen dünyasında", "günümüzün dijital dünyasında", "günümüz dijital çağında"], "opener", 2, swap("bugün")),
+      ...list(["içinde bulunduğumuz çağda", "içinde bulunduğumuz dijital çağda", "küreselleşen dünyada"], "opener", 2, { to: "bugün", start: true }),
+      ["teknolojinin hızla gelişmesiyle birlikte", "opener", 2],
+      ["önemli rol oyna*", "inflated", 2, adjective("etkili", "oyna")],
+      ...list(["kilit rol oyna*", "kilit bir rol oyna*", "hayati bir rol oyna*", "merkezi bir rol oyna*", "kritik rol oyna*"], "inflated", 2, adjective("belirleyici", "oyna")),
+      ...["önem arz", "büyük önem arz", "büyük bir önem arz"].flatMap((phrase) => ["et", "ed"].map((stem) => [`${phrase} ${stem}*`, "inflated", 2, adjective("önemli", `arz ${stem}`)])),
+      ["gözler önüne ser*", "inflated", 2, SHOWS], ["olmazsa olmaz", "inflated", 1, swap("temel")], ["çığır açan", "inflated", 2, swap("yenilikçi")], ["yeni ufuklar aç*", "inflated", 2],
+      ["başarılı bir şekilde", "inflated", 1, swap("başarıyla")], ["etkili bir şekilde", "inflated", 1, swap("etkili biçimde")], ["kapsamlı bir şekilde", "inflated", 1, swap("kapsamlı biçimde")],
+      ...list(["şunu belirtmek gerekir ki", "şunu da belirtmek gerekir ki", "önemle belirtmek gerekir ki", "vurgulamak gerekir ki", "ifade etmek gerekir ki", "belirtilmelidir ki", "göz ardı edilmemelidir ki"], "filler", 2, DROP_TR),
+      ...list(["bilindiği üzere", "bilindiği gibi"], "filler", 1, DROP_TR),
+      ...list(["çeşitli açılardan", "çeşitli alanlarda"], "vague", 1),
+      ...list(["netice itibarıyla", "özetlemek gerekirse", "toparlamak gerekirse"], "closing", 1, DROP_TR),
+      ["bununla beraber", "transition", 1, { to: "ancak", start: true, tail: /^\s*,?/ }],
+      ...list(["diğer yandan", "bunlara ek olarak", "tüm bunlara ek olarak", "ilaveten", "bunun ötesinde", "bu açıdan bakıldığında", "bu perspektiften bakıldığında", "bu durum göz önünde bulundurulduğunda"], "transition", 1, DROP_TR),
+      ...list(["hiç şüphesiz", "hiç kuşkusuz", "şüphesiz ki", "kuşkusuz ki"], "filler", 1, DROP_TR),
+      ["vazgeçilmez bir unsur*", "inflated", 2, replacing("vazgeçilmez", "temel")], ["kaçınılmaz bir gerçektir", "inflated", 2, swap("kaçınılmazdır")], ["her geçen gün", "inflated", 1, swap("giderek")],
+      ["olumlu yönde etkile*", "inflated", 1, replacing(/^olumlu yönde/, "olumlu")], ["etkin bir şekilde", "inflated", 1, swap("etkin biçimde")], ["hızlı bir şekilde", "inflated", 1, swap("hızla")],
+      ...list(["kapı arala*", "gün yüzüne çık*", "köklü değişimler*", "dönüştürücü bir etki*", "bütüncül bir yaklaşım*", "ivme kazan*", "ışık tut*", "zemin hazırla*", "önemli bir yere sahip*", "önemli bir yer tut*", "önemli bir unsur*"], "inflated", 1),
+      ["olarak değerlendirilebilir", "hedge", 1, swap("sayılabilir")], ...list(["olarak değerlendirilmektedir", "olarak kabul edilmektedir"], "hedge", 1, swap("sayılmaktadır")),
+      ...list(["olduğu söylenebilir", "olduğu düşünülmektedir", "olduğu ifade edilebilir", "olduğu görülmektedir", "olarak ifade edilebilir"], "hedge", 1),
+    ],
+    en: [
+      ["in conclusion", "closing", 1, DROP_EN], ["in summary", "closing", 1, DROP_EN], ["to sum up", "closing", 1, DROP_EN], ["all in all", "closing", 1, DROP_EN],
+      ["furthermore", "transition", 1, DROP_EN], ["moreover", "transition", 1, DROP_EN], ["additionally", "transition", 1, DROP_EN], ["on the other hand", "transition", 1, swap("by contrast")], ["consequently", "transition", 1, swap("as a result")], ["nevertheless", "transition", 1, swap("still")],
+      ["nowadays", "opener", 1, swap("today")], ["in today's world", "opener", 2, swap("today")], ["in today's digital age", "opener", 2, swap("today")], ["in today's fast-paced world", "opener", 2, swap("today")], ["in the ever-evolving", "opener", 2, swap("in the changing")], ["in the realm of", "opener", 2, swap("in")],
+      ...["crucial", "vital", "pivotal"].map((word) => [`play* a ${word} role`, "inflated", 2, MATTERS]),
+      ["delv* into", "inflated", 2, firstWord({ delve: "examine", delves: "examines", delved: "examined", delving: "examining" })], ["a testament to", "inflated", 2, swap("evidence of")],
+      ["rich tapestry", "inflated", 2, swap("mix")], ["paradigm shift", "inflated", 1, swap("major change")], ["seamlessly", "inflated", 1, swap("smoothly")], ["multifaceted", "inflated", 1, swap("complex")],
+      ["foster* a sense of", "inflated", 2, firstWord({ foster: "build a sense of", fosters: "builds a sense of", fostered: "built a sense of", fostering: "building a sense of" })],
+      ["it is important to note", "filler", 2, DROP_THAT], ["it is worth noting", "filler", 2, DROP_THAT], ["it should be noted", "filler", 2, DROP_THAT], ["needless to say", "filler", 1, DROP_EN], ["due to the fact that", "filler", 1, swap("because")],
+      ["a wide range of", "vague", 1, swap("a range of")], ["various aspects", "vague", 1], ["in many ways", "vague", 1], ...list(["a myriad of", "a multitude of"], "vague", 2, swap("many")), ["plethora of", "vague", 2, swap("wealth of")],
+      ...list(["to conclude", "ultimately", "in essence", "in a nutshell", "taking everything into account"], "closing", 1, DROP_EN),
+      ...list(["in addition", "notably", "importantly"], "transition", 1, DROP_EN), ["that being said", "transition", 1, swap("still")],
+      ...list(["in today's rapidly changing world", "in today's modern world", "in today's society", "in an ever-changing world", "in this day and age"], "opener", 2, swap("today")), ["since the dawn of time", "opener", 2],
+      ...["a key", "a significant", "an important"].map((words) => [`play* ${words} role`, "inflated", 1, MATTERS]),
+      ...["a central", "a critical", "an essential", "an integral"].map((words) => [`play* ${words} role`, "inflated", 2, MATTERS]),
+      ["is a testament to", "inflated", 2, swap("shows")],
+      ...["serve*", "stand*"].map((verb) => [`${verb} as a testament to`, "inflated", 2, firstWord({ serve: "show", serves: "shows", served: "showed", stand: "show", stands: "shows" })]),
+      ["underscor* the importance of", "inflated", 2, firstWord({ underscore: "show the importance of", underscores: "shows the importance of", underscored: "showed the importance of", underscoring: "showing the importance of" })],
+      ["delv* deeper into", "inflated", 2, firstWord({ delve: "examine", delves: "examines", delved: "examined", delving: "examining" })],
+      ["utiliz*", "inflated", 1, firstWord({ utilize: "use", utilizes: "uses", utilized: "used", utilizing: "using", utilization: "use" })],
+      ["harness* the power of", "inflated", 2, firstWord({ harness: "use", harnesses: "uses", harnessed: "used", harnessing: "using" })],
+      ["embark* on", "inflated", 2, firstWord({ embark: "start", embarks: "starts", embarked: "started", embarking: "starting" })],
+      ["shed* light on", "inflated", 1, firstWord({ sheds: "clarifies", shedding: "clarifying" })],
+      ["navigat* the complexities of", "inflated", 2, firstWord({ navigate: "deal with", navigates: "deals with", navigated: "dealt with", navigating: "dealing with" })],
+      ["unlock* the potential of", "inflated", 2], ["intricate interplay", "inflated", 2, swap("interaction")], ["game-changer", "inflated", 1, swap("major change")], ["cutting-edge", "inflated", 1, swap("modern")], ["groundbreaking", "inflated", 1, swap("new")],
+      ...list(["it's important to note", "it's worth noting", "it is worth mentioning", "it is essential to note", "it is crucial to note", "it is important to remember", "it is important to recognize", "it must be noted", "it goes without saying"], "filler", 2, DROP_THAT),
+      ...list(["as we all know", "at the end of the day"], "filler", 1, DROP_EN), ["in light of the fact that", "filler", 1, swap("because")], ["despite the fact that", "filler", 1, swap("although")],
+      ...list(["a diverse array of", "a wide array of"], "vague", 2, swap("a range of")), ["various factors", "vague", 1],
+      ...list(["to summarize", "to recap"], "closing", 1, DROP_EN), ...list(["equally important", "in this context", "in this regard", "from this perspective", "by the same token", "building on this", "in light of this"], "transition", 1, DROP_EN),
+      ...list(["it is evident", "it is clear", "it is undeniable", "it is noteworthy"], "filler", 1, DROP_THAT),
+      ["profound impact on", "inflated", 2, swap("strong effect on")], ["comprehensive understanding", "inflated", 1, swap("full understanding")],
+      ["garner* significant attention", "inflated", 2, firstWord({ garner: "receive attention", garners: "receives attention", garnered: "received attention", garnering: "receiving attention" })],
+      ["significantly enhanc*", "inflated", 1, { to: (match) => ({ enhance: "improve", enhances: "improves", enhanced: "improved", enhancing: "improving" })[match.split(/\s+/)[1]] ?? null }],
+      ["encompass*", "inflated", 1, firstWord({ encompass: "include", encompasses: "includes", encompassed: "included", encompassing: "including" })],
+      ["elucidat*", "inflated", 1, firstWord({ elucidate: "explain", elucidates: "explains", elucidated: "explained", elucidating: "explaining" })],
+      ...["showcases", "showcased", "showcasing"].map((word) => [word, "inflated", 1, swap(word.replace("case", "").replace("casing", "ing").replace("showd", "showed"))]),
+      ...["leverages", "leveraged", "leveraging"].map((word) => [word, "inflated", 1, swap(word.replace("leverag", "us"))]),
+      ...list(["cornerstone of", "pave* the way for", "at the forefront of", "holistic approach", "nuanced understanding", "transformative", "meticulous*", "paramount", "invaluable"], "inflated", 1), ["the realm of", "inflated", 2],
+      ["a growing body of", "vague", 1], ["ever-evolving", "opener", 1],
+      ...list(["it can be argued", "it could be argued", "it can be said", "it is often argued", "it is generally believed", "it is widely believed"], "hedge", 1), ...list(["to some extent", "to a certain extent"], "hedge", 1),
+    ],
+  };
+
+  const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const compile = (list) => list.map(([phrase, category, weight, rule]) => ({
+    phrase: phrase.replace(/\*/g, ""), category, weight, rule,
+    regex: new RegExp("(?<![\\p{L}\\p{N}])" +
+      phrase.split("*").map(escapeRegExp).join("\\p{L}*").replace(/ /g, "\\s+") +
+      "(?![\\p{L}\\p{N}])", "gu"),
+  }));
+  const PATTERNS = { tr: compile(PHRASES.tr), en: compile(PHRASES.en) };
+
+  /* ---------- Text helpers ---------- */
+  // Lower-cases one code unit at a time so that match offsets stay valid.
+  function lower(text, lang) {
+    let out = "";
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === "’" || ch === "‘") { out += "'"; continue; }
+      const low = ch.toLocaleLowerCase(lang === "tr" ? "tr" : "en");
+      out += low.length === 1 ? low : ch === "İ" ? "i" : ch;
+    }
+    return out;
+  }
+
+  const words = (text) => text.match(/[\p{L}\p{M}\p{N}]+(?:['’.,-][\p{L}\p{M}\p{N}]+)*/gu) || [];
+
+  function detectLanguage(text) {
+    const tokens = words(text.toLocaleLowerCase("tr"));
+    const count = (list) => tokens.filter((t) => list.includes(t)).length;
+    const turkish = count(["ve", "bir", "bu", "için", "ile", "olarak", "da", "de", "çok", "daha"]) +
+      (text.match(/[çğışöüÇĞİŞÖÜ]/g) || []).length / 4;
+    const english = words(text.toLowerCase())
+      .filter((t) => ["the", "and", "of", "to", "is", "in", "that", "it", "was", "for"].includes(t)).length;
+    return turkish > english ? "tr" : "en";
+  }
+
+  /* ---------- Sentence splitter ---------- */
+  // Abbreviations that never end a sentence.
+  const NEVER_END = new Set(("dr prof doç yrd öğr arş gör uzm av müh sn alb yzb örn bkz krş çev ed haz " +
+    "mr mrs ms mx sr jr st mt e.g i.e cf viz vs fig figs eq approx dept inc ltd m.ö m.s t.c u.s u.k").split(" "));
+  // Abbreviations that end a sentence only when a capitalised word follows.
+  const MAY_END = new Set("vb vs. vd etc al a.m p.m yy".split(" "));
+  // Abbreviations that are followed by a number.
+  const BEFORE_NUMBER = new Set("no s p pp vol ch sec mad md".split(" "));
+
+  // Turkish ordinals before a capitalised noun: "19. Yüzyılda", "5. Kat", "3. Uluslararası".
+  const ORDINAL_NOUN = new RegExp("^(?:yüzyıl|yıl|gün|hafta|dönem|kat|sınıf|bölüm|kısım|madde|sayfa|cilt|baskı|sıra|cadde|sokak|daire|bölge|" +
+    "şube|grup|tur|lig|kongre|sempozyum|konferans|çalıştay|uluslararası|ulusal|dünya|asliye|ağır|noter|ordu)" +
+    "(?:l[ae]r)?(?:[ıiuü]|s[ıiuü])?(?:n?[ıiuü]n|n?[dt][ae]n?|[ny]?[aeıiuü])?(?:ki)?$", "u");
+
+  function periodEndsSentence(text, dot, next, lang) {
+    const before = text.slice(Math.max(0, dot - 20), dot);
+    const token = (before.match(/[\p{L}\p{N}.]+$/u) || [""])[0];
+    const key = token.toLocaleLowerCase("tr").replace(/ı/g, "i");
+    const plain = token.toLocaleLowerCase("tr");
+    const has = (set) => set.has(plain) || set.has(key) || set.has(token.toLowerCase());
+    const firstChar = (next.match(/[\p{L}\p{N}]/u) || [""])[0];
+
+    if (firstChar && /\p{Ll}/u.test(firstChar)) return false;          // "19. yüzyılda", "approx. five"
+    if (has(NEVER_END)) return false;
+    if (has(BEFORE_NUMBER) && /^\s*\d/.test(next)) return false;
+    if (has(MAY_END) && /^\s*[(\[,;:\d]/.test(next)) return false;    // "et al. (2020)"
+    if (lang === "tr" && /^\d{1,3}$/.test(token) && ORDINAL_NOUN.test((words(next)[0] || "").toLocaleLowerCase("tr"))) return false;
+    if (/^\p{Lu}$/u.test(token)) return false;                        // initials: "J. K. Rowling"
+    if (lang === "tr" && /^(II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XIX|XX|XXI)$/.test(token)) return false;
+    return true;
+  }
+
+  // The line length that carries most of the text. In hard-wrapped text it is the wrap width, so a line
+  // well below it ended on purpose (heading or end of paragraph) and any other line was only wrapped.
+  function typicalLineLength(lines) {
+    const lengths = lines.map((line) => line.trim().length).sort((a, b) => a - b);
+    const half = lengths.reduce((sum, n) => sum + n, 0) / 2;
+    let covered = 0;
+    return lengths.find((n) => (covered += n) >= half) || 0;
+  }
+  const isShortLine = (line, typical) => line.trim().length < typical * 0.7;
+
+  // Returns [{start, end, text}] with offsets into the original string.
+  function splitSentences(text, lang) {
+    const cuts = [];
+    const end = /[.!?…]+["'”’»)\]]*/g;
+    let m;
+    while ((m = end.exec(text))) {
+      const after = m.index + m[0].length;
+      const next = text.slice(after, after + 40);
+      if (next && !/^\s/.test(next)) continue;                          // 3.5, example.com
+      if (m[0][0] === "." && m[0][1] !== "." && !periodEndsSentence(text, m.index, next, lang)) continue;
+      if (/[!?…]|\.\./.test(m[0]) && /^\s+\p{Ll}/u.test(next)) continue;
+      cuts.push(after);
+    }
+    // Blank lines, list items and short headings also separate sentences.
+    const breaks = /\n/g;
+    const typical = typicalLineLength(text.split("\n"));
+    while ((m = breaks.exec(text))) {
+      const previous = text.slice(text.lastIndexOf("\n", m.index - 1) + 1, m.index).trim();
+      const following = text.slice(m.index + 1, m.index + 80);
+      const blank = /^[ \t\r]*\n/.test(following);
+      const listItem = /^[ \t]*([-*•]|\d+[.)])\s/.test(following);
+      const heading = previous.length > 0 && previous.length < 60 && isShortLine(previous, typical) && !/[,;:]$/.test(previous) && /^[ \t]*\p{Lu}/u.test(following);
+      if (blank || listItem || heading) cuts.push(m.index);
+    }
+    cuts.push(text.length);
+
+    const sentences = [];
+    let start = 0;
+    for (const cut of [...new Set(cuts)].sort((a, b) => a - b)) {
+      const raw = text.slice(start, cut);
+      const trimmed = raw.trim();
+      if (/[\p{L}\p{N}]/u.test(trimmed)) {
+        const from = start + raw.indexOf(trimmed);
+        sentences.push({ start: from, end: from + trimmed.length, text: trimmed });
+      }
+      start = cut;
+    }
+    return sentences;
+  }
+
+  /* ---------- Metrics ---------- */
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+
+  function burstiness(lengths) {
+    if (!lengths.length) return { mean: 0, sd: 0, cv: 0 };
+    const avg = mean(lengths);
+    const sd = Math.sqrt(mean(lengths.map((v) => (v - avg) ** 2)));
+    return { mean: avg, sd, cv: avg ? sd / avg : 0 };
+  }
+
+  const ttr = (tokens) => (tokens.length ? new Set(tokens).size / tokens.length : 0);
+
+  // Moving-average TTR: comparable across texts of different length.
+  function movingTtr(tokens) {
+    if (tokens.length <= DIVERSITY_WINDOW) return ttr(tokens);
+    const values = [];
+    for (let i = 0; i + DIVERSITY_WINDOW <= tokens.length; i++) values.push(ttr(tokens.slice(i, i + DIVERSITY_WINDOW)));
+    return mean(values);
+  }
+
+  function findPhrases(sentence, lang) {
+    const haystack = lower(sentence, lang);
+    const found = [];
+    for (const p of PATTERNS[lang]) {
+      p.regex.lastIndex = 0;
+      let m;
+      while ((m = p.regex.exec(haystack))) {
+        found.push({ start: m.index, end: m.index + m[0].length, category: p.category, weight: p.weight, rule: p.rule,
+          text: sentence.slice(m.index, m.index + m[0].length) });
+      }
+    }
+    // Longest match wins when two phrases overlap.
+    found.sort((a, b) => (b.end - b.start) - (a.end - a.start));
+    return found.filter((f, i) => !found.slice(0, i).some((g) => f.start < g.end && g.start < f.end))
+      .sort((a, b) => a.start - b.start);
+  }
+
+  const LONG_SENTENCE = 30;  // words
+  const UNIFORM_SPLIT = 12;  // an evenly paced sentence is split only from this length on
+  const MIN_CLAUSE = 4;
+  const EN_SUBORDINATE = /\b(?:if|when|whenever|while|although|though|because|since|unless|until|whether|after|before|as|that|which|who|both|either|neither)\b/i;
+  // The clause ends in a clearly finite verb. The bare past tense is left out: "hayatı" and "kendi" look the same.
+  const TR_FINITE = /\p{L}{3,}(?:[dt][ıiuü]r|yor)(?:l[ae]r)?(?<!takdir)$/u;
+
+  // Splits one sentence in two at a clause boundary that is safe on both sides, or returns null.
+  function splitClauses(sentence, lang) {
+    const enclosed = [...sentence.matchAll(/"[^"]*"|“[^”]*”|«[^»]*»|\([^)]*\)/g)].map((m) => [m.index, m.index + m[0].length]);
+    const boundaries = lang === "tr"
+      ? /;\s+(?:ve\s+)?|,?\s+ve\s+|,\s+(?=(?:ancak|fakat|ama|oysa)\s)/g
+      : /;\s+(?:and\s+)?|,\s+and\s+(?=(?:it|they|we|he|she|this|these|there)\s)|,\s+(?=(?:but|so)\s+(?:it|they|we|he|she|this|these|there)\s)/g;
+    const total = words(sentence).length;
+    const semicolons = sentence.split(";").length - 1;
+    let best = null;
+    for (const m of sentence.matchAll(boundaries)) {
+      const left = sentence.slice(0, m.index);
+      const right = sentence.slice(m.index + m[0].length);
+      const count = words(left).length;
+      if (count < MIN_CLAUSE || words(right).length < MIN_CLAUSE) continue;
+      if (enclosed.some(([from, end]) => m.index > from && m.index < end)) continue;
+      const list = m[0][0] === ";" && (semicolons > 1 || left.includes(":"));
+      const complete = lang === "tr" ? TR_FINITE.test(left) : !EN_SUBORDINATE.test(left);
+      if (list || !complete) continue;
+      const distance = Math.abs(count - total / 2);
+      if (!best || distance < best.distance) best = { distance, text: `${left}. ${capitalize(right, lang)}` };
+    }
+    return best && best.text;
+  }
+
+  // Upper-cases the first letter, skipping list markers and opening quotes.
+  const capitalize = (text, lang) =>
+    text.replace(/^(\P{L}*)(\p{Ll})/u, (_, before, letter) => before + letter.toLocaleUpperCase(lang));
+
+  // Applies the revision rules to one sentence. `text` is null when nothing can be changed safely;
+  // `manual` lists the flagged phrases that are left to the writer.
+  function suggest(sentence, phrases, lang, uniform) {
+    const quotes = [...sentence.matchAll(/"[^"]*"|“[^”]*”|«[^»]*»/g)].map((m) => [m.index, m.index + m[0].length]);
+    const manual = [];
+    let out = "";
+    let cursor = 0;
+    for (const p of phrases) {
+      out += sentence.slice(cursor, p.start);
+      cursor = p.start;
+      const { to, start, tail } = p.rule || {};
+      const rest = sentence.slice(p.end);
+      const removed = tail ? rest.match(tail) : [""];
+      const atStart = /^\s*(?:\d+[.)]|[-*•])?[\s"“”'‘’«(]*$/.test(out);
+      const quoted = quotes.some(([from, end]) => p.start >= from && p.end <= end); // never rewrite a quotation
+      const replacement = typeof to === "function" ? to(lower(p.text, lang)) : to ?? null;
+      if (replacement === null || quoted || !removed || (start && !atStart)) {
+        manual.push(p.text);
+        continue;
+      }
+      out += replacement;
+      cursor = p.end + removed[0].length;
+      if (!replacement) cursor += sentence.slice(cursor).match(/^\s*/)[0].length;
+    }
+    out += sentence.slice(cursor);
+    if (/^\P{L}*\p{Lu}/u.test(sentence)) {
+      out = capitalize(out, lang);
+    }
+    const length = words(out).length;
+    const parts = length > LONG_SENTENCE || (uniform && length >= UNIFORM_SPLIT) ? splitClauses(out, lang) : null;
+    out = parts ?? out;
+    const usable = out !== sentence && length > 1;
+    return { text: usable ? out : null, split: usable && !!parts, manual: usable ? manual : phrases.map((p) => p.text) };
+  }
+
+  const levelOf = (score, medium, high) => (score >= high ? "high" : score >= medium ? "medium" : "low");
+
+  // Whole-number share of each level. Largest remainders are rounded up so the total is always 100.
+  function distribution(sentences) {
+    const shares = ["low", "medium", "high"].map((level) => {
+      const exact = sentences.length ? (100 * sentences.filter((s) => s.level === level).length) / sentences.length : 0;
+      return { level, exact, percent: Math.floor(exact) };
+    });
+    const missing = sentences.length ? 100 - shares.reduce((sum, s) => sum + s.percent, 0) : 0;
+    [...shares].sort((a, b) => (b.exact - b.percent) - (a.exact - a.percent))
+      .slice(0, missing).forEach((s) => { s.percent++; });
+    return shares;
+  }
+
+  /* ---------- Overused words ---------- */
+  const STOPWORDS = {
+    tr: new Set(("acaba altı ama ancak artık asla aslında az bana bazı belki ben benim beri beş bile bir biraz birçok biri birkaç birlikte biz bize bizim bu buna bunda bundan bunlar bunları bunların bunu bunun burada bütün " +
+      "çok çünkü da daha de defa değil diğer diye dolayı dört edecek eden eder edilen edilir edilmektedir edilmiş edilmiştir ediyor ek en etmek etmektedir etmiş etmiştir etti ettiği fakat gibi göre hangi hatta hem henüz hep hepsi her herhangi hiç hiçbir " +
+      "için iki ile ilgili ise işte itibaren kadar karşı kendi kendine kendisi ki kim kimse mı mi mu mü nasıl ne neden nedenle nerede niçin niye o olan olanlar olarak oldu olduğu olduğunu olduğundan olduklarını olması olmasını olmak olmaktadır olmayan olmuş olmuştur olsa olsun olup olur on ona ondan onlar onların onu onun oysa öyle " +
+      "önce sadece sahip sana sen siz son sonra şey şeyler şimdi şu şunu tarafından tüm üç üzere üzerinde üzerine var vardır ve veya ya yalnızca yani yapılan yapmak yedi yer yine yok zaman zaten arasında arasındaki içinde içerisinde bunlardan böyle böylece şekilde sırasında olabilir biridir").split(" ")),
+    en: new Set(("a about above after again against all also although am an and any are aren't as at be because been before being below between both but by can can't cannot could couldn't did didn't do does doesn't doing don't down during each either etc even ever every few for from further get got had hadn't has hasn't have haven't having he her here hers him himself his how however i if in into is isn't it its itself just least less let like made make many may me might more most much must my myself neither no nor not now of off often on once one only onto or other others our ours out over own per rather same she should shouldn't since so some still such than that the their theirs them themselves then there these they this those through thus to too two under until up upon us use used using very via was wasn't we well were weren't what when where whether which while who whom whose why will with within without won't would wouldn't yet you your yours").split(" ")),
+  };
+  const MAX_FREQUENT = 8;
+
+  // The most repeated words and two-word phrases without stopwords: [{term, count}].
+  function frequentTerms(sentences, lang) {
+    const total = new Map();
+    const forms = new Map(); // first spelling seen, to keep acronyms readable
+    let size = 0;
+    const add = (key, form) => {
+      total.set(key, (total.get(key) || 0) + 1);
+      if (!forms.has(key)) forms.set(key, /^\p{Lu}{2,}$/u.test(form) ? form : key);
+    };
+    for (const sentence of sentences) {
+      let previous = null;
+      for (const word of words(sentence.text)) {
+        size++;
+        const lowered = lower(word, lang);
+        const stem = lowered.replace(lang === "tr" ? /'.*$/ : /'s$/, ""); // "Ankara'da" counts as "ankara"
+        const skip = stem.length < 3 || !/^[\p{L}'-]+$/u.test(stem) || STOPWORDS[lang].has(lowered) || STOPWORDS[lang].has(stem);
+        const form = word.slice(0, stem.length);
+        if (!skip) {
+          add(stem, form);
+          if (previous) add(`${previous} ${stem}`, "");
+        }
+        previous = skip ? null : stem;
+      }
+    }
+    const least = size >= 200 ? 3 : 2;
+    const ranked = [...total].filter(([, count]) => count >= least)
+      .sort(([a, m], [b, n]) => n - m || b.split(" ").length - a.split(" ").length || a.localeCompare(b, lang));
+    const chosen = [];
+    for (const [key, count] of ranked) {
+      if (chosen.length === MAX_FREQUENT) break;
+      // A word that only occurs inside an equally frequent phrase adds nothing.
+      if (chosen.some((c) => c.count === count && c.key.split(" ").includes(key))) continue;
+      chosen.push({ key, count });
+    }
+    return chosen.map(({ key, count }) => ({ term: forms.get(key), count }));
+  }
+
+  const WORDS_PER_MINUTE = 200;
+
+  /* ---------- Five signals ----------
+     Each one gives a value from 0 (natural) to 1 (typical of AI-style text); the overall score is their weighted mean. */
+  const SIGNAL_WEIGHTS = { phrases: 0.5, rhythm: 0.2, passive: 0.12, lexical: 0.1, starters: 0.08 };
+  const SIGNAL_OF = { closing: "phrases", transition: "phrases", opener: "phrases", inflated: "phrases", filler: "phrases", vague: "phrases", hedge: "phrases",
+    passive: "passive", repeatedOpener: "starters", connectorRun: "starters", uniform: "rhythm", uniformParagraph: "rhythm", lexical: "lexical" };
+  const MIN_PARAGRAPH = 20;  // words; shorter paragraphs and list items do not count for the paragraph rhythm
+
+  // Turkish verbs whose own stem ends in -n or -l, so the ending is not a passive one.
+  const TR_ACTIVE = new Set(("kullan kazan inan dayan uzan davran uyan güven öğren beğen özen düşün sun savun sakın dokun edin geçin ilgilen yararlan faydalan kaçın katıl yanıl bayıl " +
+    "bil sil gül bul böl üzül eğil sarıl ayrıl dön yan in bin sön don kaynaklan sonuçlan hoşlan evlen dinlen hastalan güçlen canlan yaşlan üstlen seslen dolan övün gücen değil yeşil dahil kon tüken").split(" "));
+  const TR_TENSE = "(?:m[ıiuü]ş(?:t[ıiuü]r?)?|m[ae]kt[ae](?:d[ıi]r|yd[ıi])?|m[ae]l[ıi](?:d[ıi]r)?|[ae]b[ıi]l(?:ir|m[ae]kt[ae]d[ıi]r|miştir)|[ae]c[ae]k(?:t[ıi]r)?|[ıiuü]yor(?:du)?)";
+  const TR_PASSIVE = new RegExp(`^(\\p{L}*(?:[ıiuü]l|[aeıioöuü]n))(?:l[ae]r)?(?:${TR_TENSE})(?:l[ae]r)?$`, "u");
+  const TR_PASSIVE_L = /^(\p{L}{2,}[ıiuü]l)(?:d[ıiuü]|[ıiuü]r)$/u; // the short tenses are only clear after -l
+  const TR_IMPERSONAL = /^(?:gerekmektedir|gerekir|gereklidir|mümkündür)$/;
+  const EN_PASSIVE = new RegExp("\\b(?:is|are|was|were|be|been|being)\\s+(?:(?:\\w+ly|not|also|often|still|never|always|then)\\s+){0,2}(" +
+    "shown|seen|known|found|made|given|taken|held|done|written|built|sent|kept|brought|thought|understood|drawn|led|chosen|said|paid|taught|told|driven|" +
+    "(?!(?:interested|tired|excited|bored|worried|married|supposed|concerned|limited|detailed|experienced|skilled|crowded|pleased|scared|surprised|confused|indeed|need)\\b)\\w{2,}ed)\\b", "i");
+
+  // The passive or impersonal predicate of a sentence, or null. In Turkish it is the last word before any citation.
+  function passiveForm(sentence, lang) {
+    if (lang === "en") return sentence.match(EN_PASSIVE)?.[0] ?? null;
+    const last = words(sentence.replace(/\s*\([^()]*\)\s*[.!?…]*\s*$/, "")).at(-1) || "";
+    const verb = lower(last, lang);
+    const stem = (verb.match(TR_PASSIVE) || verb.match(TR_PASSIVE_L))?.[1];
+    return (stem && !TR_ACTIVE.has(stem)) || TR_IMPERSONAL.test(verb) ? last : null;
+  }
+
+  // Groups consecutive sentences into paragraphs: a blank line, or a line break after a finished sentence, starts a new one.
+  function paragraphsOf(sentences, text) {
+    const groups = [];
+    sentences.forEach((s, i) => {
+      const gap = i ? text.slice(sentences[i - 1].end, s.start) : "\n\n";
+      if (/\n[ \t]*\n/.test(gap) || (gap.includes("\n") && /[.!?…]["'”’»)\]]*$/.test(sentences[i - 1].text))) groups.push([]);
+      groups.at(-1).push(s);
+    });
+    return groups.map((list) => ({ first: list[0], length: list.reduce((sum, s) => sum + s.length, 0) })).filter((p) => p.length >= MIN_PARAGRAPH);
+  }
+
+  // excluded: [[from, to]] ranges that are shown but neither scored nor rewritten (headings, references, table data).
+  function analyze(input, requested = "auto", excluded = []) {
+    const text = input.slice(0, MAX_CHARS).replace(/\r\n?/g, "\n");
+    const isExcluded = (at) => excluded.some(([from, to]) => at >= from && at < to);
+    let prose = "";
+    let position = 0;
+    for (const [from, to] of excluded) { prose += text.slice(position, from) + "\n"; position = to; }
+    prose += text.slice(position);
+    const lang = requested === "auto" ? detectLanguage(prose) : requested;
+    const sentences = splitSentences(text, lang).filter((s) => !isExcluded(s.start)).map((s) => ({ ...s, length: words(s.text).length }));
+    const tokens = words(lower(prose, lang));
+    const lengths = sentences.map((s) => s.length);
+    const spread = burstiness(lengths);
+    const diversity = movingTtr(tokens);
+    const enough = sentences.length >= 3 && tokens.length >= 40; // too little text gives no score at all
+    const frequent = frequentTerms(sentences, lang);
+    const opener = (s) => words(lower(s.text, lang))[0];
+
+    // First pass: what each sentence contains.
+    sentences.forEach((s, i) => {
+      s.phrases = findPhrases(s.text, lang);
+      s.passive = passiveForm(s.text, lang);
+      const first = s.phrases[0];
+      s.connector = first && ["transition", "closing"].includes(first.category) && !/[\p{L}\p{N}]/u.test(s.text.slice(0, first.start)) ? first.text : null;
+      const previous = sentences[i - 1];
+      s.repeats = !previous || s.length <= 4 ? null
+        : opener(s) === opener(previous) ? { type: "repeatedOpener", word: words(s.text)[0] }
+        : s.connector && previous.connector ? { type: "connectorRun", word: s.connector, previous: previous.connector } : null;
+    });
+
+    // Second pass: how strong each signal is in the whole text. A signal without enough data stays null.
+    const paragraphs = paragraphsOf(sentences, text);
+    const paragraphSpread = burstiness(paragraphs.map((p) => p.length));
+    const uniformDocument = sentences.length >= 4 && spread.cv < 0.35;
+    const uniformParagraphs = paragraphs.length >= 3 && paragraphSpread.cv < 0.2;
+    const share = (test) => sentences.filter(test).length / Math.max(1, sentences.length);
+    const passiveShare = share((s) => s.passive);
+    const passiveLimit = lang === "tr" ? 0.4 : 0.25; // Turkish academic prose uses more passives
+    const densePassive = sentences.length >= 4 && passiveShare > passiveLimit;
+    const range = lang === "tr" ? [0.76, 0.9] : [0.68, 0.82];
+    const values = {
+      phrases: enough ? clamp(mean(sentences.map((s) => Math.min(1, s.phrases.reduce((a, p) => a + p.weight, 0) / 2))) / 0.45) : null,
+      rhythm: null,
+      passive: sentences.length >= 4 ? clamp((passiveShare - passiveLimit) / 0.45) : null,
+      lexical: tokens.length >= DIVERSITY_WINDOW ? clamp((range[1] - diversity) / (range[1] - range[0])) : null,
+      starters: sentences.length >= 4 ? clamp(share((s) => s.repeats) / 0.4) : null,
+    };
+    if (sentences.length >= 4) {
+      const sentenceRhythm = clamp((0.55 - spread.cv) / 0.4);
+      values.rhythm = paragraphs.length < 3 ? sentenceRhythm : 0.7 * sentenceRhythm + 0.3 * clamp((0.35 - paragraphSpread.cv) / 0.3);
+    }
+    const overused = values.lexical >= 0.5 ? frequent.filter((f) => f.count >= 3).slice(0, 3).map((f) => ({ term: f.term, key: ` ${lower(f.term, lang)} ` })) : [];
+
+    // Third pass: the score of each sentence and the reasons behind it.
+    sentences.forEach((s, i) => {
+      s.reasons = s.phrases.map((p) => ({ type: p.category, phrase: p.text }));
+      let score = Math.min(75, s.phrases.reduce((sum, p) => sum + (p.weight === 2 ? 45 : 25), 0));
+      const flag = (points, reason) => { score += points; s.reasons.push(reason); };
+      const similar = (o) => o && Math.abs(o.length - s.length) <= Math.max(2, s.length * 0.2);
+      if (uniformDocument && (similar(sentences[i - 1]) || similar(sentences[i + 1]))) flag(20, { type: "uniform", words: s.length });
+      const paragraph = uniformParagraphs && paragraphs.find((p) => p.first === s);
+      if (paragraph) flag(10, { type: "uniformParagraph", words: paragraph.length });
+      if (densePassive && s.passive) flag(15, { type: "passive", phrase: s.passive, share: Math.round(100 * passiveShare) });
+      if (s.repeats) flag(10, s.repeats);
+      const plain = overused.length ? ` ${words(lower(s.text, lang)).map((w) => w.replace(lang === "tr" ? /'.*$/ : /'s$/, "")).join(" ")} ` : "";
+      const term = overused.find((o) => plain.includes(o.key));
+      if (term) flag(10, { type: "lexical", word: term.term });
+      if (s.length > LONG_SENTENCE) s.reasons.push({ type: "long", words: s.length }); // advice only
+      s.reasons.forEach((reason) => { reason.signal = SIGNAL_OF[reason.type] || null; });
+      s.suggestion = suggest(s.text, s.phrases, lang, s.reasons.some((reason) => reason.type === "uniform"));
+      s.score = Math.min(100, score);
+      s.level = levelOf(s.score, 25, 55);
+    });
+
+    const signals = Object.entries(SIGNAL_WEIGHTS).map(([key, weight]) => ({ key, weight, value: values[key] }));
+    let score = null;
+    if (enough) {
+      const known = signals.filter((signal) => signal.value !== null);
+      const total = known.reduce((sum, { weight }) => sum + weight, 0);
+      score = Math.round((100 * known.reduce((sum, { value, weight }) => sum + value * weight, 0)) / total);
+    }
+
+    const wordCount = words(text).length;
+    return { text, lang, sentences, wordCount,
+      readingMinutes: Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE)),
+      longSentences: sentences.filter((s) => s.length > LONG_SENTENCE).length,
+      frequent, sentenceCount: sentences.length, burstiness: spread, ttr: diversity,
+      signals, passiveShare, repeatedStarts: sentences.filter((s) => s.repeats).length,
+      paragraphs: { count: paragraphs.length, cv: paragraphSpread.cv }, score, level: score === null ? null : levelOf(score, 35, 65),
+      truncated: input.length > MAX_CHARS };
+  }
+
+  return { MAX_CHARS, analyze, distribution, splitSentences, detectLanguage, burstiness, findPhrases, passiveForm, words };
+})();
+</script>
+
+<!-- Document extraction. Third-party parsers run in a throwaway sandboxed frame with an opaque
+     origin: they receive the chosen file only and cannot read this page or its text. -->
+<script id="extract">
+"use strict";
+const Extractor = (() => {
+  const MAX_BYTES = 10 * 1024 * 1024;
+  const MAX_PAGES = 500;
+  const MAX_PDF_CHARS = 1000000;
+  const LOAD_TIMEOUT_MS = 60000;
+  const PARSE_TIMEOUT_MS = 60000;
+  const CDN = "https://cdn.jsdelivr.net/npm/";
+
+  const LIBRARIES = {
+    pdf: [
+      { src: CDN + "pdfjs-dist@6.2.108/legacy/build/pdf.worker.min.mjs", module: true,
+        integrity: "sha256-vA0biOoLZhlrHTalisJDxtkq3+clYk4qn904G9+O9DQ=" },
+      { src: CDN + "pdfjs-dist@6.2.108/legacy/build/pdf.min.mjs", module: true,
+        integrity: "sha256-n6sMkQvxSEg1xcKuto9+s9/Of560NaAEUmxa+G1wiQw=" },
+    ],
+    docx: [{ src: CDN + "mammoth@1.13.1/mammoth.browser.min.js",
+      integrity: "sha256-dm0TCrH+7UE5HKNArIgPBEUmiNQ11paFm54vXIu7wQ4=" }],
+  };
+
+  // Runs inside the sandbox. It must not reference anything from this page.
+  function frameMain(maxPages, maxChars) {
+    const send = (message) => parent.postMessage(message, "*");
+
+    // Reads lines with their position, size and bold/italic runs; DocModel.fromPdfLines rebuilds the structure.
+    async function readPdf(data) {
+      const task = window.pdfjsLib.getDocument({ data, disableFontFace: true, useSystemFonts: false });
+      try {
+        const doc = await task.promise;
+        const fonts = {};
+        const lines = [];
+        let size = 0;
+        let n = 1;
+        for (; n <= Math.min(doc.numPages, maxPages) && size <= maxChars; n++) {
+          const page = await doc.getPage(n);
+          const items = (await page.getTextContent()).items.filter((item) => "str" in item);
+          // Font names are only known after the page's drawing instructions are read, once per new font.
+          if (items.some((item) => item.str.trim() && !fonts[item.fontName])) {
+            try { await page.getOperatorList(); } catch { /* the text itself is still usable */ }
+            for (const { fontName } of items) {
+              if (fonts[fontName]) continue;
+              const font = page.commonObjs.has(fontName) ? page.commonObjs.get(fontName) : {};
+              fonts[fontName] = { b: !!(font.bold || font.black) || /bold|black|heavy/i.test(font.name), i: !!font.italic || /italic|oblique/i.test(font.name) };
+            }
+          }
+          const [left, , right] = page.view;
+          let line = null;
+          for (const item of items) {
+            const x = item.transform[4];
+            const y = item.transform[5];
+            if (item.str) {
+              const height = item.height || Math.hypot(item.transform[2], item.transform[3]);
+              if (!line || Math.abs(line.y - y) > Math.max(2, line.h * 0.6)) {
+                lines.push(line = { runs: [], x, end: x, y, h: height, page: n, left, right });
+              }
+              if (item.str.trim()) {
+                line.h = Math.max(line.h, height);
+                // A wide gap inside a line, other than after a list number, means table cells.
+                if (line.filled > 2 && x - line.last > line.h * 2.5) line.row = true;
+                line.last = x + item.width;
+                line.filled = (line.filled || 0) + item.str.trim().length;
+              }
+              line.x = Math.min(line.x, x);
+              line.end = Math.max(line.end, x + item.width);
+              line.runs.push({ text: item.str, ...(item.str.trim() ? fonts[item.fontName] : {}) });
+              size += item.str.length;
+            }
+            if (item.hasEOL) line = null;
+          }
+          page.cleanup();
+        }
+        return { lines, cut: n <= doc.numPages };
+      } finally {
+        await task.destroy();
+      }
+    }
+
+    // Many papers format headings by hand (bold, centered) instead of using heading styles, and Mammoth
+    // does not report alignment. Such paragraphs get the heading style that APA 7 gives this look.
+    function markHeadings(document) {
+      const runsOf = (element) => (element.type === "run" ? [element] : (element.children || []).flatMap(runsOf));
+      const textOf = (element) => (element.type === "text" ? element.value : (element.children || []).map(textOf).join(""));
+      return { ...document, children: document.children.map((paragraph) => {
+        if (paragraph.type !== "paragraph" || paragraph.numbering || !/^(?:normal.*|body text.*)?$/i.test(paragraph.styleName || "")) return paragraph;
+        const text = textOf(paragraph).trim();
+        const runs = runsOf(paragraph).filter((run) => textOf(run).trim());
+        const heading = runs.length && runs.every((run) => run.isBold) && /\p{L}/u.test(text) && text.split(/\s+/).length <= 15
+          && !/[.!?…:;,]$/.test(text) && !/^(?:tablo|table|şekil|figure|resim|grafik)\s*\d/i.test(text);
+        if (!heading) return paragraph;
+        const main = paragraph.alignment === "center" || /^(?:kaynakça|kaynaklar|references|bibliography)$/i.test(text);
+        const level = main ? 1 : runs.every((run) => run.isItalic) ? 3 : 2;
+        return { ...paragraph, styleId: "Heading" + level, styleName: "heading " + level };
+      }) };
+    }
+
+    async function readDocx(data) {
+      const result = await window.mammoth.convertToHtml({ arrayBuffer: data }, {
+        externalFileAccess: false,
+        transformDocument: markHeadings,
+        styleMap: ["u => u", "p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => h2:fresh"],
+        convertImage: window.mammoth.images.imgElement(async () => ({ src: "" })), // images are counted, not copied
+      });
+      return { html: result.value, cut: false };
+    }
+
+    addEventListener("message", async (event) => {
+      if (event.source !== parent) return;
+      const { kind, data } = event.data;
+      if (kind === "pdf" ? !(window.pdfjsLib && window.pdfjsWorker) : !window.mammoth) return send({ error: "library" });
+      try {
+        send(await (kind === "pdf" ? readPdf(data) : readDocx(data)));
+      } catch (error) {
+        send({ error: error && error.name === "PasswordException" ? "password" : "corrupt" });
+      }
+    });
+    addEventListener("load", () => send({ ready: true }));
+  }
+
+  function frameDocument(kind) {
+    const tags = LIBRARIES[kind].map((lib) => "<script src=\"" + lib.src + "\"" +
+      (lib.module ? " type=\"module\"" : "") + (lib.integrity ? " integrity=\"" + lib.integrity + "\"" : "") +
+      " crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\"><\/script>").join("");
+    return "<!doctype html><meta charset=\"utf-8\"><script>(" + frameMain + ")(" + MAX_PAGES + "," +
+      MAX_PDF_CHARS + ")<\/script>" + tags;
+  }
+
+  const fail = (code) => Object.assign(new Error(code), { code });
+  let cancelCurrent = () => {};
+
+  function runInSandbox(kind, data) {
+    return new Promise((resolve, reject) => {
+      const frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-scripts"); // never add allow-same-origin
+      frame.hidden = true;
+      let timer = setTimeout(() => finish(fail("library")), LOAD_TIMEOUT_MS);
+
+      function finish(error, value) {
+        clearTimeout(timer);
+        removeEventListener("message", onMessage);
+        frame.remove();
+        if (error) reject(error); else resolve(value);
+      }
+      function onMessage(event) {
+        if (event.source !== frame.contentWindow || !event.data) return;
+        const message = event.data;
+        if (message.ready) {
+          clearTimeout(timer);
+          timer = setTimeout(() => finish(fail("timeout")), PARSE_TIMEOUT_MS);
+          frame.contentWindow.postMessage({ kind, data }, "*", [data]);
+        } else if (typeof message.error === "string") {
+          finish(fail(message.error));
+        } else if (Array.isArray(message.lines) || typeof message.html === "string") {
+          finish(null, message);
+        }
+      }
+
+      cancelCurrent = () => finish(fail("cancelled"));
+      addEventListener("message", onMessage);
+      frame.srcdoc = frameDocument(kind);
+      document.body.append(frame);
+    });
+  }
+
+  function decodeText(buffer) {
+    const bytes = new Uint8Array(buffer);
+    if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      return new TextDecoder("windows-1254").decode(bytes); // older Turkish Windows files
+    }
+  }
+
+  const readFile = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(fail("read"));
+    reader.readAsArrayBuffer(file);
+  });
+
+  // Checks the real file signature before any library is downloaded.
+  function checkSignature(kind, buffer) {
+    const head = String.fromCharCode(...new Uint8Array(buffer, 0, Math.min(1024, buffer.byteLength)));
+    if (kind === "pdf" && !head.includes("%PDF-")) throw fail("corrupt");
+    if (kind === "docx") {
+      if (head.startsWith("\xD0\xCF\x11\xE0")) throw fail("password"); // encrypted or legacy Office file
+      if (!head.startsWith("PK\x03\x04")) throw fail("corrupt");
+    }
+  }
+
+  // Resolves to {text, truncated} for TXT and {blocks, images, truncated} for PDF and DOCX; rejects with an error that has a `code`.
+  async function extract(file) {
+    const kind = (file.name.match(/\.(txt|pdf|docx)$/i) || [])[1]?.toLowerCase();
+    if (!kind) throw fail("type");
+    if (file.size > MAX_BYTES) throw fail("size");
+    if (!file.size) throw fail("empty");
+
+    let cancelled = false;
+    cancelCurrent = () => { cancelled = true; };
+    const buffer = await readFile(file);
+    if (cancelled) throw fail("cancelled");
+
+    let result;
+    if (kind === "txt") {
+      result = { text: decodeText(buffer), cut: false };
+    } else {
+      checkSignature(kind, buffer);
+      result = await runInSandbox(kind, buffer);
+    }
+
+    if (kind !== "txt") {
+      const model = kind === "docx" ? DocModel.fromHtml(String(result.html)) : DocModel.fromPdfLines(result.lines);
+      if (!model.blocks.length) throw fail(kind === "pdf" ? "scanned" : "noText");
+      return { ...model, truncated: model.truncated || !!result.cut };
+    }
+    const text = result.text.replace(/\r\n?/g, "\n").replace(/\u0000/g, "").normalize("NFC").trim();
+    if (!text) throw fail("noText");
+    return { text: text.slice(0, Engine.MAX_CHARS), truncated: text.length > Engine.MAX_CHARS };
+  }
+
+  return { extract, cancel: () => cancelCurrent() };
+})();
+</script>
+
+<!-- Document model: structure of the text (headings, lists, tables, bold/italic) and its APA 7 rendering.
+     Imported HTML is parsed into an inert document and only allowlisted structure and plain text are copied
+     into the model. No attribute, link, image or unknown tag can reach the page or an exported file. -->
+<script id="document">
+"use strict";
+const DocModel = (() => {
+  /* A leaf is a block of text: {type: "p" | "h" | "li", runs: [{text, b, i, u}], ...}.
+     h: {level}; li: {ordered, depth, index}; any leaf: {style, lang} for report parts, {at} for a fixed offset.
+     A table is {type: "table", rows: [[{header, colspan, rowspan, leaves}]]}. Models are never mutated. */
+  const MAX_TEXT = 1000000;
+  const SEPARATOR = "\n\n"; // a blank line always ends a sentence, so sentences never cross a leaf
+  const TRANSPARENT = new Set(["B", "STRONG", "I", "EM", "U"]);
+  const DROPPED = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "TITLE", "HEAD",
+    "TEXTAREA", "SELECT", "BUTTON", "AUDIO", "VIDEO", "CANVAS"]);
+  const REFERENCES = /^(?:\d+[.)]?\s*)?(?:kaynakça|kaynaklar|kaynakca|references?|reference list|bibliography|works cited)\s*:?$/;
+
+  const isReferencesTitle = (text) => [text.trim().toLocaleLowerCase("tr"), text.trim().toLowerCase()].some((s) => REFERENCES.test(s));
+  const leafText = (leaf) => leaf.runs.map((run) => run.text).join("");
+  const plainLeaf = (text, extra = {}) => ({ type: "p", runs: [{ text }], ...extra });
+  const sameStyle = (a, b) => !a.b === !b.b && !a.i === !b.i && !a.u === !b.u;
+
+  function pushRun(runs, run) {
+    const last = runs.at(-1);
+    if (!run.text) return;
+    if (last && sameStyle(last, run)) runs[runs.length - 1] = { ...last, text: last.text + run.text };
+    else runs.push(run);
+  }
+
+  function trimRuns(runs) {
+    const out = [];
+    runs.forEach((run) => pushRun(out, run));
+    while (out.length && !(out[0] = { ...out[0], text: out[0].text.trimStart() }).text) out.shift();
+    while (out.length && !(out[out.length - 1] = { ...out.at(-1), text: out.at(-1).text.trimEnd() }).text) out.pop();
+    return out;
+  }
+
+  /* ---------- Sanitizer: HTML -> model ---------- */
+  const clean = (text) => text.normalize("NFC").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/[\t\r\n]+/g, " ");
+  const span = (cell, name) => Math.min(100, Math.max(1, parseInt(cell.getAttribute(name), 10) || 1));
+
+  function fromHtml(html) {
+    const root = new DOMParser().parseFromString(html, "text/html").body; // inert: runs no script, loads nothing
+    let images = 0;
+
+    function readBlocks(container, base) {
+      const blocks = [];
+      let runs = [];
+      let shape = base;
+      const flush = () => {
+        const trimmed = trimRuns(runs);
+        runs = [];
+        if (!trimmed.length) return;
+        blocks.push({ ...shape, runs: trimmed });
+        if (shape.type === "li") shape = { type: "p" }; // further paragraphs of the same item
+      };
+      const inBlock = (node, next, format) => {
+        const outer = shape;
+        flush();
+        if (next) shape = next;
+        walk(node, format);
+        flush();
+        if (next) shape = outer;
+      };
+      function readList(node, format, depth) {
+        flush();
+        const outer = shape;
+        let index = 0;
+        for (const item of node.children) {
+          if (item.tagName !== "LI") continue;
+          shape = { type: "li", ordered: node.tagName === "OL", depth, index: ++index };
+          walk(item, format, depth + 1);
+          flush();
+        }
+        shape = outer;
+      }
+      function walk(node, format, depth = 0) {
+        for (const child of node.childNodes) {
+          if (child.nodeType === Node.TEXT_NODE) { runs.push({ ...format, text: clean(child.data) }); continue; }
+          if (child.nodeType !== Node.ELEMENT_NODE) continue;
+          const tag = child.tagName.toUpperCase();
+          if (DROPPED.has(tag)) continue;
+          if (tag === "IMG") images++;
+          else if (tag === "BR") runs.push({ ...format, text: "\n" });
+          else if (TRANSPARENT.has(tag)) {
+            walk(child, { ...format, ...(tag === "B" || tag === "STRONG" ? { b: true } : tag === "U" ? { u: true } : { i: true }) }, depth);
+          } else if (/^H[1-6]$/.test(tag)) inBlock(child, { type: "h", level: Math.min(4, Number(tag[1])) }, format);
+          else if (tag === "P" || tag === "DIV") inBlock(child, null, format);
+          else if (tag === "UL" || tag === "OL") readList(child, format, Math.min(depth, 8));
+          else if (tag === "TABLE") { flush(); blocks.push(readTable(child)); }
+          else if (tag === "A" && child.textContent.trim() === "↑") continue; // footnote back link
+          else walk(child, format, depth); // unknown tag: keep its text, drop the tag
+        }
+      }
+      walk(container, {});
+      flush();
+      return blocks;
+    }
+
+    function readTable(table) {
+      const rows = [...table.rows].map((row) => [...row.cells].map((cell) => ({
+        header: cell.tagName === "TH", colspan: span(cell, "colspan"), rowspan: span(cell, "rowspan"),
+        leaves: readBlocks(cell, { type: "p" }).flatMap((block) => // nested tables are reduced to their text
+          (block.type === "table" ? leavesOf([block]) : [block]).map((leaf) => ({ type: "p", runs: leaf.runs }))),
+      })));
+      const filled = rows.filter((row) => row.length);
+      // Some files mark every row as a header; then only the first one is.
+      if (filled.length > 1 && filled.every((row) => row.every((cell) => cell.header))) {
+        filled.slice(1).flat().forEach((cell) => { cell.header = false; });
+      }
+      return { type: "table", rows: filled };
+    }
+
+    const all = readBlocks(root, { type: "p" }).filter((block) => block.type !== "table" || block.rows.length)
+      .map((block) => (block.type === "p" && isReferencesTitle(leafText(block)) ? { type: "h", level: 1, runs: block.runs } : block))
+      .map((block) => (block.type === "h" ? { ...block, runs: trimRuns(block.runs.map((run) => ({ ...run, b: false }))) } : block)); // headings are bold by style
+    return { ...limit(all), images };
+  }
+
+  // Keeps the leading blocks that fit into MAX_TEXT characters.
+  function limit(all) {
+    const blocks = [];
+    let size = 0;
+    for (const block of all) {
+      size += leavesOf([block]).reduce((sum, leaf) => sum + leafText(leaf).length + SEPARATOR.length, 0);
+      if (size > MAX_TEXT) break;
+      blocks.push(block);
+    }
+    return { blocks, truncated: blocks.length < all.length };
+  }
+
+  /* ---------- Plain text -> model ---------- */
+  // Leaves keep their offsets, so the text itself is never changed. Only a references title is recognized.
+  function fromText(text) {
+    const lines = [...text.matchAll(/[^\n]+/g)].map((m) => ({ at: m.index, text: m[0] })).filter((line) => line.text.trim());
+    const title = lines.findLastIndex((line) => isReferencesTitle(line.text));
+    const blocks = [];
+    let end = 0;
+    lines.forEach((line, index) => {
+      const last = blocks.at(-1);
+      const joined = last && index !== title && (title < 0 || index < title) && /^\n[ \t]*$/.test(text.slice(end, line.at));
+      if (joined) blocks[blocks.length - 1] = plainLeaf(text.slice(last.at, line.at + line.text.length), { at: last.at });
+      else blocks.push(index === title ? { type: "h", level: 1, runs: [{ text: line.text }], at: line.at } : plainLeaf(line.text, { at: line.at }));
+      end = line.at + line.text.length;
+    });
+    return blocks;
+  }
+
+  /* ---------- PDF lines -> model ---------- */
+  // A PDF has no paragraphs or headings, only positioned lines, so the structure is inferred from the layout.
+  const KNOWN_HEADING = /^(?:\d+(?:\.\d+)*[.)]?\s*)?(?:öz|özet|abstract|giriş|introduction|yöntem|metot|materyal ve metot|method|methods|methodology|bulgular|results|findings|tartışma|discussion|sonuç|sonuçlar|conclusion|conclusions|tartışma ve sonuç|sonuç ve öneriler|öneriler|literatür taraması|literature review|teşekkür|acknowledge?ments?|ekler|appendix|appendices)$/;
+  const CAPTION = /^(?:tablo|table|şekil|figure|resim|grafik)\s*\d/i;
+  const ENTRY = /^\p{Lu}[\p{L}'’-]+(?:\s\p{Lu}[\p{L}'’-]+)?,\s+\p{Lu}\./u; // "Yılmaz, A."
+  const PAGE_NUMBER = /^(?:[-–]\s*)?(?:(?:sayfa|page|s\.)\s*)?(?:\d{1,4}|[ivxl]{1,6})(?:\s*(?:\/|of)\s*\d{1,4})?(?:\s*[-–])?$/i;
+  const ENDED = /[.!?…:]["'”’»)\]]*$/;
+
+  const mostCommon = (entries) => { // [[value, weight]] -> value with the largest total weight
+    const totals = new Map();
+    entries.forEach(([value, weight]) => totals.set(value, (totals.get(value) || 0) + weight));
+    return [...totals].reduce((best, entry) => (entry[1] > best[1] ? entry : best), [0, 0])[0];
+  };
+
+  function fromPdfLines(source) {
+    const number = (value) => (Number.isFinite(value) ? value : 0);
+    let lines = source.map((line) => {
+      const runs = trimRuns(line.runs.map((run) => ({ text: clean(String(run.text)), ...(run.b ? { b: true } : {}), ...(run.i ? { i: true } : {}) })));
+      const text = runs.map((run) => run.text).join("");
+      const marked = (key) => runs.every((run) => run[key] || !/[\p{L}\p{N}]/u.test(run.text));
+      return { runs, text, x: number(line.x), end: number(line.end), y: number(line.y), h: Math.round(number(line.h) * 2) / 2,
+        page: number(line.page), row: line.row === true, left: number(line.left), right: number(line.right), bold: marked("b"), italic: marked("i") };
+    }).filter((line) => line.text);
+    lines = withoutPageFurniture(lines);
+    if (!lines.length) return { blocks: [], images: 0, truncated: false };
+
+    const body = mostCommon(lines.map((line) => [line.h, line.text.length]));
+    const boldShare = lines.reduce((sum, line) => sum + (line.bold ? line.text.length : 0), 0) / lines.reduce((sum, line) => sum + line.text.length, 0);
+    const lengths = lines.map((line) => line.end - line.x).sort((a, b) => a - b);
+    const full = lengths[Math.floor(lengths.length * 0.9)];
+    const gaps = lines.slice(1).map((line, i) => [Math.round(lines[i].y - line.y), 1]).filter(([gap], i) => gap > 0 && lines[i].page === lines[i + 1].page);
+    const leading = mostCommon(gaps) || body * 1.2;
+    const lowered = (line) => [line.text.toLocaleLowerCase("tr"), line.text.toLowerCase()];
+    const centered = (line) => Math.abs((line.x + line.end) / 2 - (line.left + line.right) / 2) < 12 && line.end - line.x < full * 0.9;
+
+    const isHeading = (line) => {
+      if (isReferencesTitle(line.text)) return true;
+      if (line.row) return false;
+      if (Engine.words(line.text).length > 20 || !/^(?:\d[\d.)]*\s+)?["“'‘(]?\p{Lu}/u.test(line.text) || /[.;,:]$/.test(line.text) || CAPTION.test(line.text)) return false;
+      return line.h > body * 1.12 || (line.bold && boldShare < 0.4) || lowered(line).some((text) => KNOWN_HEADING.test(text));
+    };
+    lines.forEach((line) => { line.heading = isHeading(line); });
+    // The end of a wrapped heading may start with a lower-case letter; four or more marked lines are a bold paragraph.
+    const sameLook = (a, b) => a && a.h === b.h && a.bold === b.bold && a.italic === b.italic && a.page === b.page && Math.abs(a.y - b.y) < Math.max(leading, b.h * 1.2) * 1.4;
+    lines.forEach((line, i) => {
+      const previous = lines[i - 1];
+      if (previous?.heading && (line.h > body * 1.12 || line.bold) && sameLook(previous, line) && !/^\d/.test(line.text)) line.heading = line.continues = true;
+    });
+    const sizes = [...new Set(lines.filter((line) => line.heading && line.h > body * 1.12).map((line) => line.h))].sort((a, b) => b - a);
+    const levelOf = (line) => {
+      if (isReferencesTitle(line.text)) return 1;
+      if (sizes.includes(line.h)) return Math.min(4, sizes.indexOf(line.h) + 1);
+      if (centered(line) || !line.bold) return 1;
+      return line.italic ? 3 : 2;
+    };
+
+    const blocks = [];
+    let open = null;       // the block that following lines may continue
+    let references = false;
+    let hanging = false;
+    lines.forEach((line, i) => {
+      const previous = lines[i - 1];
+      if (line.heading) {
+        if (line.continues && open?.type === "h") return append(open, line);
+        blocks.push(open = { type: "h", level: levelOf(line), runs: line.runs });
+        references = isReferencesTitle(line.text);
+        const entries = lines.slice(i + 1, i + 40).filter((l) => l.page === line.page);
+        hanging = references && new Set(entries.map((l) => Math.round((l.x - Math.min(...entries.map((e) => e.x))) / 12))).size > 1;
+        return;
+      }
+      const marker = line.text.match(/^(?:([•▪●◦‣*–-])|(\d{1,2})[.)])\s+(?=\S)/u);
+      const last = blocks.at(-1);
+      const index = !marker ? 0 : last?.type === "li" && last.ordered === !!marker[2] ? last.index + 1 : 1;
+      if (marker && !references && (!marker[2] || Number(marker[2]) === index)) {
+        blocks.push(open = { type: "li", ordered: !!marker[2], depth: 0, index, runs: dropStart(line.runs, marker[0].length) });
+        return;
+      }
+      if (open && open.type !== "h" && !startsParagraph(line, previous)) return append(open, line);
+      blocks.push(open = { type: "p", runs: line.runs });
+    });
+
+    function startsParagraph(line, previous) {
+      const samePage = line.page === previous.page && line.y < previous.y;
+      const ended = ENDED.test(previous.text);
+      const indent = line.x - previous.x;
+      if (references) {
+        if (ENTRY.test(line.text) && !/[&,]$/.test(previous.text) && (ended || /\d$|\//.test(previous.text))) return true;
+        return hanging && indent < -12 && samePage;
+      }
+      if (/^\p{Ll}/u.test(line.text) && !ended) return false; // the sentence goes on, also across a page break
+      if (line.row || previous.row) return true;
+      if (samePage && previous.y - line.y > Math.max(leading, line.h) * 1.35) return true;
+      if (CAPTION.test(line.text)) return true;
+      const short = previous.end - previous.x < full * 0.8;
+      if (short && (ended || (/^\p{Lu}/u.test(line.text) && !/[,;-]$/.test(previous.text)))) return true;
+      return ended && indent > 12 && indent < 80; // first-line indent
+    }
+
+    const finished = blocks.map((block) => {
+      const runs = trimRuns(block.type === "h" ? block.runs.map((run) => ({ ...run, b: false, i: false })) : block.runs);
+      return { ...block, runs };
+    }).filter((block) => block.runs.length);
+    return { ...limit(finished), images: 0 };
+  }
+
+  const dropStart = (runs, count) => {
+    let left = count;
+    return runs.map((run) => { const text = run.text.slice(left); left = Math.max(0, left - run.text.length); return { ...run, text }; }).filter((run) => run.text);
+  };
+
+  // Continues a block with the next line; a word that was split at the line end is joined again.
+  function append(block, line) {
+    const before = leafText(block);
+    const split = /\p{L}[-\u00AD]$/u.test(before) && /^\p{Ll}/u.test(line.text);
+    const runs = [...block.runs];
+    if (split) runs[runs.length - 1] = { ...runs.at(-1), text: runs.at(-1).text.slice(0, -1) };
+    else pushRun(runs, { ...runs.at(-1), text: " " });
+    line.runs.forEach((run) => pushRun(runs, run));
+    block.runs = runs;
+  }
+
+  // Removes page numbers and the running heads or feet that repeat at the edge of at least three pages.
+  function withoutPageFurniture(lines) {
+    const pages = new Map();
+    lines.forEach((line) => pages.set(line.page, [...(pages.get(line.page) || []), line]));
+    const edges = new Map(); // line -> text pattern
+    const seen = new Map();
+    for (const page of pages.values()) {
+      const top = page.reduce((a, b) => (b.y > a.y ? b : a));
+      const bottom = page.reduce((a, b) => (b.y < a.y ? b : a));
+      for (const [name, edge] of [["top", top], ["bottom", bottom]]) {
+        for (const line of page.filter((l) => Math.abs(l.y - edge.y) < 3)) { // a head can have two parts on one line
+          const key = `${name}:${line.text.replace(/\d+/g, "#")}`;
+          edges.set(line, key);
+          seen.set(key, (seen.get(key) || 0) + 1);
+        }
+      }
+    }
+    return lines.filter((line) => !edges.has(line) || !(PAGE_NUMBER.test(line.text) || seen.get(edges.get(line)) >= 3));
+  }
+
+  /* ---------- Layout: model -> text with offsets ---------- */
+  function leavesOf(blocks) {
+    return blocks.flatMap((block) => (block.type === "table" ? block.rows.flat().flatMap((cell) => cell.leaves) : [block]));
+  }
+
+  // Returns {text, leaves: Map(leaf -> {start, end, prose, reference})}. Headings, references and table data are
+  // not prose: they are kept as they are and are neither analyzed nor rewritten.
+  function layout(blocks) {
+    const leaves = new Map();
+    let text = "";
+    let references = 0; // heading level of the open references section
+    for (const block of blocks) {
+      if (block.type === "h") {
+        if (isReferencesTitle(leafText(block))) references = block.level;
+        else if (block.level <= references) references = 0;
+      }
+      for (const leaf of leavesOf([block])) {
+        const own = leafText(leaf);
+        if (leaf.at !== undefined) text += "\n".repeat(Math.max(0, leaf.at - text.length));
+        else if (text) text += SEPARATOR;
+        const start = text.length;
+        text += own;
+        const sentenceLike = block.type !== "table" || (/[.!?…]["'”’»)\]]*$/.test(own) && Engine.words(own).length >= 5);
+        const reference = references > 0 && block.type !== "h";
+        leaves.set(leaf, { start, end: text.length, reference, prose: block.type !== "h" && !reference && sentenceLike });
+      }
+    }
+    return { text, leaves };
+  }
+
+  /* ---------- Edits inside text runs ---------- */
+  // Word-level edit script [{at, remove, insert}] from `before` to `after`, so untouched words keep their formatting.
+  function wordEdits(before, after) {
+    const a = before.match(/\s+|\S+/g) || [];
+    const b = after.match(/\s+|\S+/g) || [];
+    let head = 0;
+    while (head < a.length && head < b.length && a[head] === b[head]) head++;
+    let tail = 0;
+    while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++;
+    const x = a.slice(head, a.length - tail);
+    const y = b.slice(head, b.length - tail);
+    let at = a.slice(0, head).join("").length;
+    if (x.length * y.length > 1000000) return [{ at, remove: x.join("").length, insert: y.join("") }];
+
+    const common = Array.from({ length: x.length + 1 }, () => new Uint32Array(y.length + 1));
+    for (let i = x.length - 1; i >= 0; i--) {
+      for (let j = y.length - 1; j >= 0; j--) common[i][j] = x[i] === y[j] ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
+    }
+    const edits = [];
+    let open = null;
+    for (let i = 0, j = 0; i < x.length || j < y.length;) {
+      if (i < x.length && j < y.length && x[i] === y[j]) { at += x[i].length; i++; j++; open = null; continue; }
+      if (!open) edits.push(open = { at, remove: 0, insert: "" });
+      if (j >= y.length || (i < x.length && common[i + 1][j] >= common[i][j + 1])) { open.remove += x[i].length; at += x[i].length; i++; }
+      else { open.insert += y[j]; j++; }
+    }
+    return edits;
+  }
+
+  function editRuns(runs, from, before, after) {
+    let result = runs;
+    for (const { at, remove, insert } of wordEdits(before, after).reverse()) {
+      const start = from + at;
+      const end = start + remove;
+      const out = [];
+      let position = 0;
+      let inserted = !insert;
+      for (const run of result) {
+        const next = position + run.text.length;
+        pushRun(out, { ...run, text: run.text.slice(0, Math.max(0, start - position)) });
+        // New words take the format of the first word they replace.
+        if (!inserted && (start < next || (start === next && !remove))) { pushRun(out, { ...run, text: insert }); inserted = true; }
+        pushRun(out, { ...run, text: run.text.slice(Math.max(0, end - position)) });
+        position = next;
+      }
+      if (!inserted) pushRun(out, { text: insert });
+      result = out;
+    }
+    return result;
+  }
+
+  // revisions: [{start, end, value}] in layout offsets, in ascending order. Returns a new model.
+  function revise(blocks, revisions) {
+    const { text, leaves } = layout(blocks);
+    const edit = (leaf) => {
+      const info = leaves.get(leaf);
+      const own = revisions.filter((r) => r.start >= info.start && r.end <= info.end);
+      const runs = own.reduceRight((current, r) => editRuns(current, r.start - info.start, text.slice(r.start, r.end), r.value), leaf.runs);
+      return own.length ? { ...leaf, runs } : leaf;
+    };
+    return blocks.map((block) => (block.type !== "table" ? edit(block)
+      : { ...block, rows: block.rows.map((row) => row.map((cell) => ({ ...cell, leaves: cell.leaves.map(edit) }))) }));
+  }
+
+  /* ---------- Rendering ---------- */
+  const node = (tag, className) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    return element;
+  };
+
+  // Appends text[from, to) of a leaf with its formatting. Text goes in as text nodes only.
+  function appendRuns(parent, leaf, from = 0, to = Infinity) {
+    let position = 0;
+    for (const run of leaf.runs) {
+      const text = run.text.slice(Math.max(0, from - position), Math.max(0, to - position));
+      position += run.text.length;
+      if (!text) continue;
+      let target = parent;
+      for (const [on, tag] of [[run.b, "strong"], [run.i, "em"], [run.u, "u"]]) {
+        if (on) { const wrapper = node(tag); target.append(wrapper); target = wrapper; }
+      }
+      text.split("\n").forEach((line, index) => { if (index) target.append(node("br")); target.append(line); });
+    }
+  }
+
+  // Builds elements for the model. `prefix` selects the style set, `fill(element, leaf)` writes the text.
+  function build(blocks, prefix, fill, headingTag = (level) => `h${level}`) {
+    const { leaves } = layout(blocks);
+    const out = [];
+    let lists = []; // open lists, outermost first
+    const leafNode = (leaf, tag, name) => {
+      const element = node(tag, `${prefix}-${leaf.style || name}`);
+      if (leaf.lang) element.lang = leaf.lang;
+      fill(element, leaf);
+      return element;
+    };
+    for (const block of blocks) {
+      if (block.type === "li") {
+        lists = lists.slice(0, block.depth + (block.index === 1 ? 0 : 1));
+        if (lists.length <= block.depth) {
+          const list = node(block.ordered ? "ol" : "ul", `${prefix}-${block.ordered ? "ol" : "ul"}`);
+          if (block.ordered && block.index > 1) list.start = block.index; // continues after an inner paragraph
+          const parent = lists.at(-1)?.lastElementChild;
+          if (parent) parent.append(list); else out.push(list);
+          lists.push(list);
+        }
+        lists.at(-1).append(leafNode(block, "li", "li"));
+        continue;
+      }
+      lists = [];
+      if (block.type === "h") out.push(leafNode(block, headingTag(block.level), `h${block.level}`));
+      else if (block.type === "p") out.push(leafNode(block, "p", leaves.get(block).reference ? "reference" : "p"));
+      else out.push(buildTable(block, prefix, leafNode));
+    }
+    return out;
+  }
+
+  function buildTable(block, prefix, leafNode) {
+    const table = node("table", `${prefix}-table`);
+    const headers = block.rows.findIndex((row) => !row.every((cell) => cell.header));
+    const headCount = headers < 0 ? 0 : headers;
+    const sections = [["thead", block.rows.slice(0, headCount)], ["tbody", block.rows.slice(headCount)]];
+    let index = 0;
+    const last = block.rows.length - 1;
+    for (const [tag, rows] of sections) {
+      if (!rows.length) continue;
+      const section = node(tag);
+      for (const row of rows) {
+        const line = node("tr");
+        // The rule under the header row; a table without marked headers uses its first row.
+        const rules = (index === 0 ? ` ${prefix}-top` : "") + (index === Math.max(0, headCount - 1) || index === last ? ` ${prefix}-ruled` : "");
+        for (const cell of row) {
+          const element = node(cell.header ? "th" : "td", `${prefix}-cell${rules}`);
+          if (cell.colspan > 1) element.colSpan = cell.colspan;
+          if (cell.rowspan > 1) element.rowSpan = cell.rowspan;
+          element.append(...(cell.leaves.length ? cell.leaves.map((leaf) => leafNode(leaf, "p", cell.header ? "head-text" : "cell-text")) : ["\u00a0"]));
+          line.append(element);
+        }
+        section.append(line);
+        index++;
+      }
+      table.append(section);
+    }
+    return table;
+  }
+
+  /* ---------- APA 7 output, shared by print and Word ---------- */
+  // Units are always written out and rules sit on the cells, because Word and LibreOffice ignore some CSS shorthands.
+  const FONT = "font-family: 'Times New Roman', 'Liberation Serif', serif; font-size: 12pt; color: #000000;";
+  const MARGIN = (top, bottom, left = "0cm") => `margin-top: ${top}; margin-right: 0cm; margin-bottom: ${bottom}; margin-left: ${left};`;
+  const DOUBLE_WITH = (left) => `${FONT} ${MARGIN("0pt", "0pt", left)} line-height: 200%; text-align: left;`;
+  const DOUBLE = DOUBLE_WITH("0cm");
+  const SINGLE = (top, bottom) => `${FONT} ${MARGIN(top, bottom)} line-height: 115%; text-align: left;`;
+  const KEEP = "page-break-after: avoid;";
+  const RULE = "1px solid #000000";
+  // Heading rules spell everything out, because Word's own blue heading styles win over anything left open.
+  const HEADING = (level, align, rules) => `font-family: 'Times New Roman', serif; font-size: 12pt; color: #000000; ${MARGIN("0pt", "0pt")} line-height: 200%; ` +
+    `text-align: ${align}; font-weight: bold; ${rules} mso-outline-level: ${level}; ${KEEP}`;
+  const APA_STYLES = {
+    "apa-p": `${DOUBLE} text-indent: 1.27cm;`,
+    "apa-reference": `${DOUBLE_WITH("1.27cm")} text-indent: -1.27cm;`,
+    "apa-h1": HEADING(1, "center", "font-style: normal;"),
+    "apa-h2": HEADING(2, "left", "font-style: normal;"),
+    "apa-h3": HEADING(3, "left", "font-style: italic;"),
+    "apa-h4": HEADING(4, "left", "font-style: normal; text-indent: 1.27cm;"),
+    "apa-ul": `${MARGIN("0pt", "0pt", "1.27cm")} padding: 0cm; list-style-type: disc;`,
+    "apa-ol": `${MARGIN("0pt", "0pt", "1.27cm")} padding: 0cm; list-style-type: decimal;`,
+    "apa-li": DOUBLE,
+    "apa-table": `width: 100%; ${MARGIN("12pt", "12pt")} border-collapse: collapse; border-top: ${RULE}; border-bottom: ${RULE}; page-break-inside: avoid;`,
+    "apa-cell": `${FONT} padding-top: 4pt; padding-right: 6pt; padding-bottom: 4pt; padding-left: 6pt; text-align: left; vertical-align: top;`,
+    "apa-top": `border-top: ${RULE};`,
+    "apa-ruled": `border-bottom: ${RULE};`,
+    "apa-cell-text": `${SINGLE("0pt", "0pt")} text-indent: 0cm; font-weight: normal;`,
+    "apa-head-text": `${SINGLE("0pt", "0pt")} text-indent: 0cm; font-weight: bold;`,
+    "apa-gap": `${FONT} ${MARGIN("0pt", "0pt")} line-height: 100%;`,
+    "apa-report-title": `${HEADING(1, "center", "font-style: normal;")} page-break-before: always;`,
+    "apa-note": SINGLE("0pt", "8pt"),
+    "apa-quote": `${SINGLE("10pt", "2pt")} font-style: italic; ${KEEP}`,
+    "apa-label": `${SINGLE("0pt", "2pt")} font-weight: bold; ${KEEP}`,
+    "apa-report-item": SINGLE("0pt", "3pt"),
+    "apa-site-footer": "font-family: 'Times New Roman', serif; font-size: 9pt; color: #555555; text-align: center; text-indent: 0cm; line-height: 115%; " +
+      "border-top: 1px solid #dddddd; padding-top: 8px; margin-top: 24px; margin-right: 0cm; margin-bottom: 0pt; margin-left: 0cm; page-break-inside: avoid;",
+  };
+  const APA_CSS = Object.entries(APA_STYLES).map(([name, rules]) => `.${name} { ${rules} }`).join("\n");
+
+  const apaNodes = (blocks) => build(blocks, "apa", (element, leaf) => appendRuns(element, leaf));
+
+  // Word applies its own heading look unless the text itself is marked, so bold, italic and font also go on the content.
+  function markForWord(element, italic) {
+    const face = node("span");
+    face.setAttribute("style", "font-family: 'Times New Roman', serif; font-size: 12pt; color: #000000;");
+    face.append(...element.childNodes);
+    const bold = node("b");
+    if (italic) { const slanted = node("i"); slanted.append(face); bold.append(slanted); } else bold.append(face);
+    element.append(bold);
+  }
+
+  // A Word-compatible HTML document. The body is serialized from elements built above, so the browser escapes all text.
+  function wordBlob(blocks, lang) {
+    const language = lang === "tr" ? "tr-TR" : "en-US";
+    const root = node("div", "WordSection1");
+    root.append(...apaNodes(blocks));
+    // Word has no space around tables, so a blank line separates each table from the text after it.
+    root.querySelectorAll("table").forEach((table) => {
+      const gap = node("p", "apa-gap");
+      gap.append("\u00a0");
+      table.after(gap);
+    });
+    root.querySelectorAll("h1, h2, h3, h4").forEach((heading) => {
+      heading.align = heading.tagName === "H1" ? "center" : "left";
+      markForWord(heading, heading.tagName === "H3");
+    });
+    root.querySelectorAll("th > p").forEach((text) => markForWord(text, false));
+    root.querySelectorAll(".apa-site-footer").forEach((footer) => { footer.align = "center"; });
+    // Every element carries its own style: LibreOffice ignores table and list classes, and adds indents up
+    // when a class and the element both set them.
+    root.querySelectorAll("[class]").forEach((element) => {
+      element.setAttribute("style", [...element.classList].map((name) => APA_STYLES[name]).join(" "));
+      element.removeAttribute("class");
+      if (element.tagName === "TABLE") { element.setAttribute("width", "100%"); element.setAttribute("cellspacing", "0"); element.setAttribute("cellpadding", "6"); }
+    });
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="${language}">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+@page { size: A4; margin: 2.54cm; }
+@page WordSection1 { size: 21cm 29.7cm; margin: 2.54cm; }
+div.WordSection1 { page: WordSection1; }
+body { ${FONT} }
+</style>
+</head>
+<body lang="${language}">
+${root.outerHTML}
+</body>
+</html>`;
+    return new Blob(["\ufeff", html], { type: "application/msword" }); // BOM + UTF-8
+  }
+
+  // Plain text for the clipboard: one line per paragraph, tab-separated table rows.
+  function toPlainText(blocks) {
+    let previous = null;
+    return blocks.map((block) => {
+      const text = block.type === "table"
+        ? block.rows.map((row) => row.map((cell) => cell.leaves.map(leafText).join(" ").replace(/\s+/g, " ")).join("\t")).join("\n")
+        : (block.type === "li" ? "  ".repeat(block.depth) + "- " : "") + leafText(block);
+      const gap = previous === null ? "" : previous === "li" && block.type === "li" ? "\n" : "\n\n";
+      previous = block.type;
+      return gap + text;
+    }).join("");
+  }
+
+  return { APA_CSS, fromHtml, fromText, fromPdfLines, layout, revise, build, appendRuns, apaNodes, wordBlob, toPlainText, plainLeaf };
+})();
+</script>
+
+<!-- User interface. XSS rule: user and document text is only written through textContent,
+     text nodes and form values. The only HTML parsing is the inert sanitizer in the document script. -->
+<script id="ui">
+"use strict";
+(() => {
+  const I18N = {
+    tr: {
+      tagline: "Türkçe ve İngilizce için akademik yazım ve özgünlük koçu",
+      uiLanguage: "Arayüz dili",
+      tabsLabel: "Araçlar", tabAnalyzer: "AI Analiz", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
+      signalsTitle: "Beş sinyal", signalsHint: "Çubuklar her sinyalin gücünü gösterir (%0 doğal, %100 çok belirgin). Parantez içindeki değer, sinyalin orandaki ağırlığıdır.",
+      signals: { phrases: "Kalıp ve dolgu ifadeler", rhythm: "Cümle ve paragraf ritmi", passive: "Edilgen ve kişisiz anlatım", lexical: "Kelime çeşitliliği", starters: "Tekrarlayan cümle başlangıçları" },
+      signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "Bu sinyal için metin kısa",
+      signalDetails: {
+        phrases: (r, n) => `${n(r.sentences.filter((s) => s.phrases.length).length)} cümlede kalıp ifade var`,
+        rhythm: (r, n) => `cümle değişimi ${n(r.burstiness.cv, 2)}${r.paragraphs.count < 3 ? "" : `, paragraf değişimi ${n(r.paragraphs.cv, 2)}`}`,
+        passive: (r, n) => `edilgen veya kişisiz cümle oranı %${n(100 * r.passiveShare)}`,
+        lexical: (r, n) => `farklı kelime oranı ${n(r.ttr, 2)}`,
+        starters: (r, n) => `${n(r.repeatedStarts)} cümle öncekine benzer başlıyor`,
+      },
+      converters: {
+        "word-pdf": { title: "Word belgesini PDF’e dönüştür", intro: "Bir .docx dosyası yükleyin. Başlıklar, paragraflar, listeler ve tablolar APA 7 biçiminde önizlenir; ardından tek tıkla PDF olarak kaydedin.",
+          limits: "Resimler, denklemler, dipnot yerleşimi ve özel sayfa düzenleri aktarılmaz. Belge, özgün görünümüyle değil sade APA 7 biçimiyle oluşturulur.",
+          upload: "Word dosyası seç (.docx)", download: "PDF olarak indir", hint: "Açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini seçin." },
+        "pdf-word": { title: "PDF belgesini Word’e dönüştür", intro: "Bir .pdf dosyası yükleyin. Metin, paragraflar ve başlıklar çıkarılır; ardından tek tıkla Word dosyası olarak indirin.",
+          limits: "Taranmış veya resimden oluşan PDF’ler önce OCR gerektirir. Çok sütunlu, tablolu veya karmaşık düzenlerin Word’de kısaca gözden geçirilmesi gerekebilir.",
+          upload: "PDF dosyası seç (.pdf)", download: "Word olarak indir (.doc)", hint: "Dosya cihazınızda oluşturulur, hiçbir yere yüklenmez." },
+      },
+      converting: "Dosya dönüştürülüyor…", previewTitle: "Önizleme", errOnlyDocx: "Bu sekmede yalnızca .docx dosyaları yüklenebilir.", errOnlyPdf: "Bu sekmede yalnızca .pdf dosyaları yüklenebilir.",
+      privacy: `${SITE_NAME} %100 tarayıcıda çalışır: Metniniz cihazınızdan asla çıkmaz.`,
+      privacyFiles: "Belgelerinizin içeriği de cihazınızda kalır. PDF veya DOCX seçtiğinizde yalnızca okuyucu kütüphane internetten indirilir (cdn.jsdelivr.net) ve yalıtılmış bir alanda çalışır. .txt dosyaları çevrimdışı açılır.",
+      disclaimerTitle: "Bu bir suçlama aracı değildir.",
+      disclaimer: "Sonuçlar basit istatistiksel göstergelere dayanan olasılıksal tahminlerdir; metni kimin veya neyin yazdığını asla kanıtlamaz. İnsanlar da bu kalıplarla yazar.",
+      inputLabel: "Metniniz", textLanguage: "Metnin dili:", auto: "Otomatik",
+      placeholder: "Metninizi buraya yapıştırın veya bir örnek yükleyin…",
+      counter: (w, c) => `${w} kelime · ${c} karakter`,
+      sampleAi: "Örnek: yapay zekâ tarzı", sampleNatural: "Örnek: doğal metin", upload: "Dosya yükle (.txt, .pdf, .docx)", dropHint: "Dosyayı buraya sürükleyip bırakın veya tıklayıp seçin",
+      footerNote: "Belgeleriniz cihazınızda işlenir. Sonuçlar tahmindir, yazarlık kanıtı değildir.", clear: "Temizle", analyze: "Analiz Et",
+      emptyState: "Sonuçlar burada görünecek. Bir metin yapıştırın veya örnek yükleyip “Analiz Et” düğmesine basın.",
+      results: "Sonuçlar", highlighted: "Cümle cümle görünüm",
+      filterLabel: "Cümleleri orana göre filtrele", filterAll: "Tümü", filterEmpty: "Bu düzeyde cümle yok.",
+      levels: { low: "Düşük", medium: "Orta", high: "Yüksek" },
+      score: "Yapay Zekâdan Çıkma Oranı", words: "Kelime", sentences: "Cümle", burst: "Cümle çeşitliliği", diversity: "Kelime çeşitliliği (TTR)",
+      burstDetail: (m, sd) => `ort. ${m} kelime, sapma ${sd}`,
+      averageWords: "Cümle başına kelime", readingTime: "Okuma süresi", minutes: (n) => `${n} dk`, readingHint: "dakikada 200 kelime",
+      longSentences: "Uzun cümle", longHint: "30 kelimeden uzun; bölmeyi düşünün", longNone: "30 kelimeyi aşan yok",
+      frequentTitle: "Sık tekrarlanan kelimeler ve ifadeler", frequentHint: "Yaygın bağlaç ve edatlar sayılmaz. Farklı ekler ayrı kelime sayılır.", frequentNone: "Belirgin bir tekrar yok.",
+      change: (from, to, points) => `${from} → ${to}${points === null ? "" : ` (${points} puan)`}`,
+      newFile: "Yeni dosya yükle", pasteText: "Metin yapıştır",
+      copyText: "Metni Kopyala", copied: "Metin kopyalandı.", errCopy: "Metin kopyalanamadı. Tarayıcınızın pano iznini kontrol edin.",
+      imagesLost: (n) => `Belgedeki ${n} resim çıktıya eklenmez.`,
+      burstHint: "değişim katsayısı", diversityHint: "farklı kelime oranı, 50 kelimelik pencerelerin ortalaması", noScore: "Metin kısa",
+      distribution: "Cümlelerin AI oranı dağılımı",
+      estimateNote: "Bu yüzdeler yazım kalıplarına dayanan istatistiksel bir tahmindir; metni kimin yazdığının kesin kanıtı değildir.",
+      summary: (l) => `Analiz dili: ${l}. Ayrıntı için bir cümleye tıklayın.`,
+      tooShort: "Yapay Zekâdan Çıkma Oranı için en az 3 cümle ve 40 kelime gerekir. Cümle bazlı ipuçları yine gösterilir.",
+      truncated: "Metin çok uzun: yalnızca ilk 100.000 karakter incelendi.",
+      pick: "Koçluk paneli", pickHint: "Nedenini ve nasıl geliştireceğinizi görmek için soldaki bir cümleye tıklayın.",
+      sentenceRate: (l, p) => `Cümle AI Oranı: ${p} · ${l}`, why: "Neden işaretlendi?", how: "Nasıl geliştirilir?",
+      clean: "Bu cümlede izlenen kalıplardan biri bulunmadı.",
+      cleanTip: "Yine de iddianın somut bir örnek veya kaynakla desteklenip desteklenmediğini kontrol edin.",
+      reasons: {
+        closing: (r) => [`“${r.phrase}” kalıplaşmış bir kapanış ifadesi.`, "Özet cümlesi yerine en önemli bulgunuzu veya bunun ne anlama geldiğini doğrudan söyleyin."],
+        transition: (r) => [`“${r.phrase}” çok sık kullanılan bir geçiş ifadesi.`, "Geçişi silip cümlenin hâlâ anlaşılıp anlaşılmadığına bakın; gerekiyorsa iki fikir arasındaki gerçek ilişkiyi (neden, karşıtlık, örnek) yazın."],
+        opener: (r) => [`“${r.phrase}” genel bir giriş kalıbı.`, "Belirli bir zaman, yer, veri veya gözlemle başlayın."],
+        inflated: (r) => [`“${r.phrase}” bir şey söylüyor gibi görünen ama ayrıntı vermeyen süslü bir ifade.`, "Neyin, neyi, nasıl etkilediğini yazın; mümkünse bir örnek veya sayı ekleyin."],
+        filler: (r) => [`“${r.phrase}” anlama bir şey eklemeyen dolgu ifadesi.`, "İfadeyi silin ve doğrudan söylemek istediğiniz şeyle başlayın."],
+        vague: (r) => [`“${r.phrase}” belirsiz bir ifade.`, "Hangi alanlar, etkenler veya ne kadar olduğunu belirtin."],
+        hedge: (r) => [`“${r.phrase}” iddiayı kimin öne sürdüğünü gizleyen kalıp bir çekince.`, "Yargının sahibini ve dayanağını yazın ya da iddiayı doğrudan söyleyin."],
+        passive: (r) => [`Yüklem edilgen veya kişisiz (“${r.phrase}”) ve metindeki cümlelerde bu oran %${r.share}.`, "Bazı cümlelerde işi yapanı özne yapın: “incelenmiştir” yerine “araştırmacılar inceledi” gibi."],
+        connectorRun: (r) => [`Önceki cümle “${r.previous}”, bu cümle “${r.word}” bağlacıyla başlıyor.`, "Art arda gelen bağlaçlardan en az birini çıkarın."],
+        uniformParagraph: (r) => [`Paragraf uzunlukları birbirine çok yakın (bu paragraf ${r.words} kelime).`, "Bir paragrafı bölün veya ikisini birleştirin; uzunluğu içeriğe göre belirleyin."],
+        lexical: (r) => [`Metnin kelime çeşitliliği düşük ve “${r.word}” sık tekrarlanıyor.`, "Tekrarlanan kelimeyi bazı yerlerde zamirle değiştirin, daha belirli bir terim kullanın veya cümleyi kısaltın."],
+        uniform: (r) => [`Cümle uzunlukları birbirine çok yakın (bu cümle ${r.words} kelime).`, "Ritmi değiştirin: kısa, vurucu bir cümleyi daha ayrıntılı bir cümleyle dengeleyin."],
+        repeatedOpener: (r) => [`Önceki cümle gibi “${r.word}” ile başlıyor.`, "Cümleye farklı bir öğeyle başlayın veya iki cümleyi birleştirin."],
+        long: (r) => [`Cümle uzun (${r.words} kelime). Bu yalnızca okunabilirlik notudur, oranı etkilemez.`, "İki veya üç cümleye bölmeyi deneyin."],
+      },
+      original: "Özgün cümle", suggested: "Önerilen doğal yazım", splitNote: "Öneri, ritmi değiştirmek için cümleyi ikiye böler.", noSuggestion: "Bu cümle için güvenli bir otomatik öneri yok. İpuçlarına göre kendiniz düzenleyebilirsiniz.",
+      manual: (list) => `Sizin düzeltmeniz gerekenler: ${list}`,
+      editLabel: "Cümleyi düzenleyin", apply: "Uygula", undo: "Geri Al",
+      revisionTitle: "Metni doğallaştır", applyAll: "Tüm Metni Doğallaştır",
+      revisionCount: (n) => (n ? `${n} cümle için öneri var.` : "Uygulanacak otomatik öneri yok."),
+      revisionNote: "Öneriler cihazınızdaki yerel kurallarla yapılan sadeleştirmelerdir; harici bir yapay zekâ modeli kullanılmaz. Düzenlenen taslağı dil bilgisi, anlam ve akış açısından gözden geçirin.",
+      exportTitle: "Dışa Aktar", exportText: "Sadece düzenlenmiş metin", exportReport: "Düzenlenmiş metin + Analiz özeti",
+      exportPdf: "PDF olarak indir", exportWord: "Word olarak indir (.doc)",
+      exportHint: "Çıktılar APA 7 biçimindedir. PDF için açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini seçin. Dosyalar cihazınızda oluşturulur, hiçbir yere yüklenmez.",
+      exportDone: "Word dosyası oluşturuldu ve indirilenlere gönderildi.", errExport: "Dosya oluşturulamadı. Tekrar deneyin.",
+      pendingEdit: "Uygulanmamış cümle düzenlemeniz var; uygulamadan dışa aktarılan metne eklenmez.",
+      reportTitle: `${SITE_NAME} Analiz Özeti`, reportDate: "Tarih", reportSummary: "Göstergeler", reportSentences: "İşaretlenen cümleler",
+      reportClean: "İzlenen kalıplardan hiçbiri bulunmadı.",
+      howTitle: "Oran nasıl hesaplanıyor ve sınırları neler?",
+      method: "Yapay Zekâdan Çıkma Oranı (%0–%100) beş sinyalin ağırlıklı ortalamasıdır: kalıp ve dolgu ifadeler (%50), cümle ve paragraf uzunluklarının tekdüzeliği (%20), edilgen ve kişisiz anlatım yoğunluğu (%12), kelime çeşitliliği (%10, 50 kelimelik kayan pencere) ve tekrarlayan cümle başlangıçları (%8). Metin bir sinyal için kısaysa o sinyal hesaba katılmaz. %0–34 Düşük, %35–64 Orta, %65–100 Yüksek. Tek bir cümlenin yüzdesi yalnızca o cümledeki işaretlerden hesaplanır ve ayrı eşikler kullanır: %0–24 Düşük, %25–54 Orta, %55–100 Yüksek. Bu, istatistik ve kalıp temelli bir tahmindir; sunucuda çalışan bir yapay sinir ağı değildir. %42, metnin %42 olasılıkla veya %42’sinin yapay zekâ tarafından yazıldığı anlamına gelmez.",
+      limits: "Eşikler etiketli bir veri kümesiyle kalibre edilmemiştir. Sözlükler tüm kalıpları kapsamaz. Resmî akademik dil (özellikle edilgen yazılan yöntem bölümleri) ve ikinci dilde yazılan metinler haksız yere yüksek çıkabilir; kalıp kullanmayan yapay zekâ metinleri düşük çıkabilir.",
+      extracting: "Dosya analiz ediliyor…",
+      loadedCut: "Belge çok uzun: yalnızca ilk bölümü alındı.",
+      errType: "Yalnızca .txt, .pdf ve .docx dosyaları yüklenebilir.",
+      errSize: "Dosya 10 MB sınırını aşıyor. Daha küçük bir dosya seçin veya metni yapıştırın.",
+      errEmpty: "Dosya boş.", errRead: "Dosya okunamadı.",
+      errNoText: "Analiz edilecek bir metin bulunamadı.",
+      errScanned: "Bu PDF’te metin bulunamadı. Büyük olasılıkla taranmış veya resimden oluşuyor. Önce OCR uygulayın veya metni elle yapıştırın.",
+      errPassword: "Dosya parola korumalı (veya eski biçimde). Parolayı kaldırıp yeniden kaydedin ya da metni yapıştırın.",
+      errCorrupt: "Dosya bozuk veya uzantısıyla uyuşmuyor. Yeniden kaydedip deneyin.",
+      errLibrary: "Okuyucu kütüphane yüklenemedi. İnternet bağlantınızı ve içerik engelleyicinizi kontrol edin; ya da metni yapıştırın.",
+      errTimeout: "Dosyanın işlenmesi çok uzun sürdü. Daha küçük bir dosya deneyin.",
+    },
+    en: {
+      tagline: "Academic writing and originality coach for Turkish and English",
+      uiLanguage: "Interface language",
+      tabsLabel: "Tools", tabAnalyzer: "AI Analyzer", tabWordPdf: "Word → PDF", tabPdfWord: "PDF → Word",
+      signalsTitle: "Five signals", signalsHint: "The bars show how strong each signal is (0% natural, 100% very marked). The value in brackets is the weight of the signal in the rate.",
+      signals: { phrases: "Stock and filler phrases", rhythm: "Sentence and paragraph rhythm", passive: "Passive and impersonal voice", lexical: "Lexical diversity", starters: "Repetitive sentence starters" },
+      signalLabel: (name, weight) => `${name} (${weight})`, signalUnknown: "The text is too short for this signal",
+      signalDetails: {
+        phrases: (r, n) => `sentences with stock phrases: ${n(r.sentences.filter((s) => s.phrases.length).length)}`,
+        rhythm: (r, n) => `sentence variation ${n(r.burstiness.cv, 2)}${r.paragraphs.count < 3 ? "" : `, paragraph variation ${n(r.paragraphs.cv, 2)}`}`,
+        passive: (r, n) => `${n(100 * r.passiveShare)}% of sentences are passive or impersonal`,
+        lexical: (r, n) => `share of unique words ${n(r.ttr, 2)}`,
+        starters: (r, n) => `sentences that start like the one before: ${n(r.repeatedStarts)}`,
+      },
+      converters: {
+        "word-pdf": { title: "Convert a Word document to PDF", intro: "Upload a .docx file. Headings, paragraphs, lists and tables are previewed in APA 7 format; then save them as a PDF in one click.",
+          limits: "Images, equations, footnote placement and custom page layouts are not carried over. The document gets a clean APA 7 format instead of its original look.",
+          upload: "Choose a Word file (.docx)", download: "Download / Save as PDF", hint: "Choose “Save as PDF” as the destination in the print dialog." },
+        "pdf-word": { title: "Convert a PDF to Word", intro: "Upload a .pdf file. Text, paragraphs and headings are extracted; then download them as a Word file in one click.",
+          limits: "Scanned or image-only PDFs need OCR first. Complex multi-column layouts and tables may need a quick review in Word.",
+          upload: "Choose a PDF file (.pdf)", download: "Download as Word (.doc)", hint: "The file is created on your device and is not uploaded." },
+      },
+      converting: "Converting the file…", previewTitle: "Preview", errOnlyDocx: "Only .docx files can be uploaded in this tab.", errOnlyPdf: "Only .pdf files can be uploaded in this tab.",
+      privacy: `${SITE_NAME} is 100% browser-based: Your text never leaves your device.`,
+      privacyFiles: "Document contents stay on your device too. When you pick a PDF or DOCX, only the reader library is downloaded (cdn.jsdelivr.net) and it runs in an isolated frame. .txt files open offline.",
+      disclaimerTitle: "This is not an accusation tool.",
+      disclaimer: "Results are probabilistic estimates from simple statistical indicators. They are never proof of who or what wrote a text. People write with these patterns too.",
+      inputLabel: "Your text", textLanguage: "Text language:", auto: "Automatic",
+      placeholder: "Paste your text here, or load a sample…",
+      counter: (w, c) => `${w} words · ${c} characters`,
+      sampleAi: "Sample: AI-like", sampleNatural: "Sample: natural", upload: "Upload file (.txt, .pdf, .docx)", dropHint: "Drag and drop the file here, or click to choose it",
+      footerNote: "Your documents are processed on your device. Results are estimates, not proof of authorship.", clear: "Clear", analyze: "Analyze Text",
+      emptyState: "Results will appear here. Paste a text or load a sample, then press “Analyze Text”.",
+      results: "Results", highlighted: "Sentence-by-sentence view",
+      filterLabel: "Filter sentences by level", filterAll: "All", filterEmpty: "There are no sentences at this level.",
+      levels: { low: "Low", medium: "Medium", high: "High" },
+      score: "Estimated AI Probability", words: "Words", sentences: "Sentences", burst: "Burstiness", diversity: "Lexical diversity (TTR)",
+      burstDetail: (m, sd) => `mean ${m} words, SD ${sd}`,
+      averageWords: "Words per sentence", readingTime: "Reading time", minutes: (n) => `${n} min`, readingHint: "200 words per minute",
+      longSentences: "Long sentences", longHint: "over 30 words; consider splitting", longNone: "none over 30 words",
+      frequentTitle: "Overused words and phrases", frequentHint: "Common function words are left out. Different word forms are counted separately.", frequentNone: "No notable repetition.",
+      change: (from, to, points) => `${from} → ${to}${points === null ? "" : ` (${points} pts)`}`,
+      newFile: "Upload new file", pasteText: "Paste text",
+      copyText: "Copy Text", copied: "Text copied.", errCopy: "The text could not be copied. Check the clipboard permission of your browser.",
+      imagesLost: (n) => (n === 1 ? "1 image in the document is left out of exports." : `${n} images in the document are left out of exports.`),
+      burstHint: "coefficient of variation", diversityHint: "share of unique words, averaged over 50-word windows", noScore: "Too short",
+      distribution: "Sentence AI rate distribution",
+      estimateNote: "These percentages are a statistical estimate based on writing patterns, not definitive proof of authorship.",
+      summary: (l) => `Analyzed as ${l}. Select a sentence for details.`,
+      tooShort: "An Estimated AI Probability needs at least 3 sentences and 40 words. Sentence tips are still shown.",
+      truncated: "The text is very long: only the first 100,000 characters were analyzed.",
+      pick: "Coaching panel", pickHint: "Select a highlighted sentence to see why it was flagged and how to improve it.",
+      sentenceRate: (l, p) => `Sentence AI Rate: ${p} · ${l}`, why: "Why was it flagged?", how: "How to improve it",
+      clean: "None of the tracked patterns were found in this sentence.",
+      cleanTip: "Still, check that the claim is supported by a concrete example or source.",
+      reasons: {
+        closing: (r) => [`“${r.phrase}” is a formulaic closing.`, "Instead of announcing a summary, state your main finding or what it means."],
+        transition: (r) => [`“${r.phrase}” is a heavily used transition.`, "Delete it and see whether the sentence still works. If not, name the real link between the ideas (cause, contrast, example)."],
+        opener: (r) => [`“${r.phrase}” is a generic opening.`, "Start with a specific time, place, figure or observation."],
+        inflated: (r) => [`“${r.phrase}” sounds significant but gives no detail.`, "Say what affects what, and how. Add an example or a number if you can."],
+        filler: (r) => [`“${r.phrase}” is filler that adds no meaning.`, "Remove it and start with the point itself."],
+        vague: (r) => [`“${r.phrase}” is vague.`, "Name which areas or factors, or how much."],
+        hedge: (r) => [`“${r.phrase}” is a stock hedge that hides who makes the claim.`, "Name the source of the judgement, or state the claim directly."],
+        passive: (r) => [`The sentence is passive or impersonal (“${r.phrase}”), like ${r.share}% of the text.`, "Make the actor the subject in some sentences: “we analyzed” instead of “was analyzed”."],
+        connectorRun: (r) => [`The sentence before opens with “${r.previous}” and this one with “${r.word}”.`, "Remove at least one of these connectors in a row."],
+        uniformParagraph: (r) => [`Paragraph lengths are very similar (this one has ${r.words} words).`, "Split one paragraph or merge two; let the content decide the length."],
+        lexical: (r) => [`The vocabulary of the text is narrow and “${r.word}” is repeated often.`, "Use a pronoun or a more specific term in some places, or shorten the sentence."],
+        uniform: (r) => [`Sentence lengths are very similar (this one has ${r.words} words).`, "Vary the rhythm: balance a short, direct sentence with a more detailed one."],
+        repeatedOpener: (r) => [`It starts with “${r.word}”, like the sentence before.`, "Open with a different element, or combine the two sentences."],
+        long: (r) => [`The sentence is long (${r.words} words). This is a readability note and does not affect the rate.`, "Try splitting it into two or three sentences."],
+      },
+      original: "Original sentence", suggested: "Suggested natural rewrite", splitNote: "The suggestion splits the sentence in two to vary the rhythm.", noSuggestion: "There is no safe automatic suggestion for this sentence. Use the tips to revise it yourself.",
+      manual: (list) => `Left for you to revise: ${list}`,
+      editLabel: "Edit the sentence", apply: "Apply", undo: "Undo",
+      revisionTitle: "Humanize the text", applyAll: "Humanize All",
+      revisionCount: (n) => (n ? `Suggestions are available for ${n} ${n === 1 ? "sentence" : "sentences"}.` : "There are no automatic suggestions to apply."),
+      revisionNote: "Suggestions are simplifications made by local rules on your device, not by an external AI model. Review the revised draft for grammar, meaning and natural flow.",
+      exportTitle: "Export", exportText: "Humanized text only", exportReport: "Humanized text + Analysis summary",
+      exportPdf: "Download as PDF", exportWord: "Download as Word (.doc)",
+      exportHint: "Exports use APA 7 formatting. For PDF, choose “Save as PDF” as the destination in the print dialog. Files are created on your device and are not uploaded.",
+      exportDone: "The Word file was created and sent to your downloads.", errExport: "The file could not be created. Please try again.",
+      pendingEdit: "You have a sentence edit that is not applied yet. It is left out of exports until you apply it.",
+      reportTitle: `${SITE_NAME} Analysis Summary`, reportDate: "Date", reportSummary: "Indicators", reportSentences: "Flagged sentences",
+      reportClean: "None of the tracked patterns were found.",
+      howTitle: "How is the rate calculated, and what are its limits?",
+      method: "The Estimated AI Probability (0–100%) is a weighted average of five signals: stock and filler phrases (50%), uniformity of sentence and paragraph lengths (20%), density of passive and impersonal voice (12%), lexical diversity (10%, moving 50-word window) and repetitive sentence starters (8%). A signal is left out when the text is too short for it. 0–34% Low, 35–64% Medium, 65–100% High. The percentage of a single sentence comes only from the flags in that sentence and uses separate thresholds: 0–24% Low, 25–54% Medium, 55–100% High. This is an estimate based on statistics and patterns, not a neural network running on a server. 42% does not mean that AI wrote the text with 42% probability, or that it wrote 42% of it.",
+      limits: "Thresholds are not calibrated on a labelled dataset. The phrase lists are incomplete. Formal academic prose (method sections in the passive voice above all) and second-language writing can score unfairly high; AI text that avoids stock phrases can score low.",
+      extracting: "Analyzing the file…",
+      loadedCut: "The document is very long: only the first part was read.",
+      errType: "Only .txt, .pdf and .docx files can be uploaded.",
+      errSize: "The file is larger than 10 MB. Choose a smaller file or paste the text.",
+      errEmpty: "The file is empty.", errRead: "The file could not be read.",
+      errNoText: "There is no text to analyze.",
+      errScanned: "No text was found in this PDF. It is probably scanned or image-only. Run OCR first or paste the text.",
+      errPassword: "The file is password-protected (or in an old format). Remove the password and save it again, or paste the text.",
+      errCorrupt: "The file is damaged or does not match its extension. Save it again and retry.",
+      errLibrary: "The reader library could not be loaded. Check your internet connection and content blocker, or paste the text.",
+      errTimeout: "Processing the file took too long. Try a smaller file.",
+    },
+  };
+
+  const SAMPLES = {
+    tr: {
+      ai: "Günümüzde teknoloji, eğitim alanında önemli bir rol oynamaktadır. Bununla birlikte, dijital araçlar öğrenme süreçlerini önemli ölçüde dönüştürmektedir. Öte yandan, öğretmenlerin bu değişime uyum sağlaması büyük önem taşımaktadır. Ayrıca belirtmek gerekir ki çeşitli faktörler bu süreci etkilemektedir. Bu bağlamda, okulların dijital altyapılarını güçlendirmesi ve öğretmenlere düzenli eğitim vermesi beklenmektedir. Öğrencilerin bu araçları derslerde nasıl kullandığı ise her okulda farklı sonuçlar doğurmaktadır. Sonuç olarak, teknoloji modern eğitimin vazgeçilmez bir parçası haline gelmiştir.",
+      natural: "Geçen dönem 9/B sınıfında tabletleri üç hafta boyunca denedik. İlk hafta kimse ders dinlemedi. Cihazlar yeniydi, herkes ayarları kurcalıyordu ve Selin Hoca iki kez dersi yarıda kesmek zorunda kaldı. Sonra bir şey değişti. Fizik deneyinde sarkacın periyodunu kendi videolarından ölçen öğrenciler, formülün neden kütleye bağlı olmadığını birbirlerine anlatmaya başladı. Bunu beklemiyordum. Yine de sınav ortalaması yalnızca iki puan arttı; tek bir sınıfla bundan sonuç çıkarmak zor.",
+    },
+    en: {
+      ai: "In today's digital age, technology plays a crucial role in modern education. Furthermore, digital tools have significantly transformed the learning process. It is important to note that teachers must adapt to these rapid changes. Moreover, a wide range of factors influence how students engage with content. In conclusion, technology has become an essential part of the educational landscape.",
+      natural: "We tried tablets with class 9B for three weeks last term. The first week was a mess. Everyone poked at the settings, two students swapped their wallpapers during a quiz, and Ms. Carter had to stop the lesson twice. Then something shifted. In the pendulum lab, students timed the swing from their own videos and started arguing about why the mass made no difference. I had not expected that. Still, the test average rose by only two points, and one class is far too little to draw a conclusion from.",
+    },
+  };
+
+  const LEVEL_CLASSES = {
+    low: "bg-emerald-50 hover:bg-emerald-100",
+    medium: "bg-amber-100 hover:bg-amber-200 underline decoration-amber-600 decoration-dashed decoration-2 underline-offset-4",
+    high: "bg-red-100 hover:bg-red-200 underline decoration-red-700 decoration-2 underline-offset-4",
+  };
+  const SECONDARY_CLASSES = "cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100";
+  const PRIMARY_CLASSES = "btn-primary cursor-pointer rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-400";
+  const SCORE_CLASSES = { low: "text-emerald-800", medium: "text-amber-800", high: "text-red-800" };
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => document.querySelectorAll(selector);
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  const state = {
+    locale: (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en",
+    result: null, selected: null, sample: null, error: null, status: null, busy: false, job: 0,
+    file: null,        // name of the loaded file; hides the text box
+    doc: null,         // structure of a PDF or DOCX file (DocModel blocks); the text box then holds its text
+    images: 0,         // images of the file that are not exported
+    baseline: null,    // score before the first edit
+    edits: [],         // undo stack: {before, doc, at}
+    drafts: new Map(), // unapplied edits: sentence text -> textarea value
+    exportStatus: null,
+    filter: "all",     // "all" or a sentence level
+    tab: "analyzer",   // "analyzer", "word-pdf" or "pdf-word"
+    shown: {},         // last value of each animated bar
+    converted: {},     // converter tab -> {name, blocks, images, truncated}
+  };
+  const MAX_UNDO = 50;
+  const t = () => I18N[state.locale];
+  const number = (value, digits = 0) =>
+    value.toLocaleString(state.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  // "%42" in Turkish, "42%" in English. A missing score is shown as a dash.
+  const percent = (value) => (value === null ? "—" :
+    (value / 100).toLocaleString(state.locale, { style: "percent", maximumFractionDigits: 0 }));
+  const sentenceRate = (sentence) => t().sentenceRate(t().levels[sentence.level], percent(sentence.score));
+  const languageName = (lang) => (lang === "tr" ? "Türkçe" : "English");
+
+  // Errors and progress appear in the panel of the active tab.
+  function showNote(kind, key) {
+    state[kind] = key;
+    for (const [selector, active] of [["", state.tab === "analyzer"], ["convert", state.tab !== "analyzer"]]) {
+      const id = kind === "error" ? "message" : "status";
+      const box = $(`#${selector ? selector + id[0].toUpperCase() + id.slice(1) : id}`);
+      box.textContent = key && active ? t()[key] : "";
+      box.hidden = !key || !active;
+    }
+  }
+  const showError = (key) => showNote("error", key);
+  const showStatus = (key) => showNote("status", key);
+
+  function setBusy(busy) {
+    state.busy = busy;
+    $("#file").disabled = busy;
+    $("#convertFile").disabled = busy;
+    $("#input").setAttribute("aria-busy", String(busy));
+    document.body.classList.toggle("is-busy", busy);
+    showStatus(!busy ? null : state.tab === "analyzer" ? "extracting" : "converting");
+  }
+
+  // A newer user action wins over an extraction that is still running.
+  function cancelExtraction() {
+    state.job++;
+    if (state.busy) Extractor.cancel();
+    setBusy(false);
+  }
+
+  function updateInput() {
+    const value = $("#input").value;
+    $("#counter").textContent = t().counter(number(Engine.words(value).length), number(value.length));
+    $("#analyze").disabled = state.busy || !value.trim();
+  }
+
+  // Any change to the input makes earlier results stale, so they are removed.
+  function setText(value, sample = null) {
+    cancelExtraction();
+    Object.assign(state, { file: null, doc: null, images: 0 });
+    $("#input").value = value;
+    state.sample = sample;
+    forgetEdits();
+    reset();
+    updateInput();
+  }
+
+  function forgetEdits() {
+    state.edits = [];
+    state.drafts.clear();
+  }
+
+  function reset() {
+    state.result = null;
+    state.selected = null;
+    state.exportStatus = null;
+    state.filter = "all";
+    state.shown = {};
+    showError(null);
+    render();
+  }
+
+  function renderStatic() {
+    document.documentElement.lang = state.locale;
+    $$("[data-i18n]").forEach((n) => { n.textContent = t()[n.dataset.i18n]; });
+    $$("[data-i18n-placeholder]").forEach((n) => { n.placeholder = t()[n.dataset.i18nPlaceholder]; });
+    $$("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t()[n.dataset.i18nLabel]); });
+    $$("[data-locale]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.locale === state.locale)));
+    renderTabs();
+  }
+
+  function metric(label, value, hint, valueClass = "") {
+    const card = el("div", "rounded-xl border border-slate-200 bg-white p-3");
+    card.append(el("dt", "text-xs font-medium text-slate-600", label),
+      el("dd", `mt-1 text-2xl font-bold ${valueClass}`, value));
+    if (hint) card.append(el("dd", "text-xs text-slate-500", hint));
+    return card;
+  }
+
+  // "%85 → %35 (-50 puan)": the score before the first edit and now.
+  function scoreChange(r) {
+    if (!state.edits.length) return null;
+    const known = state.baseline !== null && r.score !== null;
+    const points = r.score - state.baseline;
+    return t().change(percent(state.baseline), percent(r.score), known ? `${points > 0 ? "+" : ""}${points}` : null);
+  }
+
+  // Moves a bar or ring from the value that was shown last to the new one.
+  function grow(node, key, property, value) {
+    const from = state.shown[key] ?? (property === "strokeDashoffset" ? 100 : property === "width" ? "0%" : 0);
+    state.shown[key] = value;
+    node.style[property] = value;
+    if (from === value || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    node.animate({ [property]: [from, value] }, { duration: 800, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
+
+  // A circle with a circumference of 100, so the dash offset is a percentage.
+  function scoreRing(score) {
+    const svg = (tag, attributes) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+      return node;
+    };
+    const ring = svg("svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
+    const circle = { cx: 18, cy: 18, r: 15.9155, fill: "none", "stroke-width": 3 };
+    const value = svg("circle", { ...circle, class: "ring-value", "stroke-dasharray": 100 });
+    ring.append(svg("circle", { ...circle, class: "ring-track" }), value);
+    grow(value, "score", "strokeDashoffset", 100 - (score ?? 0));
+    return ring;
+  }
+
+  function scoreCard(r) {
+    const card = el("div", `score-card score-${r.level || "none"}`);
+    const value = el("dd", "score-ring");
+    value.append(scoreRing(r.score), el("span", "", percent(r.score)));
+    card.append(el("dt", "text-sm font-semibold", t().score), value, el("dd", "score-level", r.score === null ? t().noScore : t().levels[r.level]));
+    const change = scoreChange(r);
+    if (change) {
+      const badge = el("dd", "score-change", change);
+      badge.id = "scoreChange";
+      card.append(badge);
+    }
+    return card;
+  }
+
+  function render() {
+    const r = state.result;
+    $("#fileBar").hidden = !state.file;
+    $("#fileName").textContent = `📄 ${state.file}`;
+    $("#inputSection").hidden = !!state.file;
+    $("#results").hidden = !r;
+    $("#empty").hidden = !!r || !!state.file;
+    updatePrintTarget();
+    if (!r) return;
+
+    const b = r.burstiness;
+    $("#metrics").replaceChildren(
+      scoreCard(r),
+      metric(t().words, number(r.wordCount)),
+      metric(t().averageWords, number(b.mean, 1)),
+      metric(t().readingTime, t().minutes(number(r.readingMinutes)), t().readingHint),
+      metric(t().longSentences, number(r.longSentences), r.longSentences ? t().longHint : t().longNone, r.longSentences ? SCORE_CLASSES.medium : ""),
+    );
+    $("#flow").replaceChildren(...[
+      [t().sentences, number(r.sentenceCount), ""],
+      [t().burst, number(b.cv, 2), `${t().burstHint}; ${t().burstDetail(number(b.mean, 1), number(b.sd, 1))}`],
+      [t().diversity, number(r.ttr, 2), t().diversityHint],
+    ].map(([label, value, hint]) => {
+      const pill = el("li", "rounded-lg border border-slate-200 bg-white px-2 py-1", `${label}: ${value}`);
+      if (hint) pill.title = hint;
+      return pill;
+    }));
+    $("#frequent").replaceChildren(...(r.frequent.length
+      ? r.frequent.map(({ term, count }) => el("li", "rounded-lg bg-indigo-50 px-2 py-1", `${term} × ${number(count)}`))
+      : [el("li", "text-slate-600", t().frequentNone)]));
+    renderDistribution(r);
+    renderSignals(r);
+    renderRevisionBar(r);
+    const notes = [t().summary(languageName(r.lang))];
+    if (r.score === null) notes.push(t().tooShort);
+    if (r.truncated) notes.push(t().truncated);
+    $("#summaryNote").textContent = notes.join(" ");
+
+    renderSentences(r);
+    renderCoach();
+    renderExportStatus();
+  }
+
+  function renderFilters(r) {
+    $("#filters").replaceChildren(...["all", "high", "medium", "low"].map((level) => {
+      const count = level === "all" ? r.sentences.length : r.sentences.filter((s) => s.level === level).length;
+      const pill = button("", `filter-pill ${SECONDARY_CLASSES}`, () => setFilter(level));
+      if (level !== "all") pill.append(el("span", `risk-dot risk-${level}`));
+      pill.append(`${level === "all" ? t().filterAll : t().levels[level]} (${number(count)})`);
+      pill.dataset.filter = level;
+      pill.setAttribute("aria-pressed", String(state.filter === level));
+      return pill;
+    }));
+  }
+
+  function setFilter(level) {
+    state.filter = level;
+    const selected = state.result.sentences[state.selected];
+    if (selected && level !== "all" && selected.level !== level) state.selected = null;
+    $("#highlighted").scrollTop = 0;
+    render();
+    $(`#filters [data-filter="${level}"]`).focus({ preventScroll: true }); // the pressed pill was re-created
+  }
+
+  function sentenceNode(s, index) {
+    const span = el("span", `cursor-pointer rounded px-0.5 py-1 focus-visible:outline-2 focus-visible:outline-indigo-700 aria-pressed:ring-2 aria-pressed:ring-indigo-700 ${LEVEL_CLASSES[s.level]}`);
+    span.tabIndex = 0;
+    span.setAttribute("role", "button");
+    span.setAttribute("aria-pressed", String(state.selected === index));
+    span.title = sentenceRate(s);
+    span.dataset.index = index;
+    span.dataset.level = s.level;
+    return span;
+  }
+
+  // "all" shows the whole document with its structure; a level shows only its sentences, one per line.
+  function renderSentences(r) {
+    renderFilters(r);
+    const box = $("#highlighted");
+    const scrollTop = box.scrollTop;
+    if (state.filter === "all") {
+      const blocks = currentBlocks();
+      const { leaves } = DocModel.layout(blocks);
+      let next = 0; // sentences and leaves are in the same order
+      box.replaceChildren(...DocModel.build(blocks, "doc", (parent, leaf) => {
+        const { start, end } = leaves.get(leaf);
+        const limit = Math.min(end, r.text.length); // a very long text is analyzed and shown up to a limit
+        let cursor = start;
+        while (next < r.sentences.length && r.sentences[next].start < limit) {
+          const s = r.sentences[next];
+          DocModel.appendRuns(parent, leaf, cursor - start, s.start - start);
+          const span = sentenceNode(s, next);
+          DocModel.appendRuns(span, leaf, s.start - start, s.end - start);
+          parent.append(span);
+          cursor = s.end;
+          next++;
+        }
+        if (cursor < limit) DocModel.appendRuns(parent, leaf, cursor - start, limit - start);
+      }, (level) => `h${Math.min(6, level + 3)}`));
+    } else {
+      const rows = r.sentences.flatMap((s, index) => {
+        if (s.level !== state.filter) return [];
+        const row = el("div", "mb-2");
+        const span = sentenceNode(s, index);
+        span.textContent = s.text;
+        row.append(span);
+        return [row];
+      });
+      box.replaceChildren(...(rows.length ? rows : [el("p", "text-sm text-slate-600", t().filterEmpty)]));
+    }
+    box.scrollTop = scrollTop;
+  }
+
+  const distributionText = (shares) => shares.map((s) => `${percent(s.percent)} ${t().levels[s.level]}`);
+
+  function renderDistribution(r) {
+    const shares = Engine.distribution(r.sentences);
+    $("#riskBar").replaceChildren(...shares.filter((s) => s.exact > 0).map((s) => {
+      const segment = el("span", `risk-${s.level}`);
+      grow(segment, `risk-${s.level}`, "flexGrow", s.exact / 100);
+      return segment;
+    }));
+    const labels = distributionText(shares);
+    $("#riskSummary").replaceChildren(...shares.flatMap((s, i) => {
+      const item = el("span");
+      item.append(el("span", `risk-dot risk-${s.level}`), labels[i]);
+      return i ? [" ", el("span", "", "·"), " ", item] : [item];
+    }));
+  }
+
+  const signalLabel = (signal) => t().signalLabel(t().signals[signal.key], percent(100 * signal.weight));
+  const signalDetail = (signal, r) => (signal.value === null ? t().signalUnknown : t().signalDetails[signal.key](r, number));
+
+  function renderSignals(r) {
+    $("#signals").replaceChildren(...r.signals.map((signal) => {
+      const item = el("li");
+      const line = el("div", "flex justify-between gap-2");
+      line.append(el("span", "font-medium", signalLabel(signal)), el("span", "font-semibold", percent(signal.value === null ? null : 100 * signal.value)));
+      const track = el("div", "signal-track");
+      const bar = el("span");
+      grow(bar, signal.key, "width", `${100 * (signal.value ?? 0)}%`);
+      track.append(bar);
+      item.append(line, track, el("p", "mt-1 text-xs text-slate-600", signalDetail(signal, r)));
+      return item;
+    }));
+  }
+
+  // [why, how] for one reason. The text says which of the five signals raised it.
+  function adviceFor(reason) {
+    const [why, how] = t().reasons[reason.type](reason);
+    return [reason.signal ? `${t().signals[reason.signal]}: ${why}` : why, how];
+  }
+
+  function renderCoach() {
+    const coach = $("#coach");
+    const sentence = state.result.sentences[state.selected];
+    coach.replaceChildren(el("h3", "font-semibold", t().pick));
+    if (!sentence) {
+      coach.append(el("p", "mt-2 text-sm", t().pickHint));
+      return;
+    }
+    const quote = el("blockquote", "mt-1 border-l-4 border-indigo-400 pl-3 text-sm italic break-words", sentence.text);
+    quote.setAttribute("translate", "no");
+    coach.append(el("h4", "mt-3 text-sm font-bold", t().original), quote, el("p", `mt-2 text-sm font-semibold ${SCORE_CLASSES[sentence.level]}`, sentenceRate(sentence)));
+
+    const advice = sentence.reasons.map(adviceFor);
+    const section = (title, items) => {
+      const list = el("ul", "mt-1 list-disc space-y-1 pl-5 text-sm");
+      items.forEach((item) => list.append(el("li", "", item)));
+      coach.append(el("h4", "mt-3 text-sm font-bold", title), list);
+    };
+    section(t().why, advice.length ? advice.map((a) => a[0]) : [t().clean]);
+    section(t().how, advice.length ? [...new Set(advice.map((a) => a[1]))] : [t().cleanTip]);
+    renderEditor(coach, sentence);
+  }
+
+  const button = (label, className, onClick) => {
+    const node = el("button", className, label);
+    node.type = "button";
+    node.addEventListener("click", onClick);
+    return node;
+  };
+
+  function withIcon(node, name) {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    icon.setAttribute("class", "icon");
+    icon.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", `#icon-${name}`);
+    icon.append(use);
+    node.prepend(icon);
+  }
+
+  const defaultRevision = (sentence) => sentence.suggestion.text ?? sentence.text;
+  const canApply = (sentence, value) => value.trim() !== sentence.text && /[\p{L}\p{N}]/u.test(value);
+  // What the editor shows for a sentence: the writer's own draft, else the suggestion, else the original.
+  function revisionOf(sentence) {
+    const draft = state.drafts.get(sentence.text);
+    return draft !== undefined && canApply(sentence, draft) ? draft.trim() : defaultRevision(sentence);
+  }
+
+  function renderEditor(coach, sentence) {
+    const { text: suggested, split, manual } = sentence.suggestion;
+    if (!suggested) coach.append(el("p", "mt-3 text-sm text-slate-600", t().noSuggestion));
+    const label = el("label", "mt-3 block text-sm font-bold", suggested ? t().suggested : t().editLabel);
+    label.htmlFor = "sentenceEditor";
+    const editor = el("textarea", "mt-1 w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-sm leading-relaxed focus:border-indigo-700 focus:outline-2 focus:outline-indigo-200");
+    editor.id = "sentenceEditor";
+    editor.rows = 5;
+    editor.spellcheck = false; // same privacy reason as the main text box
+    editor.autocomplete = "off";
+    editor.dataset.gramm = "false";
+    editor.value = state.drafts.get(sentence.text) ?? defaultRevision(sentence);
+    const apply = button(t().apply, PRIMARY_CLASSES, () => applyEdit(sentence, editor.value));
+    apply.id = "applyRevision";
+    withIcon(apply, "check");
+    const update = () => { apply.disabled = !canApply(sentence, editor.value); };
+    editor.addEventListener("input", () => {
+      if (editor.value === defaultRevision(sentence)) state.drafts.delete(sentence.text);
+      else state.drafts.set(sentence.text, editor.value);
+      update();
+      renderExportStatus();
+    });
+    update();
+    const actions = el("div", "mt-2 flex flex-wrap gap-2");
+    actions.append(apply);
+    renderUndo(actions);
+    const notes = [];
+    if (split) notes.push(t().splitNote);
+    if (suggested && manual.length) notes.push(t().manual(manual.map((phrase) => `“${phrase}”`).join(", ")));
+    coach.append(label, editor, ...notes.map((note) => el("p", "mt-1 text-xs text-slate-600", note)), actions);
+  }
+
+  function renderRevisionBar(r) {
+    const count = r.sentences.filter((s) => s.suggestion.text).length;
+    $("#revisionCount").textContent = t().revisionCount(count);
+    const applyAll = button(t().applyAll, PRIMARY_CLASSES, applyAllSuggestions);
+    applyAll.id = "applyAll";
+    applyAll.classList.add("btn-humanize");
+    withIcon(applyAll, "humanize");
+    applyAll.disabled = !count;
+    $("#revisionActions").replaceChildren(applyAll);
+    renderUndo($("#revisionActions"));
+  }
+
+  function renderUndo(container) {
+    if (!state.edits.length) return;
+    const undo = button(t().undo, `btn-secondary ${SECONDARY_CLASSES}`, undoEdit);
+    undo.dataset.undo = "";
+    container.append(undo);
+  }
+
+  /* ---------- Analysis and sentence edits ---------- */
+  // The structure of the current text: the DOCX model, or paragraphs found in the plain text.
+  const currentBlocks = () => state.doc || DocModel.fromText($("#input").value);
+
+  // Analyzes the text box. With `at`, the sentence at that offset is selected and focused.
+  function runAnalysis(at = null) {
+    // Composed letters (NFC) are needed for matching, and offsets must refer to the text in the box.
+    const text = $("#input").value.normalize("NFC");
+    if (text !== $("#input").value) $("#input").value = text;
+    const excluded = [...DocModel.layout(currentBlocks()).leaves.values()].filter((leaf) => !leaf.prose).map((leaf) => [leaf.start, leaf.end]);
+    const result = Engine.analyze(text, $("#textLanguage").value, excluded);
+    if (!result.sentences.length) {
+      showError("errNoText");
+      return false;
+    }
+    showError(null);
+    state.result = result;
+    const index = at === null ? -1 : result.sentences.findIndex((s) => s.end > at);
+    state.selected = index < 0 ? null : index;
+    state.exportStatus = null;
+    return true;
+  }
+
+  function restore(value, doc, at) {
+    cancelExtraction();
+    $("#input").value = value;
+    state.doc = doc;
+    state.sample = null; // an edited sample must not be reloaded when the interface language changes
+    updateInput();
+    runAnalysis(at);
+  }
+
+  // Rendering replaces the pressed button, so focus moves to the revised sentence or the revision bar.
+  function showRevision() {
+    render();
+    const sentence = state.selected === null ? null : $(`#highlighted [data-index="${state.selected}"]`);
+    // The sentence can be missing when its new level is filtered out.
+    (sentence || $("#revisionActions button:not(:disabled)"))?.focus({ preventScroll: true });
+  }
+
+  // revisions: [{start, end, value}] in ascending order. `at` is the offset to select afterwards, or null.
+  // Sentence offsets are valid in the full text too: the analyzed text is its unmodified beginning.
+  function revise(revisions, at) {
+    const before = $("#input").value;
+    const doc = state.doc;
+    state.edits.push({ before, doc, at });
+    if (state.edits.length > MAX_UNDO) state.edits.shift();
+    if (doc) {
+      const next = DocModel.revise(doc, revisions);
+      restore(DocModel.layout(next).text, next, at);
+    } else {
+      let value = "";
+      let cursor = 0;
+      for (const r of revisions) {
+        value += before.slice(cursor, r.start) + r.value;
+        cursor = r.end;
+      }
+      restore(value + before.slice(cursor), null, at);
+    }
+    showRevision();
+  }
+
+  function applyEdit(sentence, value) {
+    state.drafts.delete(sentence.text);
+    // In a structured document a sentence stays inside its paragraph, so blank lines are reduced.
+    const text = state.doc ? value.trim().normalize("NFC").replace(/\n{2,}/g, "\n") : value.trim();
+    revise([{ start: sentence.start, end: sentence.end, value: text }], sentence.start);
+  }
+
+  function applyAllSuggestions() {
+    const chosen = state.result.sentences.filter((s) => s.suggestion.text);
+    const revisions = chosen.map((s) => ({ start: s.start, end: s.end, value: revisionOf(s) }));
+    chosen.forEach((s) => state.drafts.delete(s.text));
+    revise(revisions, null);
+  }
+
+  function undoEdit() {
+    const { before, doc, at } = state.edits.pop();
+    restore(before, doc, at);
+    showRevision();
+  }
+
+  /* ---------- Export ---------- */
+  const exportContent = () => $("input[name=exportContent]:checked").value;
+  const exportName = () => (exportContent() === "report" ? `${SITE_NAME.toLowerCase()}-revised-text-and-summary` : `${SITE_NAME.toLowerCase()}-revised-text`);
+
+  function renderExportStatus() {
+    const pending = state.result.sentences.some((s) => state.drafts.has(s.text));
+    const notes = [state.exportStatus, pending && "pendingEdit"].filter(Boolean).map((key) => t()[key]);
+    if (state.images) notes.push(t().imagesLost(state.images));
+    $("#exportStatus").textContent = notes.join(" ");
+    $("#exportStatus").hidden = !notes.length;
+  }
+
+  // The site signature that ends every exported file.
+  function withSiteFooter(blocks) {
+    const isFooter = (block) => block?.type === "p" && Object.values(SITE_FOOTER_TEXT).includes(block.runs.map((run) => run.text).join("").trim());
+    const kept = isFooter(blocks.at(-1)) ? blocks.slice(0, -1) : blocks; // a converted file may already carry one
+    return [...kept, { type: "p", runs: [{ text: SITE_FOOTER_TEXT[state.locale] }], style: "site-footer", lang: state.locale }];
+  }
+
+  // The document, plus the analysis summary when it is chosen.
+  function analyzerBlocks() {
+    const r = state.result;
+    if (exportContent() !== "report") return currentBlocks();
+
+    const report = [];
+    const lang = state.locale;
+    const add = (text, style = "note", language = lang) => report.push(DocModel.plainLeaf(text, { style, lang: language }));
+    const heading = (text, level = 2, style) => report.push({ type: "h", level, runs: [{ text }], style, lang });
+    const items = (list) => list.forEach((text, i) =>
+      report.push({ type: "li", ordered: false, depth: 0, index: i + 1, runs: [{ text }], style: "report-item", lang }));
+    const b = r.burstiness;
+
+    heading(t().reportTitle, 1, "report-title");
+    add(`${t().reportDate}: ${new Date().toLocaleDateString(lang, { dateStyle: "long" })}`);
+    add(`${t().estimateNote} ${t().disclaimerTitle}`);
+    heading(t().reportSummary);
+    const change = scoreChange(r);
+    items([
+      `${t().score}: ${percent(r.score)} (${r.score === null ? t().noScore : t().levels[r.level]})${change ? `; ${change}` : ""}`,
+      `${t().distribution}: ${distributionText(Engine.distribution(r.sentences)).join(" · ")}`,
+      `${t().textLanguage} ${languageName(r.lang)}`,
+      `${t().words}: ${number(r.wordCount)}`,
+      `${t().sentences}: ${number(r.sentenceCount)}`,
+      `${t().averageWords}: ${number(b.mean, 1)}`,
+      `${t().readingTime}: ${t().minutes(number(r.readingMinutes))}`,
+      `${t().longSentences}: ${number(r.longSentences)}`,
+      `${t().frequentTitle}: ${r.frequent.map(({ term, count }) => `${term} × ${number(count)}`).join(", ") || t().frequentNone}`,
+    ]);
+    if (r.truncated) add(t().truncated);
+    heading(t().signalsTitle);
+    items(r.signals.map((signal) => `${signalLabel(signal)}: ${percent(signal.value === null ? null : 100 * signal.value)}; ${signalDetail(signal, r)}`));
+    heading(t().reportSentences);
+    const flagged = r.sentences.filter((s) => s.reasons.length);
+    if (!flagged.length) add(t().reportClean);
+    flagged.forEach((s) => {
+      add(s.text, "quote", r.lang);
+      add(sentenceRate(s), "label");
+      const advice = s.reasons.map(adviceFor);
+      items([...new Set(advice.map(([why, how]) => `${why} ${how}`))]);
+    });
+    heading(t().howTitle);
+    add(t().method);
+    add(t().limits);
+    return [...currentBlocks(), ...report];
+  }
+
+  // What the active tab exports, or null: {blocks, lang, name}. PDF and Word use the same model.
+  function exportDocument() {
+    const converted = state.converted[state.tab];
+    if (state.tab === "analyzer" ? !state.result : !converted) return null;
+    const { blocks, lang, name } = converted || { blocks: analyzerBlocks(), lang: state.result.lang, name: exportName() };
+    return { blocks: withSiteFooter(blocks), lang, name };
+  }
+
+  // Decides whether printing shows the export document or the screen.
+  function updatePrintTarget() {
+    document.body.classList.toggle("has-export", state.tab === "analyzer" ? !!state.result : !!state.converted[state.tab]);
+    $("#printDocument").replaceChildren();
+  }
+
+  function saveWord() {
+    const { blocks, lang, name } = exportDocument();
+    const url = URL.createObjectURL(DocModel.wordBlob(blocks, lang));
+    const link = el("a");
+    link.href = url;
+    link.download = `${name}.doc`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function setExportStatus(key) {
+    state.exportStatus = key;
+    renderExportStatus();
+  }
+
+  function downloadWord() {
+    try {
+      saveWord();
+      setExportStatus("exportDone");
+    } catch {
+      setExportStatus("errExport");
+    }
+  }
+
+  // Older or restricted browsers have no clipboard API, so a selected text box is the fallback.
+  function copyWithSelection(text) {
+    const box = el("textarea", "sr-only");
+    box.value = text;
+    document.body.append(box);
+    box.select();
+    const done = document.execCommand("copy");
+    box.remove();
+    $("#copyText").focus({ preventScroll: true });
+    return done;
+  }
+
+  async function copyText() {
+    const text = state.doc ? DocModel.toPlainText(state.doc) : $("#input").value;
+    let done = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      done = true;
+    } catch {
+      done = copyWithSelection(text);
+    }
+    if (state.result) setExportStatus(done ? "copied" : "errCopy");
+  }
+
+  function select(index) {
+    state.selected = index;
+    $$("#highlighted [data-index]").forEach((n) => n.setAttribute("aria-pressed", String(Number(n.dataset.index) === index)));
+    renderCoach();
+    if (window.matchMedia("(max-width: 1023px)").matches) $("#coach").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  // A fresh analysis: the current score becomes the "before" value of later edits.
+  function startAnalysis() {
+    if (!runAnalysis()) return false;
+    state.filter = "all";
+    if (!state.edits.length) state.baseline = state.result.score;
+    render();
+    $("#results").scrollIntoView({ behavior: "smooth" });
+    return true;
+  }
+
+  const ERROR_KEYS = {
+    type: "errType", size: "errSize", empty: "errEmpty", read: "errRead", noText: "errNoText",
+    scanned: "errScanned", password: "errPassword", corrupt: "errCorrupt", library: "errLibrary", timeout: "errTimeout",
+  };
+
+  async function loadFile(file) {
+    if (!file) return;
+    cancelExtraction();
+    const job = state.job;
+    showError(null);
+    setBusy(true);
+    updateInput();
+    try {
+      const { text, blocks = null, images = 0, truncated } = await Extractor.extract(file);
+      if (job !== state.job) return;
+      setText(blocks ? DocModel.layout(blocks).text : text);
+      Object.assign(state, { file: file.name, doc: blocks, images });
+      $("#textLanguage").value = "auto"; // the language box is hidden while a file is open
+      if (startAnalysis()) {
+        if (truncated) showStatus("loadedCut");
+      } else {
+        setText("");
+        showError("errNoText");
+      }
+    } catch (error) {
+      if (job !== state.job) return;
+      setBusy(false);
+      updateInput();
+      showError(ERROR_KEYS[error.code] || "errRead"); // the current text is left untouched
+    }
+  }
+
+  /* ---------- Tabs and converters ---------- */
+  const CONVERTERS = {
+    "word-pdf": { accept: ".docx", wrongType: "errOnlyDocx", save: () => window.print() },
+    "pdf-word": { accept: ".pdf", wrongType: "errOnlyPdf", save: () => { saveWord(); showStatus("exportDone"); } },
+  };
+
+  $$("[data-site]").forEach((node) => { node.textContent = node.dataset.site === "name" ? SITE_NAME : SITE_DOMAIN; });
+
+  function renderTabs() {
+    $$("[data-tab]").forEach((tab) => {
+      const active = tab.dataset.tab === state.tab;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    $("#analyzer").hidden = state.tab !== "analyzer";
+    $("#converter").hidden = state.tab === "analyzer";
+    if (state.tab !== "analyzer") renderConverter();
+    updatePrintTarget();
+  }
+
+  function renderConverter() {
+    const strings = t().converters[state.tab];
+    const converted = state.converted[state.tab];
+    $("#converter").setAttribute("aria-labelledby", `tab-${state.tab}`);
+    $("#convertAction").textContent = strings.download;
+    for (const part of ["title", "intro", "limits", "upload", "hint"]) $(`#convert${part[0].toUpperCase()}${part.slice(1)}`).textContent = strings[part];
+    $("#convertFile").accept = CONVERTERS[state.tab].accept;
+    $("#convertDownload").disabled = !converted;
+    $("#convertResult").hidden = !converted;
+    $("#convertPreview").replaceChildren();
+    if (!converted) return;
+    $("#convertName").textContent = `📄 ${converted.file}`;
+    const notes = [converted.images && t().imagesLost(converted.images), converted.truncated && t().loadedCut].filter(Boolean);
+    $("#convertNotes").textContent = notes.join(" ");
+    $("#convertPreview").lang = converted.lang;
+    $("#convertPreview").replaceChildren(...DocModel.apaNodes(withSiteFooter(converted.blocks)));
+  }
+
+  function openTab(name) {
+    if (name === state.tab) return;
+    cancelExtraction();
+    showError(null);
+    state.tab = name;
+    renderTabs();
+  }
+
+  async function convertFile(file) {
+    const tab = state.tab;
+    if (!file) return;
+    cancelExtraction();
+    const job = state.job;
+    showError(null);
+    if (!file.name.toLowerCase().endsWith(CONVERTERS[tab].accept)) return showError(CONVERTERS[tab].wrongType);
+    setBusy(true);
+    let error = null;
+    try {
+      const { blocks, images, truncated } = await Extractor.extract(file);
+      if (job !== state.job) return;
+      state.converted[tab] = { file: file.name, name: file.name.replace(/\.[^.]+$/, ""), blocks, images, truncated,
+        lang: Engine.detectLanguage(DocModel.layout(blocks).text.slice(0, Engine.MAX_CHARS)) };
+    } catch (problem) {
+      if (job !== state.job) return;
+      error = ERROR_KEYS[problem.code] || "errRead"; // an earlier conversion stays available
+    }
+    setBusy(false);
+    renderTabs();
+    showError(error);
+  }
+
+  const openFile = (file) => (state.tab === "analyzer" ? loadFile(file) : convertFile(file));
+
+  $$("[data-tab]").forEach((tab, index, tabs) => {
+    tab.addEventListener("click", () => openTab(tab.dataset.tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      openTab(next.dataset.tab);
+      next.focus();
+    });
+  });
+  $("#convertFile").addEventListener("change", (event) => { convertFile(event.target.files[0]); event.target.value = ""; });
+  $("#convertDownload").addEventListener("click", () => {
+    try { CONVERTERS[state.tab].save(); } catch { showError("errExport"); }
+  });
+
+  $$(".btn-secondary").forEach((b) => b.classList.add(...SECONDARY_CLASSES.split(" ")));
+
+  $$("[data-locale]").forEach((button) => button.addEventListener("click", () => {
+    state.locale = button.dataset.locale;
+    renderStatic();
+    // An unedited sample follows the interface language.
+    if (state.sample && state.tab === "analyzer") setText(SAMPLES[state.locale][state.sample], state.sample);
+    else { updateInput(); showError(state.error); showStatus(state.status); render(); }
+  }));
+  $$("[data-sample]").forEach((button) => button.addEventListener("click", () => {
+    $("#textLanguage").value = "auto";
+    setText(SAMPLES[state.locale][button.dataset.sample], button.dataset.sample);
+  }));
+  $("#input").addEventListener("input", () => { state.sample = null; cancelExtraction(); forgetEdits(); reset(); updateInput(); });
+  $("#textLanguage").addEventListener("change", reset);
+  $("#clear").addEventListener("click", () => { setText(""); $("#input").focus(); });
+  $("#file").addEventListener("change", (event) => { loadFile(event.target.files[0]); event.target.value = ""; });
+
+  // Dropping a file anywhere loads it instead of navigating away from the page.
+  const markDrag = (active) => document.body.classList.toggle("is-dragging", active);
+  window.addEventListener("dragover", (e) => {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    markDrag(true);
+  });
+  window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) markDrag(false); }); // left the window
+  window.addEventListener("drop", (e) => {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    markDrag(false);
+    openFile(e.dataTransfer.files[0]);
+  });
+
+  $("#analyze").addEventListener("click", () => {
+    startAnalysis();
+  });
+
+  const activate = (event) => {
+    const target = event.target.closest("[data-index]");
+    if (!target) return;
+    if (event.type === "keydown") {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+    }
+    select(Number(target.dataset.index));
+  };
+  $("#highlighted").addEventListener("click", activate);
+  $("#highlighted").addEventListener("keydown", activate);
+
+  // Nothing is stored, so a reload would lose the text. The browser shows its own confirmation.
+  window.addEventListener("beforeunload", (event) => {
+    if ($("#input").value.trim() && !state.sample) event.preventDefault();
+  });
+
+  // Runs for the PDF button and for the browser's own print command (Ctrl+P).
+  window.addEventListener("beforeprint", () => {
+    const output = exportDocument();
+    if (!output) return;
+    $("#printDocument").lang = output.lang;
+    $("#printDocument").replaceChildren(...DocModel.apaNodes(output.blocks));
+    document.title = output.name; // browsers suggest the title as the PDF file name
+  });
+  window.addEventListener("afterprint", () => { document.title = SITE_NAME; });
+  $("#exportPdf").addEventListener("click", () => window.print());
+  $("#exportWord").addEventListener("click", downloadWord);
+  $("#copyText").addEventListener("click", copyText);
+  $("#newFile").addEventListener("click", () => $("#file").click());
+  $("#pasteText").addEventListener("click", () => { setText(""); $("#input").focus(); });
+
+  // The preview and the printed page use the same APA 7 rules as the Word file.
+  document.head.append(el("style", "", DocModel.APA_CSS));
+
+  renderStatic();
+  updateInput();
+  render();
+})();
+</script>
+</body>
+</html>
